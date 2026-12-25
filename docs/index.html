@@ -23,6 +23,8 @@ main, footer { max-width: 1040px; margin: 0 auto; padding: 0 24px }
 header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; padding: 52px 0 28px }
 h1, h2 { margin: 0; font: inherit; font-weight: 700; color: var(--head) }
 h1 { font-size: 40px; line-height: 48px; letter-spacing: -.02em }
+/* The picture has an empty edge of a tenth. */
+h1 img { width: 62px; height: 62px; margin: -7px 8px -7px -6px; vertical-align: -14px }
 h2 { font-size: 18px }
 p { margin: 0 0 14px }
 header p { margin: 6px 0 0; color: var(--muted) }
@@ -58,7 +60,7 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
 <main>
   <header>
     <div>
-      <h1>Countess</h1>
+      <h1><img src="icon.svg" alt="" width="62" height="62">Countess</h1>
       <p>Notepad calculator for macOS. Inspired by <a href="https://numi.app/">Numi</a>, written in <a href="https://github.com/anomalyco/blood">Blood</a>.</p>
     </div>
     <a class="get" href="https://github.com/kunalghate/Countess/releases/download/v0.2.5/Countess-0.2.5.zip">Download 0.2.5 for Mac</a>

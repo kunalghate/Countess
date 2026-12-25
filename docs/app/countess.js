@@ -188,7 +188,8 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   })
   // After a tap, the browser would give the focus to the page. Phones only show the keyboard from a click.
   canvas.addEventListener('mousedown', ev => ev.preventDefault())
-  canvas.addEventListener('click', ev => { if (at(ev)[1] > 52 * 16) keys.focus({ preventScroll: true }) })
+  // The footer and the formula above it are for reading, so they don't call it up.
+  canvas.addEventListener('click', ev => { const y = at(ev)[1] / 16; if (y > 52 && y < h - spot.foot) keys.focus({ preventScroll: true }) })
   canvas.addEventListener('pointercancel', () => { finger = null; send(EV.blur) })
   canvas.addEventListener('pointerleave', ev => { if (ev.pointerType !== 'touch' && !canvas.hasPointerCapture(ev.pointerId)) send(EV.move, 0, -16, -16) })
   canvas.addEventListener('wheel', ev => {
@@ -205,7 +206,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   const reset = () => { keys.value = ' '; keys.setSelectionRange(1, 1) }
   const type = text => { if (text) { tell(TELL.type, text); send() } }
   // Shortcuts the app takes. Others stay with the browser, which won't give up a few like ⌘N and ⌘T.
-  const taken = (c, ev) => ev.shiftKey ? 'zck/?=+'.includes(c) : ev.altKey ? c === 'c' : 'zacxdf/\\=+-0[]'.includes(c)
+  const taken = (c, ev) => ev.shiftKey ? 'zck/?=+'.includes(c) : ev.altKey ? c === 'c' : 'zacxdef/\\=+-0[]'.includes(c)
 
   keys.addEventListener('keydown', ev => {
     if (ev.isComposing || ev.keyCode === 229) return

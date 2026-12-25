@@ -50,7 +50,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   const ui = await openWindow(wasm, w, h, matchMedia('(prefers-reduced-motion: reduce)').matches)
   const e = ui.exports
   let raf = 0, timer = 0, leaving = false, composing = false, frame = null
-  const spot = { x: 0, y: 0, scroll: 0, cursor: 0, side: 0, look: -1 }
+  const spot = { x: 0, y: 0, scroll: 0, cursor: 0, side: 0, look: -1, foot: 30 }
 
   function tell(kind, data = '') {
     const bytes = typeof data === 'string' ? coder.encode(data) : data
@@ -83,12 +83,13 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
     }
   }
 
-  const eyes = ui.alloc(24)
+  const eyes = ui.alloc(28)
   function look() {
-    ui.guard(() => e.look_surface(ui.handle, eyes, 6))
-    const f = new Float32Array(e.memory.buffer, eyes, 6)
+    ui.guard(() => e.look_surface(ui.handle, eyes, 7))
+    const f = new Float32Array(e.memory.buffer, eyes, 7)
     ;[spot.x, spot.y, spot.scroll, spot.cursor, spot.side] = f
     keys.style.transform = `translate(${Math.min(Math.max(spot.x, 0), w - 4)}px,${Math.min(Math.max(spot.y, 0), h - 24)}px)`
+    spot.foot = f[6]
     if (f[5] !== spot.look) onLook(LOOKS[spot.look = f[5]])
   }
 
@@ -146,7 +147,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
 
   function point(ev) {
     const [x, y] = at(ev).map(v => v / 16)
-    const inNote = x > spot.side && y > 52 && y < h - 30
+    const inNote = x > spot.side && y > 52 && y < h - spot.foot
     const over = frame?.controls.some(c => x >= c.rect[0] && y >= c.rect[1] && x < c.rect[0] + c.rect[2] && y < c.rect[1] + c.rect[3])
     canvas.style.cursor = inNote ? ['default', 'text', 'ew-resize', 'pointer'][spot.cursor] : over ? 'pointer' : 'default'
   }
@@ -196,8 +197,8 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
     const before = spot.scroll
     send(EV.move, 0, ...at(ev))
     send(EV.scroll, 1 << 22, Math.round(-ev.deltaX * by * 16), Math.round(-ev.deltaY * by * 16))
-    // At either end of the note, the page scrolls instead.
-    if (full || spot.scroll !== before) ev.preventDefault()
+    // At either end of the note, the page scrolls instead. Over a panel, it stays where it is.
+    if (full || spot.scroll !== before || !spot.cursor) ev.preventDefault()
   }, { passive: false })
 
   // The text area always holds one character, so that phones have something to delete.
@@ -283,7 +284,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   const files = store.keys().filter(k => k.startsWith(NOTE)).map(k => k.slice(NOTE.length))
   files.sort((a, b) => (a === SHARED) - (b === SHARED) || (a < b ? 1 : -1))
   for (const f of files) tell(TELL.note, `${f}\n${store.get(NOTE + f)}`)
-  tell(TELL.prefs, store.get(PREFS) ?? (w < 640 ? 'sidebar=off' : ''))
+  tell(TELL.prefs, store.get(PREFS) ?? '')
   tell(TELL.start, (Intl.DateTimeFormat().resolvedOptions().timeZone ?? 'UTC').split('/').pop().replaceAll('_', ' '))
 
   reset()
@@ -293,6 +294,15 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   if (full) keys.focus()
   new ResizeObserver(resize).observe(box)
   addEventListener('resize', resize)
+  // A phone's keyboard covers the page instead of making it smaller, so leave room for it.
+  const seen = full && window.visualViewport
+  const fit = () => {
+    if (seen.scale > 1.01) return
+    box.style.height = `${seen.height}px`
+    box.style.top = `${seen.offsetTop}px`
+    resize()
+  }
+  if (seen) { seen.addEventListener('resize', fit); seen.addEventListener('scroll', fit) }
   addEventListener('storage', ev => {
     if (ev.key?.startsWith(NOTE) && ev.newValue !== null) { tell(TELL.note, `${ev.key.slice(NOTE.length)}\n${ev.newValue}`); send() }
   })

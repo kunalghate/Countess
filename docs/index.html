@@ -61,7 +61,7 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
       <h1>Countess</h1>
       <p>Notepad calculator for macOS. Inspired by <a href="https://numi.app/">Numi</a>, written in <a href="https://github.com/anomalyco/blood">Blood</a>.</p>
     </div>
-    <a class="get" href="https://github.com/kunalghate/Countess/releases/download/v0.2.1/Countess-0.2.1.zip">Download 0.2.1 for Mac</a>
+    <a class="get" href="https://github.com/kunalghate/Countess/releases/download/v0.2.2/Countess-0.2.2.zip">Download 0.2.2 for Mac</a>
   </header>
 
   <div id="app"><p>Loading…</p></div>
@@ -75,13 +75,13 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
     <div>
       <dl>
         <div><dt>$2,400 for 5 years at 4.5%</dt><dd>$2,990.84</dd></div>
-        <div><dt>3 cups oats in g</dt><dd>270 g</dd></div>
+        <div><dt>3 cups oats in g</dt><dd>267 g</dd></div>
         <div><dt>half marathon at 5:15/km</dt><dd>1h 50m 46s</dd></div>
         <div><dt>21:15 to 23:50</dt><dd>2h 35m</dd></div>
         <div><dt>OSL to HND</dt><dd>8,408 km</dd></div>
         <div><dt>0.1 + 0.2</dt><dd>0.3</dd></div>
       </dl>
-      <p>Variables, functions, line references, tags, units, live currency rates, dates and time zones. Hold ⌥ and drag a number to change it. Words that weren't used are dimmed, and the footer shows what was. For <code>10% foo on $100</code> it says <code>Used 10% on $100</code>.</p>
+      <p>Variables, functions, line references, tags, units, live currency rates, dates and time zones. Hold ⌥ and drag a number to change it. The footer shows the sum behind the line you're on: <code>$100 − 10%</code> for <code>10% discount on $100</code>, or <code>$2,400 × 1.045^5</code> for the first line above. Words that weren't used are dimmed.</p>
     </div>
   </section>
 
@@ -89,20 +89,20 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
     <h2>Speed</h2>
     <div>
       <dl>
-        <div><dt>Launch to window</dt><dd>0.28 s</dd></div>
-        <div><dt>Keystroke, 10,000-line note</dt><dd>0.32 ms</dd></div>
-        <div><dt>Full recalculation, 10,000 lines</dt><dd>23 ms</dd></div>
+        <div><dt>Launch to notes on screen</dt><dd>0.22 s</dd></div>
+        <div><dt>Keystroke, 10,000-line note</dt><dd>0.33 ms</dd></div>
+        <div><dt>Full recalculation, 10,000 lines</dt><dd>25 ms</dd></div>
         <div><dt>App size</dt><dd>2.5 MB</dd></div>
       </dl>
       <p>An edit only recalculates the lines that depend on it.</p>
-      <p class="dim">Mac app 0.2.0 on an M5, macOS 26.7, medians. The keystroke time covers evaluation and layout, not the GPU.</p>
+      <p class="dim">Mac app 0.2.2 on an M5, macOS 26.7, medians. The keystroke time covers evaluation and layout, not the GPU.</p>
     </div>
   </section>
 
   <section>
     <h2>Blood</h2>
     <div>
-      <p>The parser, the evaluator, the editor and the UI are all <a href="https://github.com/anomalyco/blood">Blood</a>, compiled to native code. There's no Electron and no web view. The version above is the same code built for wasm32, in a 616 KB download. Objective-C covers the Services menu and the updater, and a little C calls Apple's crypto and the Keychain.</p>
+      <p>The parser, the evaluator, the editor and the UI are all <a href="https://github.com/anomalyco/blood">Blood</a>, compiled to native code. There's no Electron and no web view. The version above is the same code built for wasm32, in a 664 KB download. Objective-C covers the Services menu and the updater, and a little C calls Apple's crypto and the Keychain.</p>
     </div>
   </section>
 

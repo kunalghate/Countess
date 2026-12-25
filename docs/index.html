@@ -66,7 +66,7 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
 
   <div id="app"><p>Loading…</p></div>
   <div class="under">
-    <p>The Mac app's own code, compiled to WebAssembly. Notes are saved in this browser, unencrypted.</p>
+    <p>Notes are saved in this browser, unencrypted.</p>
     <p><a href="app/">Open full window</a></p>
   </div>
 
@@ -81,7 +81,7 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
         <div><dt>OSL to HND</dt><dd>8,408 km</dd></div>
         <div><dt>0.1 + 0.2</dt><dd>0.3</dd></div>
       </dl>
-      <p>Variables, functions, line references, tags, units, live currency rates, dates and time zones. Hold ⌥ and drag a number to change it. The footer shows the sum behind the line you're on: <code>$100 − 10%</code> for <code>10% discount on $100</code>, or <code>$2,400 × 1.045^5</code> for the first line above. Click it or press ⌘E to see it with fractions and copy it as LaTeX. Words that weren't used are dimmed.</p>
+      <p>Variables, functions, line references, tags, units, live currency rates, dates and time zones. Hold ⌥ and drag a number to change it. Press ⌘E to see the formula behind a line and copy it as LaTeX.</p>
     </div>
   </section>
 
@@ -94,23 +94,21 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
         <div><dt>Full recalculation, 10,000 lines</dt><dd>25 ms</dd></div>
         <div><dt>App size</dt><dd>2.6 MB</dd></div>
       </dl>
-      <p>An edit only recalculates the lines that depend on it.</p>
-      <p class="dim">Times are medians for 0.2.2 on an M5, macOS 26.7. The keystroke time covers evaluation and layout, not the GPU.</p>
     </div>
   </section>
 
   <section>
     <h2>Blood</h2>
     <div>
-      <p>The parser, the evaluator, the editor and the UI are all <a href="https://github.com/anomalyco/blood">Blood</a>, compiled to native code. There's no Electron and no web view. The version above is the same code built for wasm32, in a 686 KB download. Objective-C covers the Services menu and the updater, and a little C calls Apple's crypto and the Keychain.</p>
+      <p>The parser, evaluator, editor and UI are written in <a href="https://github.com/anomalyco/blood">Blood</a>. The Mac app is native code. The browser version is a 686 KB download.</p>
     </div>
   </section>
 
   <section>
     <h2>Numi</h2>
     <div>
-      <p>Countess wouldn't exist without <a href="https://numi.app/">Numi</a>. Plain text on the left, answers on the right, and math you can write as a sentence: that's the app Countess is modeled on. If you haven't used Numi, try it too.</p>
-      <p><a href="https://soulver.app/">Soulver</a> is the other big influence, especially for tags, trip planning and airport distances.</p>
+      <p>Countess is modeled on <a href="https://numi.app/">Numi</a> and wouldn't exist without it. If you haven't used Numi, try it.</p>
+      <p>Tags, trip planning and airport distances were inspired by <a href="https://soulver.app/">Soulver</a>.</p>
       <p class="dim">Not affiliated with either.</p>
     </div>
   </section>
@@ -118,16 +116,16 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
   <section>
     <h2>Encryption</h2>
     <div>
-      <p>Notes are encrypted on disk with AES-256 and HMAC-SHA256. The key is in your login Keychain, and only Countess can read it without your password. macOS asks for that password once after each update, because the preview isn't signed with an Apple developer certificate.</p>
-      <p>It doesn't protect against someone using your Mac while it's unlocked. Losing the Keychain means losing the notes. ⇧⌘E saves a plain-text copy of all of them.</p>
+      <p>Notes are encrypted on disk with AES-256 and HMAC-SHA256. The key is in your login Keychain. macOS asks for your password once after each update.</p>
+      <p>Without the key, the notes can't be recovered. ⇧⌘E saves a plain-text copy.</p>
     </div>
   </section>
 
   <section>
     <h2>Install</h2>
     <div>
-      <p>Apple silicon, macOS 15 or later. The preview isn't notarized, so macOS blocks the first launch. Allow it in System Settings → Privacy &amp; Security → Open Anyway.</p>
-      <p>The app makes two kinds of requests: exchange rates from Coinbase, and a daily version check on GitHub that you can turn off.</p>
+      <p>Apple silicon, macOS 15 or later. <a href="https://github.com/kunalghate/Countess#install">Install steps</a></p>
+      <p>The app goes online for exchange rates from Coinbase and a daily version check on GitHub. You can turn the check off.</p>
     </div>
   </section>
 </main>

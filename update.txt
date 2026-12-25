@@ -1,6 +1,6 @@
-version 0.2.2
+version 0.2.3
 macos 15.0
-size 1335072
-sha256 bc4a3fbc63e2721ce8b2d6ee9fe7395f639e3f713bb5a0c91b17f59f27753637
-url https://github.com/kunalghate/Countess/releases/download/v0.2.2/Countess-0.2.2.zip
-signature MEQCIHEG1cGnFcwjg7EWCms9bUQJjPoBFmYRGC3JO/0t0zccAiAOVIMnEPSWpYG5InaOJgJ5Tua+Ar9HOYB0U83jFgAfFQ==
+size 1340962
+sha256 da5e7f4fdcb3bb42ab9d2aa5f57c5c5245919e99fc329e86a48e215e054d9965
+url https://github.com/kunalghate/Countess/releases/download/v0.2.3/Countess-0.2.3.zip
+signature MEUCIQC9SAXXc3nG5vZAy0AjoNC4QlgDl7awfnoix/P+F66bbAIgGkYnuvbl+WvrnmDA5MTqecQahYA52pDi+bJuUVETFbw=

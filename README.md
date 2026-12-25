@@ -10,7 +10,7 @@ Notepad calculator for macOS. Inspired by [Numi](https://numi.app/), written in 
 
 ## Install
 
-1. Download `Countess-0.2.0.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+1. Download `Countess-0.2.1.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
 2. Move **Countess** to your Applications folder.
 3. Open it. macOS will say it can't check the app, because this preview isn't registered with Apple. Click **Done**.
 4. Open **System Settings → Privacy & Security**, scroll down to the message about Countess, and click **Open Anyway**.
@@ -37,7 +37,14 @@ You only need steps 3 and 4 the first time. When there's a new version, an **Upd
 
 ## Your notes stay on your Mac
 
-Notes are plain text files in `~/Library/Application Support/Countess`. The app goes online for two things: exchange rates from Coinbase and, once a day, the newest version's number from GitHub. Neither request contains anything from your notes. To turn off the version check, press ⌘? and click **Updates**.
+Notes are in `~/Library/Application Support/Countess`, encrypted with AES-256. The key is in your login Keychain under “Countess notes”, and only Countess can read it without your password. After each update macOS asks for that password once: choose **Always Allow**.
+
+- Notes from 0.2.0 and earlier are encrypted the first time 0.2.1 opens. Backups you made before that still have them as plain text.
+- Anyone using your Mac while it's unlocked can open Countess and read them.
+- Without the key nobody can read the notes, including you. It's part of the login keychain, which Time Machine and Migration Assistant copy. For a separate backup, ⇧⌘E saves every note as plain text in Downloads.
+- Notes in the [browser version](https://kunalghate.github.io/Countess/) aren't encrypted.
+
+The app goes online for two things: exchange rates from Coinbase and, once a day, the newest version's number from GitHub. Neither request contains anything from your notes. To turn off the version check, press ⌘? and click **Updates**.
 
 ## Problems and ideas
 

@@ -61,12 +61,12 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
       <h1>Countess</h1>
       <p>Notepad calculator for macOS. Inspired by <a href="https://numi.app/">Numi</a>, written in <a href="https://github.com/anomalyco/blood">Blood</a>.</p>
     </div>
-    <a class="get" href="https://github.com/kunalghate/Countess/releases/download/v0.2.0/Countess-0.2.0.zip">Download 0.2.0 for Mac</a>
+    <a class="get" href="https://github.com/kunalghate/Countess/releases/download/v0.2.1/Countess-0.2.1.zip">Download 0.2.1 for Mac</a>
   </header>
 
   <div id="app"><p>Loading…</p></div>
   <div class="under">
-    <p>The Mac app's own code, compiled to WebAssembly. Notes are saved in this browser.</p>
+    <p>The Mac app's own code, compiled to WebAssembly. Notes are saved in this browser, unencrypted.</p>
     <p><a href="app/">Open full window</a></p>
   </div>
 
@@ -81,7 +81,7 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
         <div><dt>OSL to HND</dt><dd>8,408 km</dd></div>
         <div><dt>0.1 + 0.2</dt><dd>0.3</dd></div>
       </dl>
-      <p>Variables, functions, line references, tags, units, live currency rates, dates and time zones. Hold ⌥ and drag a number to change it. If it can't parse a word that could change the answer, you get an error, not a guess.</p>
+      <p>Variables, functions, line references, tags, units, live currency rates, dates and time zones. Hold ⌥ and drag a number to change it. Words that weren't used are dimmed, and the footer shows what was. For <code>10% foo on $100</code> it says <code>Used 10% on $100</code>.</p>
     </div>
   </section>
 
@@ -102,7 +102,7 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
   <section>
     <h2>Blood</h2>
     <div>
-      <p>The parser, the evaluator, the editor and the UI are all <a href="https://github.com/anomalyco/blood">Blood</a>, compiled to native code. There's no Electron and no web view. The version above is the same code built for wasm32, in a 608 KB download. Objective-C covers the Services menu and the updater.</p>
+      <p>The parser, the evaluator, the editor and the UI are all <a href="https://github.com/anomalyco/blood">Blood</a>, compiled to native code. There's no Electron and no web view. The version above is the same code built for wasm32, in a 616 KB download. Objective-C covers the Services menu and the updater, and a little C calls Apple's crypto and the Keychain.</p>
     </div>
   </section>
 
@@ -116,10 +116,18 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
   </section>
 
   <section>
+    <h2>Encryption</h2>
+    <div>
+      <p>Notes are encrypted on disk with AES-256 and HMAC-SHA256. The key is in your login Keychain, and only Countess can read it without your password. macOS asks for that password once after each update, because the preview isn't signed with an Apple developer certificate.</p>
+      <p>It doesn't protect against someone using your Mac while it's unlocked. Losing the Keychain means losing the notes. ⇧⌘E saves a plain-text copy of all of them.</p>
+    </div>
+  </section>
+
+  <section>
     <h2>Install</h2>
     <div>
       <p>Apple silicon, macOS 15 or later. The preview isn't notarized, so macOS blocks the first launch. Allow it in System Settings → Privacy &amp; Security → Open Anyway.</p>
-      <p>Notes are text files in <code>~/Library/Application Support/Countess</code>. The app makes two kinds of requests: exchange rates from Coinbase, and a daily version check on GitHub that you can turn off.</p>
+      <p>The app makes two kinds of requests: exchange rates from Coinbase, and a daily version check on GitHub that you can turn off.</p>
     </div>
   </section>
 </main>

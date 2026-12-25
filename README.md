@@ -2,11 +2,9 @@
 
 # Countess
 
-A notepad that calculates, for Mac. Write as you would on paper, and each line's result appears on the right.
+Notepad calculator for macOS. Inspired by [Numi](https://numi.app/), written in [Blood](https://github.com/anomalyco/blood).
 
-**[See the website](https://kunalghate.github.io/Countess/)**
-
-**[Download the preview](https://github.com/kunalghate/Countess/releases)** for Macs with Apple silicon (M1 or later) and macOS 15 or later.
+**[Try it in your browser](https://kunalghate.github.io/Countess/)** or **[download the preview](https://github.com/kunalghate/Countess/releases)** (Apple silicon, macOS 15 or later).
 
 ![Countess in its deep red Sanguine theme, with a trip budget in dollars and euros, a flight distance and a recipe conversion](images/sanguine.png)
 
@@ -47,6 +45,6 @@ Notes are plain text files in `~/Library/Application Support/Countess`. The app 
 
 ## Credits
 
-Countess was inspired by [Soulver](https://soulver.app/) and [Numi](https://numi.app/), two lovely notepad calculators. It isn't connected to either.
+Countess is modeled on [Numi](https://numi.app/) and wouldn't exist without it. [Soulver](https://soulver.app/) is the other big influence. Countess isn't affiliated with either.
 
 Written in [Blood](https://github.com/anomalyco/blood). Airport positions come from [OurAirports](https://ourairports.com/data/). Airport time zones were looked up with [timezonefinder](https://github.com/jannikmi/timezonefinder), whose boundaries come from © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors under the ODbL. License notices are inside the app, in `Contents/Resources/Licenses.txt`.

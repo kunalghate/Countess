@@ -1,0 +1,302 @@
+// Runs Countess in a page: hands events to the Blood program, draws what it returns, and keeps the notes.
+import { openWindow } from './blood/window.js'
+import { drawQuads2d, labels } from './blood/render.js'
+
+const EV = { resize: 2, move: 3, down: 4, up: 5, scroll: 6, key: 7, blur: 12, mods: 14, access: 17 }
+const TELL = { rates: 2, note: 3, prefs: 4, start: 5, clock: 6, type: 7, compose: 8, mono: 9, pc: 10, dark: 11, zones: 12, focus: 13 }
+const KEYS = {
+  Enter: 13, Tab: 9, Escape: 27, Backspace: 127, Delete: 63272, ArrowUp: 63232, ArrowDown: 63233,
+  ArrowLeft: 63234, ArrowRight: 63235, Home: 63273, End: 63275, PageUp: 63276, PageDown: 63277,
+}
+const MONO = 'ui-monospace,SFMono-Regular,Menlo,monospace'
+const NOTE = 'countess:note:', PREFS = 'countess:prefs', RATES = 'countess:rates'
+const SHARED = 'shared.txt'
+const HOUR = 3600e3
+const LOOKS = ['light', 'dark', 'sanguine']
+const pc = !/Mac|iPhone|iPad/.test(navigator.platform)
+const coder = new TextEncoder(), decoder = new TextDecoder('utf-8', { ignoreBOM: true })
+
+// Without storage, as in some private windows, notes last as long as the page.
+const memory = new Map()
+const store = {
+  get(k) { try { return localStorage.getItem(k) } catch { return memory.get(k) ?? null } },
+  set(k, v) { try { localStorage.setItem(k, v) } catch { memory.set(k, v) } },
+  remove(k) { try { localStorage.removeItem(k) } catch { memory.delete(k) } },
+  keys() { try { return Object.keys(localStorage) } catch { return [...memory.keys()] } },
+}
+
+async function unzip(name) {
+  const r = await fetch(new URL(name, import.meta.url))
+  if (!r.ok) throw Error(`${name}: HTTP ${r.status}`)
+  return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+}
+
+/** Starts the app inside `box`. `full` is for a page with nothing else on it. */
+export async function start(box, { full = false, onLook = () => {} } = {}) {
+  const [wasm, zones] = await Promise.all([unzip('countess.wasm.gz'), unzip('zones.gz')])
+  const canvas = document.createElement('canvas')
+  const ctx = canvas.getContext('2d')
+  const keys = document.createElement('textarea')
+  const access = document.createElement('div')
+  canvas.setAttribute('aria-hidden', 'true')
+  for (const [k, v] of [['aria-label', 'Note'], ['autocapitalize', 'off'], ['autocomplete', 'off'], ['autocorrect', 'off'], ['spellcheck', 'false'], ['rows', '1']]) keys.setAttribute(k, v)
+  canvas.style.cssText = `position:absolute;inset:0;width:100%;height:100%;touch-action:${full ? 'none' : 'pan-y'}`
+  // 16px, or iPhones zoom in on it.
+  keys.style.cssText = 'position:absolute;width:2px;height:20px;padding:0;border:0;outline:0;opacity:0;resize:none;overflow:hidden;font-size:16px;pointer-events:none;white-space:pre'
+  access.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0'
+  box.replaceChildren(canvas, access, keys)
+
+  let w = box.clientWidth, h = box.clientHeight, scale = 1
+  const ui = await openWindow(wasm, w, h, matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const e = ui.exports
+  let raf = 0, timer = 0, leaving = false, composing = false, frame = null
+  const spot = { x: 0, y: 0, scroll: 0, cursor: 0, side: 0, look: -1 }
+
+  function tell(kind, data = '') {
+    const bytes = typeof data === 'string' ? coder.encode(data) : data
+    return ui.guard(() => {
+      const n = Math.max(bytes.length, 1), p = ui.alloc(n)
+      new Uint8Array(e.memory.buffer, p, bytes.length).set(bytes)
+      const ok = e.tell_surface(ui.handle, kind, p, bytes.length)
+      e.blood_free(p, n)
+      return !!ok
+    })
+  }
+
+  let room = 1 << 16, desk = ui.alloc(room)
+  function ask() {
+    for (;;) {
+      const n = ui.guard(() => e.ask_surface(ui.handle, desk, room)) >>> 0
+      if (!n) return
+      if (n > room) {
+        e.blood_free(desk, room)
+        room = n * 2
+        desk = ui.alloc(room)
+        continue
+      }
+      const text = decoder.decode(new Uint8Array(e.memory.buffer, desk, n))
+      const rest = text.slice(1)
+      if (text[0] === 'c') navigator.clipboard?.writeText(rest).catch(() => {})
+      else if (text[0] === 's') { const at = rest.indexOf('\n'); store.set(NOTE + rest.slice(0, at), rest.slice(at + 1)) }
+      else if (text[0] === 'd') store.remove(NOTE + rest)
+      else if (text[0] === 'p') store.set(PREFS, rest)
+    }
+  }
+
+  const eyes = ui.alloc(24)
+  function look() {
+    ui.guard(() => e.look_surface(ui.handle, eyes, 6))
+    const f = new Float32Array(e.memory.buffer, eyes, 6)
+    ;[spot.x, spot.y, spot.scroll, spot.cursor, spot.side] = f
+    keys.style.transform = `translate(${Math.min(Math.max(spot.x, 0), w - 4)}px,${Math.min(Math.max(spot.y, 0), h - 24)}px)`
+    if (f[5] !== spot.look) onLook(LOOKS[spot.look = f[5]])
+  }
+
+  // Real buttons over the drawn ones, for screen readers.
+  const buttons = new Map()
+  function mirror(controls) {
+    const seen = new Set()
+    for (const c of controls) {
+      if (!c.name) continue
+      seen.add(c.id)
+      let b = buttons.get(c.id)
+      if (!b) {
+        b = document.createElement('button')
+        b.type = 'button'
+        b.tabIndex = -1
+        b.style.position = 'absolute'
+        b.onclick = () => send(EV.access, 1, Number(BigInt.asIntN(32, c.id)), Number(BigInt.asIntN(32, c.id >> 32n)))
+        buttons.set(c.id, b)
+        access.append(b)
+      }
+      if (b.textContent !== c.name) b.textContent = c.name
+      const [x, y, cw, ch] = c.rect
+      b.style.left = `${x}px`; b.style.top = `${y}px`; b.style.width = `${cw}px`; b.style.height = `${ch}px`
+    }
+    for (const [id, b] of buttons) if (!seen.has(id)) { b.remove(); buttons.delete(id) }
+  }
+
+  function send(kind = 0, mods = 0, a = 0, b = 0) {
+    if (ui.dead) return
+    cancelAnimationFrame(raf)
+    clearTimeout(timer)
+    raf = timer = 0
+    frame = ui.step(performance.now(), kind, mods, a, b)
+    drawQuads2d(ctx, frame, w, h, scale, 'base', true)
+    labels(ctx, frame.runs, w, h, scale, 'base', false)
+    drawQuads2d(ctx, frame, w, h, scale, 'overlay', false)
+    labels(ctx, frame.runs, w, h, scale, 'overlay', false)
+    ask()
+    look()
+    mirror(frame.controls)
+    if (frame.wakeup.kind === 'now') raf = requestAnimationFrame(() => send())
+    else if (frame.wakeup.kind === 'at') timer = setTimeout(() => send(), Math.max(0, Math.min(frame.wakeup.deadline - performance.now(), 1e9)))
+  }
+
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 3)
+    if (!box.clientWidth || !box.clientHeight || (box.clientWidth === w && box.clientHeight === h && dpr === scale && frame)) return
+    w = box.clientWidth; h = box.clientHeight; scale = dpr
+    canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale)
+    send(EV.resize, 0, Math.round(w * 16), Math.round(h * 16))
+  }
+
+  const bits = ev => ((pc ? ev.ctrlKey : ev.metaKey) ? 1 : 0) | (ev.shiftKey ? 2 : 0) | (ev.altKey ? 4 : 0) | (!pc && ev.ctrlKey ? 8 : 0)
+  const at = ev => { const r = canvas.getBoundingClientRect(); return [Math.round((ev.clientX - r.left) * 16), Math.round((ev.clientY - r.top) * 16)] }
+
+  function point(ev) {
+    const [x, y] = at(ev).map(v => v / 16)
+    const inNote = x > spot.side && y > 52 && y < h - 30
+    const over = frame?.controls.some(c => x >= c.rect[0] && y >= c.rect[1] && x < c.rect[0] + c.rect[2] && y < c.rect[1] + c.rect[3])
+    canvas.style.cursor = inNote ? ['default', 'text', 'ew-resize', 'pointer'][spot.cursor] : over ? 'pointer' : 'default'
+  }
+
+  let finger = null
+  canvas.addEventListener('pointerdown', ev => {
+    if (ev.button !== 0 || !ev.isPrimary) return
+    if (ev.pointerType === 'touch') { finger = { x: ev.clientX, y: ev.clientY, last: ev.clientY, moved: false }; return }
+    ev.preventDefault()
+    keys.focus({ preventScroll: true })
+    canvas.setPointerCapture(ev.pointerId)
+    send(EV.down, bits(ev), ...at(ev))
+  })
+  canvas.addEventListener('pointermove', ev => {
+    if (!ev.isPrimary) return
+    if (ev.pointerType !== 'touch') { send(EV.move, bits(ev), ...at(ev)); point(ev); return }
+    if (!finger) return
+    if (Math.hypot(ev.clientX - finger.x, ev.clientY - finger.y) > 8) finger.moved = true
+    if (finger.moved && full) {
+      send(EV.move, 0, ...at(ev))
+      send(EV.scroll, 1 << 22, 0, Math.round((ev.clientY - finger.last) * 16))
+      finger.last = ev.clientY
+    }
+  })
+  canvas.addEventListener('pointerup', ev => {
+    if (!ev.isPrimary) return
+    if (ev.pointerType === 'touch') {
+      // A tap counts once the finger is up, so that scrolling never types or presses anything.
+      if (finger && !finger.moved) {
+        send(EV.move, 0, ...at(ev))
+        send(EV.down, 0, ...at(ev))
+        send(EV.up, 0, ...at(ev))
+      }
+      finger = null
+      return
+    }
+    send(EV.up, bits(ev), ...at(ev))
+  })
+  // After a tap, the browser would give the focus to the page. Phones only show the keyboard from a click.
+  canvas.addEventListener('mousedown', ev => ev.preventDefault())
+  canvas.addEventListener('click', ev => { if (at(ev)[1] > 52 * 16) keys.focus({ preventScroll: true }) })
+  canvas.addEventListener('pointercancel', () => { finger = null; send(EV.blur) })
+  canvas.addEventListener('pointerleave', ev => { if (ev.pointerType !== 'touch' && !canvas.hasPointerCapture(ev.pointerId)) send(EV.move, 0, -16, -16) })
+  canvas.addEventListener('wheel', ev => {
+    if (ev.ctrlKey || ev.metaKey) return
+    const by = ev.deltaMode === 1 ? 24 : ev.deltaMode === 2 ? h : 1
+    const before = spot.scroll
+    send(EV.move, 0, ...at(ev))
+    send(EV.scroll, 1 << 22, Math.round(-ev.deltaX * by * 16), Math.round(-ev.deltaY * by * 16))
+    // At either end of the note, the page scrolls instead.
+    if (full || spot.scroll !== before) ev.preventDefault()
+  }, { passive: false })
+
+  // The text area always holds one character, so that phones have something to delete.
+  const reset = () => { keys.value = ' '; keys.setSelectionRange(1, 1) }
+  const type = text => { if (text) { tell(TELL.type, text); send() } }
+  // Shortcuts the app takes. Others stay with the browser, which won't give up a few like ⌘N and ⌘T.
+  const taken = (c, ev) => ev.shiftKey ? 'zck/?=+'.includes(c) : ev.altKey ? c === 'c' : 'zacxdf/\\=+-0[]'.includes(c)
+
+  keys.addEventListener('keydown', ev => {
+    if (ev.isComposing || ev.keyCode === 229) return
+    if (ev.key === 'Alt' || ev.key === 'Shift') {
+      if (pc && ev.key === 'Alt') ev.preventDefault()
+      send(EV.mods, bits(ev))
+      return
+    }
+    const code = KEYS[ev.key], mods = bits(ev)
+    // Esc and then Tab moves on to the rest of the page.
+    if (ev.key === 'Tab' && leaving) { leaving = false; return }
+    leaving = ev.key === 'Escape'
+    if (code) {
+      ev.preventDefault()
+      if (code === 127 && (mods & 3) === 3 && !confirm('Delete this note?')) return
+      send(EV.key, mods, code)
+      return
+    }
+    const c = /^Key[A-Z]$/.test(ev.code) && ev.altKey ? ev.code[3].toLowerCase() : ev.key.toLowerCase()
+    if (c.length !== 1) return
+    if (mods & 1 ? taken(c, ev) : mods & 8 && 'aek'.includes(c)) {
+      ev.preventDefault()
+      send(EV.key, mods, c.codePointAt(0))
+    }
+  })
+  keys.addEventListener('keyup', ev => { if (ev.key === 'Alt' || ev.key === 'Shift') { ev.preventDefault(); send(EV.mods, bits(ev)) } })
+  keys.addEventListener('beforeinput', ev => {
+    if (composing || ev.isComposing) return
+    const code = { deleteContentBackward: 127, deleteContentForward: 63272, insertLineBreak: 13, insertParagraph: 13 }[ev.inputType]
+    const word = ev.inputType === 'deleteWordBackward'
+    if (code || word) { ev.preventDefault(); send(EV.key, word ? 4 : 0, code ?? 127) }
+  })
+  keys.addEventListener('input', () => {
+    if (composing) return
+    const gone = keys.value === '', text = keys.value.replace(/^ /, '')
+    reset()
+    // Some keyboards delete without asking first.
+    if (gone) send(EV.key, 0, 127)
+    type(text)
+  })
+  keys.addEventListener('compositionstart', () => { composing = true })
+  keys.addEventListener('compositionupdate', ev => { tell(TELL.compose, ev.data); send() })
+  keys.addEventListener('compositionend', ev => {
+    composing = false
+    reset()
+    tell(TELL.compose, '')
+    if (ev.data) type(ev.data); else send()
+  })
+  keys.addEventListener('paste', ev => {
+    ev.preventDefault()
+    type((ev.clipboardData?.getData('text/plain') ?? '').replace(/\r\n?/g, '\n'))
+  })
+  keys.addEventListener('blur', () => { leaving = false; if (!ui.dead) send(EV.mods, 0) })
+
+  async function rates() {
+    const old = JSON.parse(store.get(RATES) ?? 'null')
+    if (old && Date.now() - old.at < HOUR) return
+    try {
+      const r = await fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD')
+      const text = await r.text()
+      if (r.ok && tell(TELL.rates, text)) { store.set(RATES, JSON.stringify({ at: Date.now(), text })); send() }
+    } catch {}
+  }
+
+  const probe = document.createElement('canvas').getContext('2d')
+  probe.font = `400 100px ${MONO}`
+  tell(TELL.mono, String(Math.round(probe.measureText('0'.repeat(100)).width * 10)))
+  if (pc) tell(TELL.pc)
+  const night = matchMedia('(prefers-color-scheme: dark)')
+  tell(TELL.dark, night.matches ? '1' : '0')
+  night.addEventListener('change', () => { tell(TELL.dark, night.matches ? '1' : '0'); send() })
+  tell(TELL.zones, zones)
+  const saved = JSON.parse(store.get(RATES) ?? 'null')
+  if (saved) { tell(TELL.clock, String(saved.at)); tell(TELL.rates, saved.text) }
+  tell(TELL.clock, String(Date.now()))
+  const files = store.keys().filter(k => k.startsWith(NOTE)).map(k => k.slice(NOTE.length))
+  files.sort((a, b) => (a === SHARED) - (b === SHARED) || (a < b ? 1 : -1))
+  for (const f of files) tell(TELL.note, `${f}\n${store.get(NOTE + f)}`)
+  tell(TELL.prefs, store.get(PREFS) ?? (w < 640 ? 'sidebar=off' : ''))
+  tell(TELL.start, (Intl.DateTimeFormat().resolvedOptions().timeZone ?? 'UTC').split('/').pop().replaceAll('_', ' '))
+
+  reset()
+  resize()
+  tell(TELL.focus)
+  send()
+  if (full) keys.focus()
+  new ResizeObserver(resize).observe(box)
+  addEventListener('resize', resize)
+  addEventListener('storage', ev => {
+    if (ev.key?.startsWith(NOTE) && ev.newValue !== null) { tell(TELL.note, `${ev.key.slice(NOTE.length)}\n${ev.newValue}`); send() }
+  })
+  rates()
+  setInterval(() => { if (!document.hidden) { tell(TELL.clock, String(Date.now())); send(); rates() } }, 5000)
+  return { send, tell, keys, canvas, spot }
+}

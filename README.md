@@ -21,15 +21,15 @@ You only need steps 3 and 4 the first time.
 
 | | |
 |---|---|
-| Everyday maths | `$100 + 8.5%`, `20 is what % of 200`, `split $90 between 3` |
-| Money and units | `$30 in EUR`, `6 ft 2 in in cm`, `30 mpg in L/100km` |
-| Dates and times | `today + 3 workdays`, `days until Christmas`, `17:30 to 20:45` |
-| Travel | `JFK to SFO`, `time in Tokyo`, `3 pm JFK in LHR` |
-| Cooking | `2 cups flour in g`, `1 1/2 sticks butter in g` |
-| Running | `10 km in 50 min`, `marathon at 5:30/km` |
-| Loans and savings | `monthly repayment on $10,000 over 6 years at 6%` |
-| Your own names | `rent = $1200`, then `rent * 12` |
-| Just for fun | `roll 2d6`, `6 ft in bananas` |
+| Everyday maths | `$64 + 18%`, `13 is what % of 52`, `split $76.50 between 4` |
+| Money and units | `£48 in USD`, `5 ft 9 in in cm`, `40 mpg in L/100km` |
+| Dates and times | `today + 12 workdays`, `days until Halloween`, `21:15 to 23:50` |
+| Travel | `OSL to HND`, `time in Bucharest`, `9 am LHR in SYD` |
+| Cooking | `3 cups oats in g`, `2 1/2 sticks butter in g` |
+| Running | `8 km in 44 min`, `half marathon at 5:15/km` |
+| Loans and savings | `monthly repayment on $18,500 over 4 years at 5.2%` |
+| Your own names | `candles = $38`, then `candles * 6` |
+| Just for fun | `roll 3d8`, `9 ft in bananas` |
 
 `total` adds up the lines above. Hold ⌥ and drag a number to see everything that depends on it change. Press ⌘? in the app for all the shortcuts.
 
@@ -44,5 +44,7 @@ Notes are plain text files in `~/Library/Application Support/Countess`. The app 
 [Open an issue](https://github.com/kunalghate/Countess/issues). If an answer is wrong, please include the line you typed.
 
 ## Credits
+
+Countess was inspired by [Soulver](https://soulver.app/) and [Numi](https://numi.app/), two lovely notepad calculators. It isn't connected to either.
 
 Written in [Blood](https://github.com/anomalyco/blood). Airport positions come from [OurAirports](https://ourairports.com/data/). Airport time zones were looked up with [timezonefinder](https://github.com/jannikmi/timezonefinder), whose boundaries come from © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors under the ODbL. License notices are inside the app, in `Contents/Resources/Licenses.txt`.

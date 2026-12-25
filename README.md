@@ -10,12 +10,12 @@ A notepad that calculates, for Mac. Write as you would on paper, and each line's
 
 ## Install
 
-1. Download `Countess-0.1.0.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+1. Download `Countess-0.2.0.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
 2. Move **Countess** to your Applications folder.
 3. Open it. macOS will say it can't check the app, because this preview isn't registered with Apple. Click **Done**.
 4. Open **System Settings → Privacy & Security**, scroll down to the message about Countess, and click **Open Anyway**.
 
-You only need steps 3 and 4 the first time.
+You only need steps 3 and 4 the first time. When there's a new version, an **Update** button appears at the top of the window.
 
 ## What you can write
 
@@ -37,7 +37,7 @@ You only need steps 3 and 4 the first time.
 
 ## Your notes stay on your Mac
 
-Notes are plain text files in `~/Library/Application Support/Countess`. The app goes online only to fetch exchange rates from Coinbase, and that request contains nothing from your notes.
+Notes are plain text files in `~/Library/Application Support/Countess`. The app goes online for two things: exchange rates from Coinbase and, once a day, the newest version's number from GitHub. Neither request contains anything from your notes. To turn off the version check, press ⌘? and click **Updates**.
 
 ## Problems and ideas
 

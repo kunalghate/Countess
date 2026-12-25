@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C21F34"/><stop offset="1" stop-color="#4A0A17"/></linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#b)"/>
+  <!-- An equals sign with fangs, and a drop. -->
+  <rect x="262" y="296" width="500" height="112" rx="56" fill="#FFF3E8"/>
+  <rect x="262" y="472" width="500" height="112" rx="56" fill="#FFF3E8"/>
+  <path d="M316 560 H444 C440 616 420 660 392 690 C352 660 324 616 316 560 Z M708 560 H580 C584 616 604 660 632 690 C672 660 700 616 708 560 Z" fill="#FFF3E8"/>
+  <path d="M632 716 C632 716 594 762 594 790 A38 38 0 0 0 670 790 C670 762 632 716 632 716 Z" fill="#FF6B5E"/>
+</svg>

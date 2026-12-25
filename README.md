@@ -4,6 +4,8 @@
 
 A notepad that calculates, for Mac. Write as you would on paper, and each line's result appears on the right.
 
+**[See the website](https://kunalghate.github.io/Countess/)**
+
 **[Download the preview](https://github.com/kunalghate/Countess/releases)** for Macs with Apple silicon (M1 or later) and macOS 15 or later.
 
 ![Countess in its deep red Sanguine theme, with a trip budget in dollars and euros, a flight distance and a recipe conversion](images/sanguine.png)
@@ -21,7 +23,7 @@ You only need steps 3 and 4 the first time. When there's a new version, an **Upd
 
 | | |
 |---|---|
-| Everyday maths | `$64 + 18%`, `13 is what % of 52`, `split $76.50 between 4` |
+| Everyday math | `$64 + 18%`, `13 is what % of 52`, `split $76.50 between 4` |
 | Money and units | `£48 in USD`, `5 ft 9 in in cm`, `40 mpg in L/100km` |
 | Dates and times | `today + 12 workdays`, `days until Halloween`, `21:15 to 23:50` |
 | Travel | `OSL to HND`, `time in Bucharest`, `9 am LHR in SYD` |

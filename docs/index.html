@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-look="sanguine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countess, a notepad that calculates</title>
+<meta name="description" content="A tiny notepad calculator for Mac. Type on the left, answers turn up on the right. Written in Blood, inspired by Numi.">
+<meta property="og:title" content="Countess">
+<meta property="og:description" content="A tiny notepad calculator for Mac. Written in Blood, inspired by Numi.">
+<meta property="og:image" content="https://kunalghate.github.io/Countess/app-sanguine.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>try { var l = localStorage.getItem("look"); if (/^(light|dark|sanguine)$/.test(l)) document.documentElement.dataset.look = l } catch (e) {}</script>
+<style>
+/* The app's own colours. */
+:root { --bg: #3d0b14; --line: #621b28; --text: #f8e9e1; --muted: #c99a99; --answer: #ffc76b; --caret: #ff8372; --unit: #9bd5e0; --name: #ffabc0; --func: #d4baf7; --head: #fff; --here: #4c121e; color-scheme: dark }
+[data-look=dark] { --bg: #1b1a1d; --line: #2c2a2f; --text: #eae6e1; --muted: #918b91; --answer: #f2b45c; --caret: #ff4b4b; --unit: #8cc7d9; --name: #e89ab0; --func: #b9a5ec; --head: #fff; --here: #242327 }
+[data-look=light] { --bg: #fcfaf7; --line: #e0dad1; --text: #2a2629; --muted: #6f676e; --answer: #8f5300; --caret: #d3232c; --unit: #17687f; --name: #a62a52; --func: #6243b0; --head: #000; --here: #f3efe9; color-scheme: light }
+
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/28px ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace }
+.w { max-width: 900px; margin: 0 auto; padding: 0 28px }
+header .w { display: flex; justify-content: flex-end; padding-top: 24px }
+main { padding: 28px 0 72px }
+section { margin-top: 84px }
+h1, h2 { margin: 0; font: inherit; font-weight: 700; color: var(--head) }
+h1::before, h2::before { content: "# "; color: var(--muted); font-weight: 400 }
+h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1.2; letter-spacing: -.02em }
+h2 { font-size: 22px; line-height: 32px; margin-bottom: 14px }
+p { margin: 0 0 18px; max-width: 66ch }
+.lead { font-size: 20px; line-height: 32px; margin: 14px 0 0; max-width: 40ch }
+a { color: var(--answer); text-underline-offset: 4px; text-decoration-thickness: 1px }
+a:hover { color: var(--head) }
+:focus-visible { outline: 2px solid var(--caret); outline-offset: 3px; border-radius: 3px }
+button { font: inherit; font-size: 14px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 3px 12px; cursor: pointer }
+button:hover { color: var(--text); background: var(--here) }
+
+/* A line of the note, with its answer on the right. The highlight runs the width of the window, as in the app. */
+.note { margin: 0; padding: 0; list-style: none }
+.note li:hover { background: var(--here) }
+.note li > div { max-width: 900px; margin: 0 auto; padding: 3px 28px; display: flex; justify-content: space-between; gap: 24px }
+.note output, .note b { font-weight: 400; color: var(--answer); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums }
+.gap { height: 28px }
+.m { color: var(--muted) } .u { color: var(--unit) } .n { color: var(--name) } .f { color: var(--func) }
+.drag { cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-bottom: 1px dashed var(--caret); padding: 4px 1px }
+.drag:hover, .drag.on { background: var(--caret); color: var(--bg); border-radius: 3px }
+.hint { color: var(--muted); font-size: 14px; max-width: 84ch; min-height: 28px; margin-top: 12px }
+
+.get { display: inline-block; background: var(--answer); color: var(--bg); font-weight: 700; text-decoration: none; border-radius: 8px; padding: 10px 20px }
+.get:hover { background: var(--head); color: var(--bg) }
+.small { color: var(--muted); font-size: 14px; line-height: 24px; margin: 12px 0 0; max-width: 84ch }
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px }
+ol { margin: 0 0 18px; padding-left: 3ch; max-width: 66ch } ol li { padding-left: 1ch; margin-bottom: 6px } ol li::marker { color: var(--muted) }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 24px 0 48px }
+footer .w { display: flex; flex-wrap: wrap; gap: 6px 28px }
+@media (max-width: 600px) {
+  body { font-size: 14px; line-height: 25px }
+  .w, .note li > div { padding-left: 18px; padding-right: 18px }
+  .note li > div { gap: 14px }
+  .lead { font-size: 17px; line-height: 27px }
+  section { margin-top: 64px }
+}
+</style>
+</head>
+<body>
+<header><div class="w"><button id="look" type="button">Light</button></div></header>
+<main>
+  <div class="w">
+    <h1>Countess</h1>
+    <p class="lead">A notepad that calculates, for Mac. Type on the left and the answers turn up on the right. Inspired by <a href="#numi">Numi</a>, written in <a href="#blood">Blood</a>.</p>
+  </div>
+
+  <section style="margin-top:44px" aria-label="A note you can try">
+    <ul class="note" id="demo">
+      <li><div><span><span class="n">Candles</span> <span class="m">=</span> <span class="u">$</span><span class="drag" data-k="candle" data-step="1" data-name="Price of a candle">38</span> <span class="m">*</span> <span class="drag" data-k="count" data-step="1" data-name="Number of candles">6</span></span><output id="o1">$228.00</output></div></li>
+      <li><div><span><span class="m">Velvet cloak:</span> <span class="u">$</span><span class="drag" data-k="cloak" data-step="5" data-name="Velvet cloak">210</span></span><output id="o2">$210.00</output></div></li>
+      <li><div><span><span class="m">Organ repair:</span> <span class="u">$</span><span class="drag" data-k="organ" data-step="10" data-name="Organ repair">1,340</span></span><output id="o3">$1,340.00</output></div></li>
+      <li><div><span class="f">total</span><output id="o4">$1,778.00</output></div></li>
+      <li><div><span><span class="m">split</span> <span class="f">total</span> <span class="m">between</span> <span class="drag" data-k="cousins" data-step="1" data-name="Number of cousins">4</span> cousins</span><output id="o5">$444.50</output></div></li>
+    </ul>
+    <div class="w"><p class="hint" id="hint">Drag an underlined number. In the app, hold ⌥ and drag any number you like.</p></div>
+  </section>
+
+  <div class="w" style="margin-top:36px">
+    <a class="get" href="https://github.com/kunalghate/Countess/releases/download/v0.2.0/Countess-0.2.0.zip">Download the preview</a>
+    <p class="small">Version 0.2.0, a 1.3 MB zip. Needs an M1 Mac or newer with macOS 15.<br>macOS will complain the first time you open it. <a href="#open">Here's what to click.</a></p>
+  </div>
+
+  <section>
+    <div class="w"><h2>Write it how you'd say it</h2></div>
+    <ul class="note">
+      <li><div><span><span class="u">$</span>2,400 <span class="m">for</span> 5 <span class="u">years</span> <span class="m">at</span> 4.5<span class="m">%</span></span><b>$2,990.84</b></div></li>
+      <li><div><span>13 <span class="m">is what % of</span> 52</span><b>25%</b></div></li>
+      <li><div><span>21:15 <span class="m">to</span> 23:50</span><b>2h 35m</b></div></li>
+      <li><div><span>3 <span class="u">cups</span> oats <span class="m">in</span> <span class="u">g</span></span><b>270 g</b></div></li>
+      <li><div><span><span class="n">half marathon</span> <span class="m">at</span> 5:15<span class="u">/km</span></span><b>1h 50m 46s</b></div></li>
+      <li><div><span><span class="n">OSL to HND</span></span><b>8,408 km</b></div></li>
+      <li><div><span>0.1 <span class="m">+</span> 0.2</span><b>0.3</b></div></li>
+      <li><div><span>6 <span class="u">ft</span> <span class="m">in</span> <span class="u">bananas</span></span><b>10.2 bananas</b></div></li>
+    </ul>
+    <div class="w" style="margin-top:24px">
+      <p>It knows currencies, dates, time zones, loans, recipes and airport codes. If it doesn't understand a word that could change the answer, it tells you which word and leaves the answer blank.</p>
+      <img class="shot" id="shot" src="app-sanguine.png" width="1720" height="1200" alt="The Countess window: a list of notes on the left, and a note called Midnight ball with a budget, a trip to Vienna and Bran, and an answer beside each line.">
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <h2 id="numi">When Numi came out, it was the GOAT</h2>
+      <p><a href="https://numi.app/">Numi</a> is my favorite calculator app, and Countess exists because I love it. I wanted to see how far I could push the same idea. If you've never tried Numi, <a href="https://numi.app/">go and get it</a>. I mean it.</p>
+      <p><a href="https://soulver.app/">Soulver</a> was the other big inspiration. Tags, trip planning and airport distances are in here because I saw them there first.</p>
+      <p class="small">Countess isn't connected to either of them.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="w"><h2>It's quick</h2></div>
+    <ul class="note">
+      <li><div><span>Opening the app</span><b>0.28 s</b></div></li>
+      <li><div><span>Typing one character in a 10,000-line note</span><b>0.32 ms</b></div></li>
+      <li><div><span>Working out all 10,000 lines from scratch</span><b>23 ms</b></div></li>
+      <li><div><span>The whole app, unzipped</span><b>2.5 MB</b></div></li>
+    </ul>
+    <div class="w" style="margin-top:24px">
+      <p>When you change a line, Countess recalculates that line and the ones that depend on it. Everything else is left alone.</p>
+      <p class="small">Medians for version 0.2.0 on an M5 Mac with macOS 26.7. The typing time covers the math and the page layout, up to the point where the graphics chip takes over. Your Mac will give different numbers.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <h2 id="blood">It's written in Blood</h2>
+      <p><a href="https://github.com/anomalyco/blood">Blood</a> is a young programming language that compiles straight to machine code. The calculator, the text editor and the window are all written in it, and there's no web browser hiding inside the app. That helps keep it small and quick.</p>
+      <p>A little Objective-C handles the Mac's Services menu and the updates.</p>
+      <p>And yes, a language called Blood is how a calculator ended up being a vampire.</p>
+    </div>
+  </section>
+
+  <section id="open">
+    <div class="w">
+      <h2>Opening it the first time</h2>
+      <p>This is a preview and I haven't registered it with Apple yet, so macOS will say it can't check the app. You do this once:</p>
+      <ol>
+        <li>Unzip it and move Countess to Applications.</li>
+        <li>Open it. When macOS complains, click Done.</li>
+        <li>Go to System Settings, then Privacy &amp; Security. Scroll down to the message about Countess and click Open Anyway.</li>
+      </ol>
+      <p>After that it updates itself. A button shows up when there's a new version, and nothing happens until you click it.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <h2>Your notes stay on your Mac</h2>
+      <p>They're plain text files in a folder you can open. Countess goes online to fetch exchange rates and, once a day, to look for a new version. It never sends your notes anywhere. This page doesn't track you either.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="w"><a href="https://github.com/kunalghate/Countess">GitHub</a><a href="https://github.com/kunalghate/Countess/releases">All versions</a><a href="https://github.com/kunalghate/Countess/issues">Report a wrong answer</a></div></footer>
+<script>
+"use strict"
+const root = document.documentElement, $ = id => document.getElementById(id)
+
+// The same three looks as the app, in the same order.
+const next = { light: "dark", dark: "sanguine", sanguine: "light" }
+const title = t => t[0].toUpperCase() + t.slice(1)
+function look(t) {
+  root.dataset.look = t
+  $("look").textContent = title(next[t])
+  $("look").setAttribute("aria-label", "Switch to the " + title(next[t]) + " look")
+  $("shot").src = "app-" + t + ".png"
+}
+look(root.dataset.look)
+$("look").onclick = () => { look(next[root.dataset.look]); try { localStorage.setItem("look", root.dataset.look) } catch (e) {} }
+
+// The note at the top. It only knows how to do these five lines. The app does the rest.
+const v = { candle: 38, count: 6, cloak: 210, organ: 1340, cousins: 4 }
+const money = n => n.toLocaleString("en-US", { style: "currency", currency: "USD" })
+const first = $("hint").textContent
+function work() {
+  const candles = v.candle * v.count, total = candles + v.cloak + v.organ
+  $("o1").textContent = money(candles)
+  $("o2").textContent = money(v.cloak)
+  $("o3").textContent = money(v.organ)
+  $("o4").textContent = money(total)
+  $("o5").textContent = money(total / v.cousins)
+  $("hint").textContent = v.count === 0 ? "A ball in the dark. Bold." : v.cousins === 13 ? "Thirteen at the table. Careful." : v.cloak === 0 ? "You can't go without a cloak." : v.count >= 100 ? "Mind the curtains." : first
+}
+for (const el of document.querySelectorAll(".drag")) {
+  const k = el.dataset.k, step = +el.dataset.step, low = k === "cousins" ? 1 : 0, high = 9999
+  let from = null
+  const set = n => {
+    v[k] = Math.min(high, Math.max(low, n))
+    el.textContent = v[k].toLocaleString("en-US")
+    el.setAttribute("aria-valuenow", v[k])
+    work()
+  }
+  const end = () => { from = null; el.classList.remove("on") }
+  el.tabIndex = 0
+  for (const [a, b] of [["role", "spinbutton"], ["aria-label", el.dataset.name], ["aria-valuemin", low], ["aria-valuemax", high], ["aria-valuenow", v[k]]]) el.setAttribute(a, b)
+  el.onpointerdown = e => { el.setPointerCapture(e.pointerId); from = { x: e.clientX, n: v[k] }; el.classList.add("on") }
+  el.onpointermove = e => { if (from) set(from.n + Math.round((e.clientX - from.x) / 6) * step) }
+  el.onpointerup = el.onpointercancel = end
+  el.onkeydown = e => {
+    const by = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]
+    if (by) { e.preventDefault(); set(v[k] + by * step) }
+  }
+}
+</script>
+</body>
+</html>

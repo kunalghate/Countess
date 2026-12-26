@@ -10,7 +10,7 @@ Notepad calculator for macOS. Inspired by [Numi](https://numi.app/), written in 
 
 ## Install
 
-1. Download `Countess-0.2.14.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+1. Download `Countess-0.2.15.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
 2. Move **Countess** to your Applications folder.
 3. Open it. macOS will say it can't check the app. Click **Done**.
 4. Open **System Settings → Privacy & Security**, scroll down to the message about Countess, and click **Open Anyway**.
@@ -29,10 +29,12 @@ Steps 3 and 4 are only for the first time. New versions show an **Update** butto
 | Running | `8 km in 44 min`, `half marathon at 5:15/km` |
 | Bills and counts | `$45 per person for 6 people`, `$90 + 20% tip split 3 ways` |
 | Loans and savings | `monthly repayment on $18,500 over 4 years at 5.2%` |
+| Graphs | `f(x) = x^2 - 3x`, `plot sin(x) from 0 to 10` |
+| Equations | `x^2 - 5x + 6 = 0`, `price * 1.08 = $54` |
 | Your own names | `candles = $38`, then `candles * 6` |
 | Just for fun | `roll 3d8`, `9 ft in bananas` |
 
-The footer shows the formula behind the line you're on, such as `500 − 90` for `18% discount on 500`. Click it or press ⌘E to see it with fractions and copy it as LaTeX. `total` adds up the lines above. Hold ⌥ and drag a number to change it. ⌘, opens the settings and ⌘? opens examples of everything it understands, by topic, and all the shortcuts.
+The footer shows the formula behind the line you're on, such as `500 − 90` for `18% discount on 500`. Click it or press ⌘E to see it with fractions and copy it as LaTeX. For an equation it shows the steps and a graph, and for other results it can graph what happens when one of the numbers changes. `total` adds up the lines above. Hold ⌥ and drag a number to change it. ⌘, opens the settings and ⌘? opens examples of everything it understands, by topic, and all the shortcuts.
 
 ![The same note in the light theme](images/light.png)
 

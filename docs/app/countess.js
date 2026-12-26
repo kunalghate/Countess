@@ -73,7 +73,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   const ui = await openWindow(wasm, w, h, matchMedia('(prefers-reduced-motion: reduce)').matches)
   const e = ui.exports
   let raf = 0, timer = 0, leaving = false, composing = false, frame = null
-  const spot = { x: 0, y: 0, scroll: 0, cursor: 0, side: 0, look: -1, foot: 30, edge: 0 }
+  const spot = { x: 0, y: 0, scroll: 0, cursor: 0, side: 0, look: -1, foot: 30, edge: 0, plot: [0, 0, 0, 0], dot: false }
 
   function tell(kind, data = '') {
     const bytes = typeof data === 'string' ? coder.encode(data) : data
@@ -106,14 +106,16 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
     }
   }
 
-  const eyes = ui.alloc(32)
+  const eyes = ui.alloc(52)
   function look() {
-    ui.guard(() => e.look_surface(ui.handle, eyes, 8))
-    const f = new Float32Array(e.memory.buffer, eyes, 8)
+    ui.guard(() => e.look_surface(ui.handle, eyes, 13))
+    const f = new Float32Array(e.memory.buffer, eyes, 13)
     ;[spot.x, spot.y, spot.scroll, spot.cursor, spot.side] = f
     keys.style.transform = `translate(${Math.min(Math.max(spot.x, 0), w - 4)}px,${Math.min(Math.max(spot.y, 0), h - 24)}px)`
     spot.foot = f[6]
     spot.edge = f[7]
+    spot.plot = [f[8], f[9], f[10], f[11]]
+    spot.dot = f[12] > 0
     if (f[5] !== spot.look) onLook(LOOKS[spot.look = f[5]])
   }
 
@@ -171,10 +173,14 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   const bits = ev => ((pc ? ev.ctrlKey : ev.metaKey) ? 1 : 0) | (ev.shiftKey ? 2 : 0) | (ev.altKey ? 4 : 0) | (!pc && ev.ctrlKey ? 8 : 0)
   const at = ev => { const r = canvas.getBoundingClientRect(); return [Math.round((ev.clientX - r.left) * 16), Math.round((ev.clientY - r.top) * 16)] }
 
+  // Whether a place, in sixteenths of a pixel, is on the open graph.
+  const onPlot = ([x, y]) => { const [l, t, pw, ph] = spot.plot; return x >= l * 16 && y >= t * 16 && x < (l + pw) * 16 && y < (t + ph) * 16 }
+
   function point(ev) {
     const [x, y] = at(ev).map(v => v / 16)
     const inNote = x > spot.side && y > 52 && y < h - spot.foot
     const over = frame?.controls.some(c => x >= c.rect[0] && y >= c.rect[1] && x < c.rect[0] + c.rect[2] && y < c.rect[1] + c.rect[3])
+    if (onPlot(at(ev))) { canvas.style.cursor = spot.dot ? 'ew-resize' : 'crosshair'; return }
     canvas.style.cursor = inNote ? ['default', 'text', 'ew-resize', 'pointer'][spot.cursor] : over ? 'pointer' : 'default'
   }
 
@@ -182,7 +188,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   canvas.addEventListener('pointerdown', ev => {
     if (ev.button !== 0 || !ev.isPrimary) return
     if (ev.pointerType === 'touch') {
-      finger = { x: ev.clientX, y: ev.clientY, moved: false, edge: null }
+      finger = { x: ev.clientX, y: ev.clientY, moved: false, edge: null, plot: onPlot(at(ev)) && at(ev) }
       // A finger is wider than the edge of the answers, so near it counts as on it.
       const [x, y] = at(ev).map(v => v / 16)
       if (spot.edge && Math.abs(x - spot.edge) < 14 && y > 52 && y < h - spot.foot) finger.edge = spot.edge - x
@@ -206,7 +212,19 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
       send(EV.move, 0, x + by, y)
       return
     }
-    if (finger.moved) finger.edge = null
+    // On a graph it takes the dot if it's on it, and otherwise reads the curve.
+    if (finger.plot && (finger.part || (finger.moved && Math.abs(ev.clientX - finger.x) > Math.abs(ev.clientY - finger.y)))) {
+      if (!finger.part) {
+        send(EV.move, 0, ...finger.plot)
+        finger.dot = spot.dot
+        if (finger.dot) send(EV.down, 0, ...finger.plot)
+        canvas.setPointerCapture(ev.pointerId)
+      }
+      finger.part = true
+      send(EV.move, 0, ...at(ev))
+      return
+    }
+    if (finger.moved) finger.edge = finger.plot = null
   })
 
   // Swiping. What's under the finger scrolls if it can, and otherwise the page does. The browser
@@ -229,7 +247,8 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
     gliding = requestAnimationFrame(on)
   }
   canvas.addEventListener('touchstart', ev => {
-    if (ev.touches.length > 1) { pan = null; return }
+    // A swipe over a graph is for the page, as a scroll there zooms.
+    if (ev.touches.length > 1 || onPlot(at(ev.touches[0]))) { pan = null; return }
     const t = ev.touches[0], place = at(t), y = place[1] / 16
     // A touch stops a glide, and does nothing else then. The buttons above and below always work.
     const caught = !!gliding && y > 52 && y < h - spot.foot
@@ -283,10 +302,10 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
         send(EV.move, 0, ...at(ev))
         send(EV.down, 0, ...at(ev))
         send(EV.up, 0, ...at(ev))
-        // A finger that's gone doesn't point at anything.
-        send(EV.move, 0, -16, -16)
+        // A finger that's gone doesn't point at anything, but what it read off a graph stays.
+        if (!finger.plot) send(EV.move, 0, -16, -16)
       }
-      if (finger?.part) { send(EV.up, 0, ...at(ev)); send(EV.move, 0, -16, -16) }
+      if (finger?.part && (!finger.plot || finger.dot)) { send(EV.up, 0, ...at(ev)); send(EV.move, 0, -16, -16) }
       finger = null
       return
     }
@@ -299,10 +318,12 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   canvas.addEventListener('pointercancel', () => { finger = null; send(EV.blur) })
   canvas.addEventListener('pointerleave', ev => { if (ev.pointerType !== 'touch' && !canvas.hasPointerCapture(ev.pointerId)) send(EV.move, 0, -16, -16) })
   canvas.addEventListener('wheel', ev => {
-    if (ev.ctrlKey || ev.metaKey) return
+    // A pinch on a trackpad comes as a scroll with ⌃, and zooms the graph rather than the page.
+    const plot = onPlot(at(ev))
+    if ((ev.ctrlKey && !plot) || ev.metaKey) return
     const by = ev.deltaMode === 1 ? 24 : ev.deltaMode === 2 ? h : 1
     rest()
-    const more = full || reach(at(ev), -ev.deltaY)
+    const more = full || plot || reach(at(ev), -ev.deltaY)
     send(EV.move, 0, ...at(ev))
     send(EV.scroll, 1 << 22, Math.round(-ev.deltaX * by * 16), Math.round(-ev.deltaY * by * 16))
     // At either end, the page scrolls instead.

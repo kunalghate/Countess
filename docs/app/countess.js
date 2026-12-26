@@ -3,7 +3,7 @@ import { openWindow } from './blood/window.js'
 import { decodeHalf, drawQuads2d, labels } from './blood/render.js'
 
 const EV = { resize: 2, move: 3, down: 4, up: 5, scroll: 6, key: 7, blur: 12, mods: 14, access: 17 }
-const TELL = { rates: 2, note: 3, prefs: 4, start: 5, clock: 6, type: 7, compose: 8, mono: 9, pc: 10, dark: 11, zones: 12, focus: 13 }
+const TELL = { rates: 2, note: 3, prefs: 4, start: 5, clock: 6, type: 7, compose: 8, mono: 9, pc: 10, dark: 11, zones: 12, focus: 13, reach: 14 }
 const KEYS = {
   Enter: 13, Tab: 9, Escape: 27, Backspace: 127, Delete: 63272, ArrowUp: 63232, ArrowDown: 63233,
   ArrowLeft: 63234, ArrowRight: 63235, Home: 63273, End: 63275, PageUp: 63276, PageDown: 63277,
@@ -181,13 +181,14 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   let finger = null
   canvas.addEventListener('pointerdown', ev => {
     if (ev.button !== 0 || !ev.isPrimary) return
-    if (ev.pointerType === 'touch') { 
-      finger = { x: ev.clientX, y: ev.clientY, last: ev.clientY, moved: false, edge: null }
+    if (ev.pointerType === 'touch') {
+      finger = { x: ev.clientX, y: ev.clientY, moved: false, edge: null }
       // A finger is wider than the edge of the answers, so near it counts as on it.
       const [x, y] = at(ev).map(v => v / 16)
       if (spot.edge && Math.abs(x - spot.edge) < 14 && y > 52 && y < h - spot.foot) finger.edge = spot.edge - x
       return
     }
+    rest()
     ev.preventDefault()
     keys.focus({ preventScroll: true })
     canvas.setPointerCapture(ev.pointerId)
@@ -198,7 +199,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
     if (ev.pointerType !== 'touch') { send(EV.move, bits(ev), ...at(ev)); point(ev); return }
     if (!finger) return
     if (Math.hypot(ev.clientX - finger.x, ev.clientY - finger.y) > 8) finger.moved = true
-    if (finger.moved && finger.edge !== null && (finger.part || Math.abs(ev.clientX - finger.x) > Math.abs(ev.clientY - finger.y))) {
+    if (finger.moved && finger.edge !== null && !pan?.mine && (finger.part || Math.abs(ev.clientX - finger.x) > Math.abs(ev.clientY - finger.y))) {
       const [x, y] = at(ev), by = Math.round(finger.edge * 16)
       if (!finger.part) { send(EV.move, 0, Math.round(spot.edge * 16), y); send(EV.down, 0, Math.round(spot.edge * 16), y); canvas.setPointerCapture(ev.pointerId) }
       finger.part = true
@@ -206,17 +207,79 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
       return
     }
     if (finger.moved) finger.edge = null
-    if (finger.moved && full) {
-      send(EV.move, 0, ...at(ev))
-      send(EV.scroll, 1 << 22, 0, Math.round((ev.clientY - finger.last) * 16))
-      finger.last = ev.clientY
-    }
   })
+
+  // Swiping. What's under the finger scrolls if it can, and otherwise the page does. The browser
+  // only asks once, at the first move, so that's when a swipe becomes the app's or the page's.
+  let pan = null, gliding = 0
+  const rest = () => { cancelAnimationFrame(gliding); gliding = 0 }
+  const scroll = by => send(EV.scroll, 1 << 22, 0, Math.round(by * 16))
+  // Whether what's at a place, in sixteenths of a pixel, can still follow a finger that goes `by`.
+  const reach = ([x, y], by) => tell(TELL.reach, `${x} ${y} ${by < 0 ? 1 : 0}`)
+  function glide(speed, place) {
+    let then = performance.now()
+    const on = now => {
+      const ms = Math.min(Math.max(now - then, 1), 64)
+      then = now
+      speed *= 0.998 ** ms
+      if (Math.abs(speed) < 0.03 || !reach(place, speed)) { rest(); send(EV.move, 0, -16, -16); return }
+      scroll(speed * ms)
+      gliding = requestAnimationFrame(on)
+    }
+    gliding = requestAnimationFrame(on)
+  }
+  canvas.addEventListener('touchstart', ev => {
+    if (ev.touches.length > 1) { pan = null; return }
+    const t = ev.touches[0], place = at(t), y = place[1] / 16
+    // A touch stops a glide, and does nothing else then. The buttons above and below always work.
+    const caught = !!gliding && y > 52 && y < h - spot.foot
+    pan = { place, x: t.clientX, y: t.clientY, last: t.clientY, moved: false, mine: null, caught, trail: [] }
+    rest()
+  }, { passive: true })
+  canvas.addEventListener('touchmove', ev => {
+    if (finger?.part && ev.cancelable) ev.preventDefault()
+    if (!pan || finger?.part) return
+    const t = ev.touches[0], x = t.clientX - pan.x, y = t.clientY - pan.y
+    if (pan.mine === null) {
+      if (!y || Math.abs(x) > Math.abs(y)) return
+      // While the page glides, it keeps the finger.
+      pan.mine = (full || ev.cancelable) && reach(pan.place, y)
+      if (pan.mine) send(EV.move, 0, ...pan.place)
+    }
+    if (!pan.mine) return
+    if (ev.cancelable) ev.preventDefault()
+    if (!pan.moved) {
+      if (Math.hypot(x, y) <= 8) return
+      pan.moved = true
+      pan.last = t.clientY
+    }
+    if (t.clientY !== pan.last) scroll(t.clientY - pan.last)
+    pan.last = t.clientY
+    pan.trail.push([ev.timeStamp, t.clientY])
+    while (ev.timeStamp - pan.trail[0][0] > 100) pan.trail.shift()
+  }, { passive: false })
+  canvas.addEventListener('touchend', ev => {
+    const was = pan
+    pan = null
+    // No click either, or the keyboard would come up.
+    if (was?.caught && !was.moved) ev.preventDefault()
+    if (!was?.mine) return
+    if (!was.moved) {
+      // A tap that wavered. The browser may not call that a click.
+      const y = was.y - canvas.getBoundingClientRect().top
+      if (!was.caught && y > 52 && y < h - spot.foot) keys.focus({ preventScroll: true })
+      return
+    }
+    const [from, to] = [was.trail[0], was.trail.at(-1)]
+    const speed = ev.timeStamp - to[0] < 60 && to[0] > from[0] ? (to[1] - from[1]) / (to[0] - from[0]) : 0
+    if (Math.abs(speed) > 0.1) glide(speed, was.place); else send(EV.move, 0, -16, -16)
+  })
+  canvas.addEventListener('touchcancel', () => { pan = null })
   canvas.addEventListener('pointerup', ev => {
     if (!ev.isPrimary) return
     if (ev.pointerType === 'touch') {
       // A tap counts once the finger is up, so that scrolling never types or presses anything.
-      if (finger && !finger.moved) {
+      if (finger && !finger.moved && !pan?.caught) {
         send(EV.move, 0, ...at(ev))
         send(EV.down, 0, ...at(ev))
         send(EV.up, 0, ...at(ev))
@@ -238,20 +301,22 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   canvas.addEventListener('wheel', ev => {
     if (ev.ctrlKey || ev.metaKey) return
     const by = ev.deltaMode === 1 ? 24 : ev.deltaMode === 2 ? h : 1
-    const before = spot.scroll
+    rest()
+    const more = full || reach(at(ev), -ev.deltaY)
     send(EV.move, 0, ...at(ev))
     send(EV.scroll, 1 << 22, Math.round(-ev.deltaX * by * 16), Math.round(-ev.deltaY * by * 16))
-    // At either end of the note, the page scrolls instead. Over a panel, it stays where it is.
-    if (full || spot.scroll !== before || !spot.cursor) ev.preventDefault()
+    // At either end, the page scrolls instead.
+    if (more) ev.preventDefault()
   }, { passive: false })
 
   // The text area always holds one character, so that phones have something to delete.
   const reset = () => { keys.value = ' '; keys.setSelectionRange(1, 1) }
-  const type = text => { if (text) { tell(TELL.type, text); send() } }
+  const type = text => { rest(); if (text) { tell(TELL.type, text); send() } }
   // Shortcuts the app takes. Others stay with the browser, which won't give up a few like ⌘N and ⌘T.
   const taken = (c, ev) => ev.shiftKey ? 'zck/?=+'.includes(c) : ev.altKey ? c === 'c' : 'zacxdef/\\=+-0[],'.includes(c)
 
   keys.addEventListener('keydown', ev => {
+    rest()
     if (ev.isComposing || ev.keyCode === 229) return
     if (ev.key === 'Alt' || ev.key === 'Shift') {
       if (pc && ev.key === 'Alt') ev.preventDefault()

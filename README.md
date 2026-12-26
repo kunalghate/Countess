@@ -10,7 +10,7 @@ Notepad calculator for macOS. Inspired by [Numi](https://numi.app/), written in 
 
 ## Install
 
-1. Download `Countess-0.2.8.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+1. Download `Countess-0.2.9.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
 2. Move **Countess** to your Applications folder.
 3. Open it. macOS will say it can't check the app. Click **Done**.
 4. Open **System Settings → Privacy & Security**, scroll down to the message about Countess, and click **Open Anyway**.
@@ -22,7 +22,7 @@ Steps 3 and 4 are only for the first time. New versions show an **Update** butto
 | | |
 |---|---|
 | Everyday math | `$64 + 18%`, `13 is what % of 52`, `split $76.50 between 4` |
-| Money and units | `£48 in USD`, `5 ft 9 in in cm`, `40 mpg in L/100km` |
+| Money and units | `£48 in USD`, `5'10" in cm`, `40 mpg in L/100km` |
 | Dates and times | `today + 12 workdays`, `days until Halloween`, `21:15 to 23:50` |
 | Travel | `OSL to HND`, `time in Bucharest`, `9 am LHR in SYD` |
 | Cooking | `3 cups oats in g`, `2 1/2 sticks butter in g` |

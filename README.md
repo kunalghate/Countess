@@ -10,7 +10,7 @@ Notepad calculator for macOS. Inspired by [Numi](https://numi.app/), written in 
 
 ## Install
 
-1. Download `Countess-0.2.13.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+1. Download `Countess-0.2.14.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
 2. Move **Countess** to your Applications folder.
 3. Open it. macOS will say it can't check the app. Click **Done**.
 4. Open **System Settings → Privacy & Security**, scroll down to the message about Countess, and click **Open Anyway**.
@@ -35,6 +35,14 @@ Steps 3 and 4 are only for the first time. New versions show an **Update** butto
 The footer shows the formula behind the line you're on, such as `500 − 90` for `18% discount on 500`. Click it or press ⌘E to see it with fractions and copy it as LaTeX. `total` adds up the lines above. Hold ⌥ and drag a number to change it. ⌘, opens the settings and ⌘? opens examples of everything it understands, by topic, and all the shortcuts.
 
 ![The same note in the light theme](images/light.png)
+
+## Quick bar
+
+![One line with 18% of 240 and its answer 43.2 on the right](images/bar.png)
+
+⌃= opens one line over the app you're in. Return copies the answer and closes it, ⌘Return goes on in the window, and ↑ brings back earlier lines. They're saved in a note called Quick, so `* 2` goes on from the last answer.
+
+Closing the window leaves Countess in the menu bar, where a click on the icon opens the same bar. ⌘Q quits. The settings change the keys, hide the icon and open Countess at login.
 
 ## Notes
 

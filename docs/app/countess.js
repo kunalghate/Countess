@@ -1,6 +1,6 @@
 // Runs Countess in a page: hands events to the Blood program, draws what it returns, and keeps the notes.
 import { openWindow } from './blood/window.js'
-import { drawQuads2d, labels } from './blood/render.js'
+import { decodeHalf, drawQuads2d, labels } from './blood/render.js'
 
 const EV = { resize: 2, move: 3, down: 4, up: 5, scroll: 6, key: 7, blur: 12, mods: 14, access: 17 }
 const TELL = { rates: 2, note: 3, prefs: 4, start: 5, clock: 6, type: 7, compose: 8, mono: 9, pc: 10, dark: 11, zones: 12, focus: 13 }
@@ -8,6 +8,29 @@ const KEYS = {
   Enter: 13, Tab: 9, Escape: 27, Backspace: 127, Delete: 63272, ArrowUp: 63232, ArrowDown: 63233,
   ArrowLeft: 63234, ArrowRight: 63235, Home: 63273, End: 63275, PageUp: 63276, PageDown: 63277,
 }
+// The icons, which are lines and arcs. Blood's own renderer for pages leaves them out.
+function strokes(ctx, f, scale, overlay) {
+  if (!f.strokeCount) return
+  const d = new DataView(f.strokes.buffer, f.strokes.byteOffset), clips = new DataView(f.clips.buffer, f.clips.byteOffset)
+  const num = (v, p) => v.getFloat32(p, true), half = p => decodeHalf(d.getUint16(p, true))
+  const byte = v => Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055))
+  for (let i = 0; i < f.strokeCount; i++) {
+    const p = i * 64, slot = d.getUint32(p + 48, true), caps = d.getUint32(p + 56, true), a = half(p + 46)
+    if (!!(caps & 4) !== overlay || !(a > 0)) continue
+    ctx.save()
+    ctx.setTransform(scale, 0, 0, scale, 0, 0)
+    if (slot < f.clipCount) { ctx.beginPath(); ctx.rect(num(clips, slot * 32), num(clips, slot * 32 + 4), num(clips, slot * 32 + 8), num(clips, slot * 32 + 12)); ctx.clip() }
+    ctx.strokeStyle = `rgba(${byte(half(p + 40) / a)},${byte(half(p + 42) / a)},${byte(half(p + 44) / a)},${a})`
+    ctx.lineWidth = num(d, p + 24) * 2
+    ctx.lineCap = caps & 1 ? 'round' : 'butt'
+    ctx.beginPath()
+    if (d.getUint32(p + 60, true) === 2) ctx.arc(num(d, p), num(d, p + 4), num(d, p + 16), num(d, p + 8), num(d, p + 12))
+    else { ctx.moveTo(num(d, p), num(d, p + 4)); ctx.lineTo(num(d, p + 16), num(d, p + 20)) }
+    ctx.stroke()
+    ctx.restore()
+  }
+}
+
 const MONO = 'ui-monospace,SFMono-Regular,Menlo,monospace'
 const NOTE = 'countess:note:', PREFS = 'countess:prefs', RATES = 'countess:rates'
 const SHARED = 'shared.txt'
@@ -50,7 +73,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   const ui = await openWindow(wasm, w, h, matchMedia('(prefers-reduced-motion: reduce)').matches)
   const e = ui.exports
   let raf = 0, timer = 0, leaving = false, composing = false, frame = null
-  const spot = { x: 0, y: 0, scroll: 0, cursor: 0, side: 0, look: -1, foot: 30 }
+  const spot = { x: 0, y: 0, scroll: 0, cursor: 0, side: 0, look: -1, foot: 30, edge: 0 }
 
   function tell(kind, data = '') {
     const bytes = typeof data === 'string' ? coder.encode(data) : data
@@ -83,13 +106,14 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
     }
   }
 
-  const eyes = ui.alloc(28)
+  const eyes = ui.alloc(32)
   function look() {
-    ui.guard(() => e.look_surface(ui.handle, eyes, 7))
-    const f = new Float32Array(e.memory.buffer, eyes, 7)
+    ui.guard(() => e.look_surface(ui.handle, eyes, 8))
+    const f = new Float32Array(e.memory.buffer, eyes, 8)
     ;[spot.x, spot.y, spot.scroll, spot.cursor, spot.side] = f
     keys.style.transform = `translate(${Math.min(Math.max(spot.x, 0), w - 4)}px,${Math.min(Math.max(spot.y, 0), h - 24)}px)`
     spot.foot = f[6]
+    spot.edge = f[7]
     if (f[5] !== spot.look) onLook(LOOKS[spot.look = f[5]])
   }
 
@@ -124,8 +148,10 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
     raf = timer = 0
     frame = ui.step(performance.now(), kind, mods, a, b)
     drawQuads2d(ctx, frame, w, h, scale, 'base', true)
+    strokes(ctx, frame, scale, false)
     labels(ctx, frame.runs, w, h, scale, 'base', false)
     drawQuads2d(ctx, frame, w, h, scale, 'overlay', false)
+    strokes(ctx, frame, scale, true)
     labels(ctx, frame.runs, w, h, scale, 'overlay', false)
     ask()
     look()
@@ -155,7 +181,13 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   let finger = null
   canvas.addEventListener('pointerdown', ev => {
     if (ev.button !== 0 || !ev.isPrimary) return
-    if (ev.pointerType === 'touch') { finger = { x: ev.clientX, y: ev.clientY, last: ev.clientY, moved: false }; return }
+    if (ev.pointerType === 'touch') { 
+      finger = { x: ev.clientX, y: ev.clientY, last: ev.clientY, moved: false, edge: null }
+      // A finger is wider than the edge of the answers, so near it counts as on it.
+      const [x, y] = at(ev).map(v => v / 16)
+      if (spot.edge && Math.abs(x - spot.edge) < 14 && y > 52 && y < h - spot.foot) finger.edge = spot.edge - x
+      return
+    }
     ev.preventDefault()
     keys.focus({ preventScroll: true })
     canvas.setPointerCapture(ev.pointerId)
@@ -166,6 +198,14 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
     if (ev.pointerType !== 'touch') { send(EV.move, bits(ev), ...at(ev)); point(ev); return }
     if (!finger) return
     if (Math.hypot(ev.clientX - finger.x, ev.clientY - finger.y) > 8) finger.moved = true
+    if (finger.moved && finger.edge !== null && (finger.part || Math.abs(ev.clientX - finger.x) > Math.abs(ev.clientY - finger.y))) {
+      const [x, y] = at(ev), by = Math.round(finger.edge * 16)
+      if (!finger.part) { send(EV.move, 0, Math.round(spot.edge * 16), y); send(EV.down, 0, Math.round(spot.edge * 16), y); canvas.setPointerCapture(ev.pointerId) }
+      finger.part = true
+      send(EV.move, 0, x + by, y)
+      return
+    }
+    if (finger.moved) finger.edge = null
     if (finger.moved && full) {
       send(EV.move, 0, ...at(ev))
       send(EV.scroll, 1 << 22, 0, Math.round((ev.clientY - finger.last) * 16))
@@ -180,7 +220,10 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
         send(EV.move, 0, ...at(ev))
         send(EV.down, 0, ...at(ev))
         send(EV.up, 0, ...at(ev))
+        // A finger that's gone doesn't point at anything.
+        send(EV.move, 0, -16, -16)
       }
+      if (finger?.part) { send(EV.up, 0, ...at(ev)); send(EV.move, 0, -16, -16) }
       finger = null
       return
     }
@@ -206,7 +249,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   const reset = () => { keys.value = ' '; keys.setSelectionRange(1, 1) }
   const type = text => { if (text) { tell(TELL.type, text); send() } }
   // Shortcuts the app takes. Others stay with the browser, which won't give up a few like ⌘N and ⌘T.
-  const taken = (c, ev) => ev.shiftKey ? 'zck/?=+'.includes(c) : ev.altKey ? c === 'c' : 'zacxdef/\\=+-0[]'.includes(c)
+  const taken = (c, ev) => ev.shiftKey ? 'zck/?=+'.includes(c) : ev.altKey ? c === 'c' : 'zacxdef/\\=+-0[],'.includes(c)
 
   keys.addEventListener('keydown', ev => {
     if (ev.isComposing || ev.keyCode === 229) return
@@ -221,7 +264,6 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
     leaving = ev.key === 'Escape'
     if (code) {
       ev.preventDefault()
-      if (code === 127 && (mods & 3) === 3 && !confirm('Delete this note?')) return
       send(EV.key, mods, code)
       return
     }

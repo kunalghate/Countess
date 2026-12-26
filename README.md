@@ -10,7 +10,7 @@ Notepad calculator for macOS. Inspired by [Numi](https://numi.app/), written in 
 
 ## Install
 
-1. Download `Countess-0.2.5.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+1. Download `Countess-0.2.6.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
 2. Move **Countess** to your Applications folder.
 3. Open it. macOS will say it can't check the app. Click **Done**.
 4. Open **System Settings → Privacy & Security**, scroll down to the message about Countess, and click **Open Anyway**.
@@ -31,7 +31,7 @@ Steps 3 and 4 are only for the first time. New versions show an **Update** butto
 | Your own names | `candles = $38`, then `candles * 6` |
 | Just for fun | `roll 3d8`, `9 ft in bananas` |
 
-The footer shows the formula behind the line you're on, such as `$100 − 10%` for `10% discount on $100`. Click it or press ⌘E to see it with fractions and copy it as LaTeX. `total` adds up the lines above. Hold ⌥ and drag a number to change it. ⌘? lists all the shortcuts.
+The footer shows the formula behind the line you're on, such as `$100 − 10%` for `10% discount on $100`. Click it or press ⌘E to see it with fractions and copy it as LaTeX. `total` adds up the lines above. Hold ⌥ and drag a number to change it. ⌘, opens the settings and ⌘? lists all the shortcuts.
 
 ![The same note in the light theme](images/light.png)
 
@@ -44,7 +44,7 @@ Notes are in `~/Library/Application Support/Countess`, encrypted with AES-256. T
 - Version 0.2.0 and earlier saved plain text, so backups from then aren't encrypted.
 - Notes in the [browser version](https://kunalghate.github.io/Countess/) aren't encrypted.
 
-The app goes online for exchange rates from Coinbase and a daily version check on GitHub. To turn off the check, press ⌘? and click **Updates**.
+The app goes online for exchange rates from Coinbase and a daily version check on GitHub. You can turn the check off in the settings (⌘,).
 
 ## Problems and ideas
 

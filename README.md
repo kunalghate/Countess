@@ -10,7 +10,7 @@ Notepad calculator for macOS. Inspired by [Numi](https://numi.app/), written in 
 
 ## Install
 
-1. Download `Countess-0.2.16.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+1. Download `Countess-0.2.17.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
 2. Move **Countess** to your Applications folder.
 3. Open it. macOS will say it can't check the app. Click **Done**.
 4. Open **System Settings → Privacy & Security**, scroll down to the message about Countess, and click **Open Anyway**.
@@ -49,7 +49,7 @@ Closing the window leaves Countess in the menu bar, where a click on the icon op
 
 ## Notes
 
-Notes are in `~/Library/Application Support/Countess`, encrypted with AES-256. The key is in your login Keychain under “Countess notes”. After each update macOS asks for your password once: choose **Always Allow**.
+Notes are in `~/Library/Application Support/Countess`, encrypted with AES-256. The key is in your login Keychain under “Countess notes”. After updating from 0.2.16 or earlier, macOS asks for your password once: choose **Always Allow**.
 
 - Without the key, the notes can't be recovered. Time Machine and Migration Assistant copy it with the login keychain. ⇧⌘E saves every note as plain text in Downloads.
 - Anyone using your Mac while it's unlocked can open Countess and read them.

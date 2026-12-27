@@ -10,12 +10,10 @@ Notepad calculator for macOS. Inspired by [Numi](https://numi.app/), written in 
 
 ## Install
 
-1. Download `Countess-0.2.19.zip` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
-2. Move **Countess** to your Applications folder.
-3. Open it. macOS will say it can't check the app. Click **Done**.
-4. Open **System Settings → Privacy & Security**, scroll down to the message about Countess, and click **Open Anyway**.
+1. Download `Countess-0.2.20.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+2. Drag **Countess** to **Applications**.
 
-Steps 3 and 4 are only for the first time. New versions show an **Update** button at the top of the window.
+New versions show an **Update** button at the top of the window. **Check for Updates…** in the Countess menu looks right away.
 
 ## What you can write
 

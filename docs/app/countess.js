@@ -3,7 +3,7 @@ import { openWindow } from './blood/window.js'
 import { decodeHalf, drawQuads2d, labels } from './blood/render.js'
 
 const EV = { resize: 2, move: 3, down: 4, up: 5, scroll: 6, key: 7, blur: 12, mods: 14, access: 17 }
-const TELL = { rates: 2, note: 3, prefs: 4, start: 5, clock: 6, type: 7, compose: 8, mono: 9, pc: 10, dark: 11, zones: 12, focus: 13, reach: 14, keys: 15 }
+const TELL = { rates: 2, note: 3, prefs: 4, start: 5, clock: 6, type: 7, compose: 8, mono: 9, pc: 10, dark: 11, zones: 12, focus: 13, reach: 14, keys: 15, paste: 16 }
 const KEYS = {
   Enter: 13, Tab: 9, Escape: 27, Backspace: 127, Delete: 63272, ArrowUp: 63232, ArrowDown: 63233,
   ArrowLeft: 63234, ArrowRight: 63235, Home: 63273, End: 63275, PageUp: 63276, PageDown: 63277,
@@ -332,7 +332,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
 
   // The text area always holds one character, so that phones have something to delete.
   const reset = () => { keys.value = ' '; keys.setSelectionRange(1, 1) }
-  const type = text => { rest(); if (text) { tell(TELL.type, text); send() } }
+  const type = (text, how = TELL.type) => { rest(); if (text) { tell(how, text); send() } }
   // Shortcuts the app takes. Others stay with the browser, which won't give up a few like ⌘N and ⌘T.
   const taken = (c, ev) => ev.shiftKey ? 'zck/?=+'.includes(c) : ev.altKey ? c === 'c' : 'zacxdefk/\\=+-0[],'.includes(c)
 
@@ -385,7 +385,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   })
   keys.addEventListener('paste', ev => {
     ev.preventDefault()
-    type((ev.clipboardData?.getData('text/plain') ?? '').replace(/\r\n?/g, '\n'))
+    type((ev.clipboardData?.getData('text/plain') ?? '').replace(/\r\n?/g, '\n'), TELL.paste)
   })
   keys.addEventListener('blur', () => { leaving = false; if (!ui.dead) send(EV.mods, 0) })
 

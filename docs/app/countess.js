@@ -413,7 +413,9 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   const files = store.keys().filter(k => k.startsWith(NOTE)).map(k => k.slice(NOTE.length))
   files.sort((a, b) => (a === SHARED) - (b === SHARED) || (a < b ? 1 : -1))
   for (const f of files) tell(TELL.note, `${f}\n${store.get(NOTE + f)}`)
-  tell(TELL.prefs, store.get(PREFS) ?? '')
+  // What a plain $ is comes from the country until it's saved with the settings.
+  const country = /-([A-Z]{2})\b/.exec(navigator.language ?? '')?.[1] ?? ''
+  tell(TELL.prefs, `country=${country}\n${store.get(PREFS) ?? ''}`)
   const zone = () => (Intl.DateTimeFormat().resolvedOptions().timeZone ?? 'UTC').split('/').pop().replaceAll('_', ' ')
   let place = zone()
   tell(TELL.start, place)

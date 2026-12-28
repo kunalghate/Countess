@@ -42,6 +42,8 @@ New versions show an **Update** button at the top of the window. To look right a
 | Your own names | `candles = $38`, then `candles * 6` |
 | Just for fun | `roll 3d8`, `9 ft in bananas` |
 
+[All examples, with their answers](https://kunalghate.github.io/Countess/examples/)
+
 The footer shows the formula behind the line you're on, such as `500 − 90` for `18% discount on 500`. Click it or press ⌘E to see it with fractions and copy it as LaTeX. A function gets a graph with its asymptotes, an equation the steps and a graph, and for other results it can graph what happens when one of the numbers changes. ⌘K lists the functions by group. `total` adds up the lines above. Hold ⌥ and drag a number to change it. ⌘, opens the settings and ⌘? opens examples of everything it understands, by topic, and all the shortcuts.
 
 ⌘C copies lines with their results, as in `rent × 12 → $14,400.00`. In a spreadsheet the results get their own column.

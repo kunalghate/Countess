@@ -37,8 +37,11 @@ a:hover { color: var(--head) }
 .gets p { flex-basis: 100%; margin: 0; font-size: 13px }
 #app { position: relative; height: min(620px, 76vh); min-height: 420px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg) }
 #app > p { padding: 24px; color: var(--muted) }
-.under { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 32px; margin-top: 12px; color: var(--muted); font-size: 13px }
+.under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 32px; margin-top: 12px; color: var(--muted); font-size: 13px }
 .under p { margin: 0 }
+.topics { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 0 0 14px }
+.topics a { text-decoration: none }
+.topics a:hover { text-decoration: underline }
 section { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 40px; border-top: 1px solid var(--line); padding: 32px 0 26px }
 header + #app ~ section:first-of-type { margin-top: 56px }
 section > div { max-width: 76ch }
@@ -74,11 +77,12 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
 
   <div id="app"><p>Loading…</p></div>
   <div class="under">
+    <p><a href="examples/">View what's possible using Countess</a></p>
     <p><a href="app/">Open full window</a></p>
   </div>
 
   <section>
-    <h2>Syntax</h2>
+    <h2>Examples</h2>
     <div>
       <dl>
         <div><dt>$2,400 for 5 years at 4.5%</dt><dd>$2,990.84</dd></div>
@@ -89,7 +93,32 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
         <div><dt>0.1 + 0.2</dt><dd>0.3</dd></div>
         <div><dt>x^2 - 5x + 6 = 0</dt><dd>x = 2 or 3</dd></div>
       </dl>
-      <p>Variables, functions, line references, tags, units, live currency rates, dates and time zones. Hold ⌥ and drag a number to change it. Press ⌘E to see the formula behind a line and copy it as LaTeX. For a function or an equation, ⌘E shows a graph, and the steps to the solution. ⌘K lists the functions.</p>
+      <nav class="topics" aria-label="Examples by topic">
+        <!-- topics -->
+        <a href="examples/#sums-and-rounding">Sums and rounding</a>
+        <a href="examples/#percentages">Percentages</a>
+        <a href="examples/#bills-and-prices">Bills and prices</a>
+        <a href="examples/#parts-and-averages">Parts and averages</a>
+        <a href="examples/#rates">Rates</a>
+        <a href="examples/#savings-and-loans">Savings and loans</a>
+        <a href="examples/#units">Units</a>
+        <a href="examples/#currencies">Currencies</a>
+        <a href="examples/#dates-and-trips">Dates and trips</a>
+        <a href="examples/#times-and-places">Times and places</a>
+        <a href="examples/#cooking">Cooking</a>
+        <a href="examples/#running">Running</a>
+        <a href="examples/#maths-functions">Maths functions</a>
+        <a href="examples/#graphs">Graphs</a>
+        <a href="examples/#equations">Equations</a>
+        <a href="examples/#programming">Programming</a>
+        <a href="examples/#chance-and-fun">Chance and fun</a>
+        <a href="examples/#names">Names</a>
+        <a href="examples/#totals-and-tags">Totals and tags</a>
+        <a href="examples/#how-a-result-shows">How a result shows</a>
+        <a href="examples/#writing-notes">Writing notes</a>
+        <!-- /topics -->
+      </nav>
+      <p>Hold ⌥ and drag a number to change it. Press ⌘E to see the formula behind a line and copy it as LaTeX. For a function or an equation, ⌘E shows a graph, and the steps to the solution. ⌘K lists the functions.</p>
     </div>
   </section>
 

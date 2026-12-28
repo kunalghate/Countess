@@ -1,0 +1,6 @@
+version 0.2.23
+windows 10
+size 4222976
+sha256 f6d9f605401a9ce962e6ba2e7e4823bd5ce7d1811fac58e165b4c828e8c37b86
+url https://github.com/kunalghate/Countess/releases/download/v0.2.23/Countess-Setup-0.2.23.exe
+signature MEQCICJOhlbQQxwcq0hh7Bw3ALlZyZ4tyw0Ov+60HmOrFH3qAiB0cEZWmOLw7+uhFUlyr7tpK5cBXPc7QQw7xNTJ9Els0Q==

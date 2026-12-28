@@ -12,12 +12,12 @@ Notepad calculator for Mac and Windows. Inspired by [Numi](https://numi.app/), w
 
 On a Mac:
 
-1. Download `Countess-0.2.24.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+1. Download `Countess-0.2.25.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
 2. Drag **Countess** to **Applications**.
 
 On Windows:
 
-1. Download `Countess-Setup-0.2.24.exe` from the same page and open it. It isn't signed yet, so Windows warns about it.
+1. Download `Countess-Setup-0.2.25.exe` from the same page and open it. It isn't signed yet, so Windows warns about it.
 2. Choose **Install**. It needs no administrator password. Windows' list of installed apps can remove it again.
 
 The Windows version is new. It was checked on Windows Server 2025, not on Windows 10 yet. Its shortcuts have Ctrl for ⌘ and Alt for ⌥.
@@ -37,7 +37,7 @@ New versions show an **Update** button at the top of the window. To look right a
 | Bills and counts | `$45 per person for 6 people`, `$90 + 20% tip split 3 ways` |
 | Loans and savings | `monthly repayment on $18,500 over 4 years at 5.2%` |
 | Functions | `arcsin(0.5) in degrees`, `f(x) = sqrt(x + 1)/(x - 3)` |
-| Graphs | `f(x) = x^2 - 3x`, `plot sin(x) from 0 to 10` |
+| Graphs | `f(x) = x^2 - 3x`, `x = y^2`, `plot sin(x) from 0 to 10` |
 | Equations | `x^2 - 5x + 6 = 0`, `price * 1.08 = $54` |
 | Your own names | `candles = $38`, then `candles * 6` |
 | Just for fun | `roll 3d8`, `9 ft in bananas` |

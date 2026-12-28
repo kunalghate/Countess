@@ -37,7 +37,7 @@ a:hover { color: var(--head) }
 .gets p { flex-basis: 100%; margin: 0; font-size: 13px }
 #app { position: relative; height: min(620px, 76vh); min-height: 420px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg) }
 #app > p { padding: 24px; color: var(--muted) }
-.under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 32px; margin-top: 12px; color: var(--muted); font-size: 13px }
+.under { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 32px; margin-top: 12px; color: var(--muted); font-size: 13px }
 .under p { margin: 0 }
 section { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 40px; border-top: 1px solid var(--line); padding: 32px 0 26px }
 header + #app ~ section:first-of-type { margin-top: 56px }
@@ -66,15 +66,14 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
       <p>Notepad calculator for Mac and Windows. Inspired by <a href="https://numi.app/">Numi</a>, written in <a href="https://github.com/anomalyco/blood">Blood</a>.</p>
     </div>
     <div class="gets">
-      <a class="get" href="https://github.com/kunalghate/Countess/releases/download/v0.2.24/Countess-0.2.24.dmg">Download for Mac</a>
-      <a class="get" href="https://github.com/kunalghate/Countess/releases/download/v0.2.24/Countess-Setup-0.2.24.exe">Download for Windows</a>
-      <p>Version 0.2.24</p>
+      <a class="get" href="https://github.com/kunalghate/Countess/releases/download/v0.2.25/Countess-0.2.25.dmg">Download for Mac</a>
+      <a class="get" href="https://github.com/kunalghate/Countess/releases/download/v0.2.25/Countess-Setup-0.2.25.exe">Download for Windows</a>
+      <p>Version 0.2.25</p>
     </div>
   </header>
 
   <div id="app"><p>Loading…</p></div>
   <div class="under">
-    <p>Notes are saved in this browser, unencrypted.</p>
     <p><a href="app/">Open full window</a></p>
   </div>
 
@@ -136,6 +135,7 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
     <div>
       <p>Notes are encrypted on disk with AES-256 and HMAC-SHA256. The key is in your login Keychain, or in Credential Manager on Windows. After updating from 0.2.16 or earlier, macOS asks for your password once.</p>
       <p>Without the key, the notes can't be recovered. ⇧⌘E, or Ctrl Shift E, saves a plain-text copy.</p>
+      <p>The browser version keeps notes in your browser, and they aren't encrypted there.</p>
     </div>
   </section>
 

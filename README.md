@@ -4,7 +4,7 @@
 
 Notepad calculator for Mac and Windows. Inspired by [Numi](https://numi.app/), written in [Blood](https://github.com/anomalyco/blood).
 
-**[Try it in your browser](https://kunalghate.github.io/Countess/)** or **[download it](https://github.com/kunalghate/Countess/releases)** for a Mac with Apple silicon and macOS 15 or later, or a PC with Windows 10 or 11.
+**[Try it in your browser](https://getcountess.app/)** or **[download it](https://github.com/kunalghate/Countess/releases)** for a Mac with Apple silicon and macOS 15 or later, or a PC with Windows 10 or 11.
 
 ![Countess in its deep red Sanguine theme, with a trip budget in dollars and euros, a flight distance and a recipe conversion](images/sanguine.png)
 
@@ -42,7 +42,7 @@ New versions show an **Update** button at the top of the window. To look right a
 | Your own names | `candles = $38`, then `candles * 6` |
 | Just for fun | `roll 3d8`, `9 ft in bananas` |
 
-[All examples, with their answers](https://kunalghate.github.io/Countess/examples/)
+[All examples, with their answers](https://getcountess.app/examples/)
 
 The footer shows the formula behind the line you're on, such as `500 − 90` for `18% discount on 500`. Click it or press ⌘E to see it with fractions and copy it as LaTeX. A function gets a graph with its asymptotes, an equation the steps and a graph, and for other results it can graph what happens when one of the numbers changes. ⌘K lists the functions by group. `total` adds up the lines above. Hold ⌥ and drag a number to change it. ⌘, opens the settings and ⌘? opens examples of everything it understands, by topic, and all the shortcuts.
 
@@ -67,7 +67,7 @@ Notes are in `~/Library/Application Support/Countess`, encrypted with AES-256. O
 - Without the key, the notes can't be recovered. Time Machine and Migration Assistant copy it with the login keychain. ⇧⌘E saves every note as plain text in Downloads.
 - Anyone using your Mac while it's unlocked can open Countess and read them.
 - Version 0.2.0 and earlier saved plain text, so backups from then aren't encrypted.
-- Notes in the [browser version](https://kunalghate.github.io/Countess/) aren't encrypted.
+- Notes in the [browser version](https://getcountess.app/) aren't encrypted.
 
 The app goes online for exchange rates from Coinbase and a daily version check on GitHub. You can turn the check off in the settings (⌘,).
 

@@ -2,18 +2,27 @@
 
 # Countess
 
-Notepad calculator for macOS. Inspired by [Numi](https://numi.app/), written in [Blood](https://github.com/anomalyco/blood).
+Notepad calculator for Mac and Windows. Inspired by [Numi](https://numi.app/), written in [Blood](https://github.com/anomalyco/blood).
 
-**[Try it in your browser](https://kunalghate.github.io/Countess/)** or **[download the preview](https://github.com/kunalghate/Countess/releases)** (Apple silicon, macOS 15 or later).
+**[Try it in your browser](https://kunalghate.github.io/Countess/)** or **[download the preview](https://github.com/kunalghate/Countess/releases)** for a Mac with Apple silicon and macOS 15 or later, or a PC with Windows 10 or 11.
 
 ![Countess in its deep red Sanguine theme, with a trip budget in dollars and euros, a flight distance and a recipe conversion](images/sanguine.png)
 
 ## Install
 
-1. Download `Countess-0.2.22.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+On a Mac:
+
+1. Download `Countess-0.2.23.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
 2. Drag **Countess** to **Applications**.
 
-New versions show an **Update** button at the top of the window. **Check for Updates…** in the Countess menu looks right away.
+On Windows:
+
+1. Download `Countess-Setup-0.2.23.exe` from the same page and open it. It isn't signed yet, so Windows warns about it.
+2. Choose **Install**. It needs no administrator password. Windows' list of installed apps can remove it again.
+
+The Windows version is new. It was checked on Windows Server 2025, not on Windows 10 yet. Its shortcuts have Ctrl for ⌘ and Alt for ⌥.
+
+New versions show an **Update** button at the top of the window. To look right away, choose **Check for Updates…** in the Countess menu on a Mac, or click the version in the settings on either.
 
 ## What you can write
 
@@ -43,13 +52,15 @@ The footer shows the formula behind the line you're on, such as `500 − 90` for
 
 ![One line with 18% of 240 and its answer 43.2 on the right](images/bar.png)
 
-⌃= opens one line over the app you're in. Return copies the answer and closes it, ⌘Return goes on in the window, and ↑ brings back earlier lines. They're saved in a note called Quick, so `* 2` goes on from the last answer.
+⌃= opens one line over the app you're in. On Windows it's Ctrl Alt =. Return copies the answer and closes it, ⌘Return goes on in the window, and ↑ brings back earlier lines. They're saved in a note called Quick, so `* 2` goes on from the last answer.
 
 Closing the window leaves Countess in the menu bar, where a click on the icon opens the same bar. ⌘Q quits. The settings change the keys, hide the icon and open Countess at login.
 
+On Windows the icon is by the clock, often behind the small arrow there. Ctrl Q quits.
+
 ## Notes
 
-Notes are in `~/Library/Application Support/Countess`, encrypted with AES-256. The key is in your login Keychain under “Countess notes”. After updating from 0.2.16 or earlier, macOS asks for your password once: choose **Always Allow**.
+Notes are in `~/Library/Application Support/Countess`, encrypted with AES-256. On Windows they're in `%APPDATA%\Countess`. The key is in your login Keychain, or in Credential Manager, under “Countess notes”. After updating from 0.2.16 or earlier, macOS asks for your password once: choose **Always Allow**.
 
 - Without the key, the notes can't be recovered. Time Machine and Migration Assistant copy it with the login keychain. ⇧⌘E saves every note as plain text in Downloads.
 - Anyone using your Mac while it's unlocked can open Countess and read them.
@@ -66,4 +77,4 @@ The app goes online for exchange rates from Coinbase and a daily version check o
 
 Countess is modeled on [Numi](https://numi.app/) and wouldn't exist without it. Tags, trip planning and airport distances were inspired by [Soulver](https://soulver.app/). Not affiliated with either.
 
-Written in [Blood](https://github.com/anomalyco/blood). Cup weights are mostly from [King Arthur Baking](https://www.kingarthurbaking.com/learn/ingredient-weight-chart). Airport positions come from [OurAirports](https://ourairports.com/data/). Airport time zones were looked up with [timezonefinder](https://github.com/jannikmi/timezonefinder), whose boundaries come from © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors under the ODbL. License notices are inside the app, in `Contents/Resources/Licenses.txt`.
+Written in [Blood](https://github.com/anomalyco/blood). Cup weights are mostly from [King Arthur Baking](https://www.kingarthurbaking.com/learn/ingredient-weight-chart). Airport positions come from [OurAirports](https://ourairports.com/data/). Airport time zones were looked up with [timezonefinder](https://github.com/jannikmi/timezonefinder), whose boundaries come from © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors under the ODbL. License notices come with the app, in `Contents/Resources/Licenses.txt` or, on Windows, beside it.

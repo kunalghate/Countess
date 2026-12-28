@@ -334,7 +334,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   const reset = () => { keys.value = ' '; keys.setSelectionRange(1, 1) }
   const type = (text, how = TELL.type) => { rest(); if (text) { tell(how, text); send() } }
   // Shortcuts the app takes. Others stay with the browser, which won't give up a few like ⌘N and ⌘T.
-  const taken = (c, ev) => ev.shiftKey ? 'zck/?=+'.includes(c) : ev.altKey ? c === 'c' : 'zacxdefk/\\=+-0[],'.includes(c)
+  const taken = (c, ev) => pc && c === 'y' ? !ev.shiftKey && !ev.altKey : ev.shiftKey ? 'zck/?=+'.includes(c) : ev.altKey ? c === 'c' : 'zacxdefk/\\=+-0[],'.includes(c)
 
   keys.addEventListener('keydown', ev => {
     rest()

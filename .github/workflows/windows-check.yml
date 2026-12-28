@@ -16,6 +16,9 @@ jobs:
         run: |
           gh release download windows-test --repo $env:GITHUB_REPOSITORY --pattern Countess-windows-test.zip
           Expand-Archive Countess-windows-test.zip .
+      - name: Somewhere with a time zone of its own
+        shell: pwsh
+        run: tzutil /s "India Standard Time"
       - name: Check
         shell: powershell
         run: .\Countess\check.ps1

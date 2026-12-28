@@ -10,7 +10,7 @@ Notepad calculator for macOS. Inspired by [Numi](https://numi.app/), written in 
 
 ## Install
 
-1. Download `Countess-0.2.20.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+1. Download `Countess-0.2.21.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
 2. Drag **Countess** to **Applications**.
 
 New versions show an **Update** button at the top of the window. **Check for Updates…** in the Countess menu looks right away.

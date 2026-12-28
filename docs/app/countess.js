@@ -3,7 +3,7 @@ import { openWindow } from './blood/window.js'
 import { decodeHalf, drawQuads2d, labels } from './blood/render.js'
 
 const EV = { resize: 2, move: 3, down: 4, up: 5, scroll: 6, key: 7, blur: 12, mods: 14, access: 17 }
-const TELL = { rates: 2, note: 3, prefs: 4, start: 5, clock: 6, type: 7, compose: 8, mono: 9, pc: 10, dark: 11, zones: 12, focus: 13, reach: 14, keys: 15, paste: 16 }
+const TELL = { rates: 2, note: 3, prefs: 4, start: 5, clock: 6, type: 7, compose: 8, mono: 9, pc: 10, dark: 11, zones: 12, focus: 13, reach: 14, keys: 15, paste: 16, place: 17 }
 const KEYS = {
   Enter: 13, Tab: 9, Escape: 27, Backspace: 127, Delete: 63272, ArrowUp: 63232, ArrowDown: 63233,
   ArrowLeft: 63234, ArrowRight: 63235, Home: 63273, End: 63275, PageUp: 63276, PageDown: 63277,
@@ -414,7 +414,9 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   files.sort((a, b) => (a === SHARED) - (b === SHARED) || (a < b ? 1 : -1))
   for (const f of files) tell(TELL.note, `${f}\n${store.get(NOTE + f)}`)
   tell(TELL.prefs, store.get(PREFS) ?? '')
-  tell(TELL.start, (Intl.DateTimeFormat().resolvedOptions().timeZone ?? 'UTC').split('/').pop().replaceAll('_', ' '))
+  const zone = () => (Intl.DateTimeFormat().resolvedOptions().timeZone ?? 'UTC').split('/').pop().replaceAll('_', ' ')
+  let place = zone()
+  tell(TELL.start, place)
 
   reset()
   resize()
@@ -440,6 +442,12 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
     if (ev.key?.startsWith(NOTE) && ev.newValue !== null) { tell(TELL.note, `${ev.key.slice(NOTE.length)}\n${ev.newValue}`); send() }
   })
   rates()
-  setInterval(() => { if (!document.hidden) { tell(TELL.clock, String(Date.now())); send(); rates() } }, 5000)
+  setInterval(() => {
+    if (document.hidden) return
+    tell(TELL.clock, String(Date.now()))
+    if (zone() !== place) { place = zone(); tell(TELL.place, place) }
+    send()
+    rates()
+  }, 5000)
   return { send, tell, keys, canvas, spot }
 }

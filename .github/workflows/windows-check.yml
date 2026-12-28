@@ -1,0 +1,27 @@
+# Runs the check that comes with the Windows test build. The pictures it takes are kept for a week.
+name: Windows check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the test build
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download windows-test --repo $env:GITHUB_REPOSITORY --pattern Countess-windows-test.zip
+          Expand-Archive Countess-windows-test.zip .
+      - name: Check
+        shell: powershell
+        run: .\Countess\check.ps1
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures
+          path: Countess/pictures
+          retention-days: 7

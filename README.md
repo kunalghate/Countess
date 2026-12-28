@@ -4,7 +4,7 @@
 
 Notepad calculator for Mac and Windows. Inspired by [Numi](https://numi.app/), written in [Blood](https://github.com/anomalyco/blood).
 
-**[Try it in your browser](https://kunalghate.github.io/Countess/)** or **[download the preview](https://github.com/kunalghate/Countess/releases)** for a Mac with Apple silicon and macOS 15 or later, or a PC with Windows 10 or 11.
+**[Try it in your browser](https://kunalghate.github.io/Countess/)** or **[download it](https://github.com/kunalghate/Countess/releases)** for a Mac with Apple silicon and macOS 15 or later, or a PC with Windows 10 or 11.
 
 ![Countess in its deep red Sanguine theme, with a trip budget in dollars and euros, a flight distance and a recipe conversion](images/sanguine.png)
 

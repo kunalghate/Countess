@@ -3,7 +3,7 @@ import { openWindow } from './blood/window.js'
 import { decodeHalf, drawQuads2d, labels } from './blood/render.js'
 
 const EV = { resize: 2, move: 3, down: 4, up: 5, scroll: 6, key: 7, blur: 12, mods: 14, access: 17 }
-const TELL = { rates: 2, note: 3, prefs: 4, start: 5, clock: 6, type: 7, compose: 8, mono: 9, pc: 10, dark: 11, zones: 12, focus: 13, reach: 14, keys: 15, paste: 16, place: 17 }
+const TELL = { rates: 2, note: 3, prefs: 4, start: 5, clock: 6, type: 7, compose: 8, mono: 9, pc: 10, dark: 11, zones: 12, focus: 13, reach: 14, keys: 15, paste: 16, place: 17, bar: 18 }
 const KEYS = {
   Enter: 13, Tab: 9, Escape: 27, Backspace: 127, Delete: 63272, ArrowUp: 63232, ArrowDown: 63233,
   ArrowLeft: 63234, ArrowRight: 63235, Home: 63273, End: 63275, PageUp: 63276, PageDown: 63277,
@@ -48,21 +48,31 @@ const store = {
   keys() { try { return Object.keys(localStorage) } catch { return [...memory.keys()] } },
 }
 
-async function unzip(name) {
+// What to do when the window's settings change.
+const followers = []
+// The window and the quick bar on one page share these.
+const files = new Map()
+const unzip = name => files.get(name) ?? files.set(name, load(name)).get(name)
+async function load(name) {
   const r = await fetch(new URL(name, import.meta.url))
   if (!r.ok) throw Error(`${name}: HTTP ${r.status}`)
   return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
 }
 
-/** Starts the app inside `box`. `full` is for a page with nothing else on it. */
-export async function start(box, { full = false, onLook = () => {} } = {}) {
+/**
+ * Starts the app inside `box`. `full` is for a page with nothing else on it. With `bar` it's the quick bar, with that
+ * text in it, and `onShut` hears when Return or Escape would have closed it.
+ */
+export async function start(box, { full = false, bar = null, onLook = () => {}, onShut = () => {} } = {}) {
+  // What's above the note, or nothing.
+  const top = bar === null ? 52 : 0
   const [wasm, zones] = await Promise.all([unzip('countess.wasm.gz'), unzip('zones.gz')])
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d')
   const keys = document.createElement('textarea')
   const access = document.createElement('div')
   canvas.setAttribute('aria-hidden', 'true')
-  for (const [k, v] of [['aria-label', 'Note'], ['autocapitalize', 'off'], ['autocomplete', 'off'], ['autocorrect', 'off'], ['spellcheck', 'false'], ['rows', '1']]) keys.setAttribute(k, v)
+  for (const [k, v] of [['aria-label', bar === null ? 'Note' : 'Quick bar'], ['autocapitalize', 'off'], ['autocomplete', 'off'], ['autocorrect', 'off'], ['spellcheck', 'false'], ['rows', '1']]) keys.setAttribute(k, v)
   canvas.style.cssText = `position:absolute;inset:0;width:100%;height:100%;touch-action:${full ? 'none' : 'pan-y'}`
   // 16px, or iPhones zoom in on it.
   keys.style.cssText = 'position:absolute;width:2px;height:20px;padding:0;border:0;outline:0;opacity:0;resize:none;overflow:hidden;font-size:16px;pointer-events:none;white-space:pre'
@@ -102,7 +112,8 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
       if (text[0] === 'c') navigator.clipboard?.writeText(rest).catch(() => {})
       else if (text[0] === 's') { const at = rest.indexOf('\n'); store.set(NOTE + rest.slice(0, at), rest.slice(at + 1)) }
       else if (text[0] === 'd') store.remove(NOTE + rest)
-      else if (text[0] === 'p') store.set(PREFS, rest)
+      else if (text[0] === 'p') { store.set(PREFS, rest); for (const f of followers) f() }
+      else if (text[0] === 'q') onShut()
     }
   }
 
@@ -178,7 +189,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
 
   function point(ev) {
     const [x, y] = at(ev).map(v => v / 16)
-    const inNote = x > spot.side && y > 52 && y < h - spot.foot
+    const inNote = x > spot.side && y > top && y < h - spot.foot
     const over = frame?.controls.some(c => x >= c.rect[0] && y >= c.rect[1] && x < c.rect[0] + c.rect[2] && y < c.rect[1] + c.rect[3])
     if (onPlot(at(ev))) { canvas.style.cursor = spot.dot ? 'ew-resize' : 'crosshair'; return }
     canvas.style.cursor = inNote ? ['default', 'text', 'ew-resize', 'pointer'][spot.cursor] : over ? 'pointer' : 'default'
@@ -191,7 +202,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
       finger = { x: ev.clientX, y: ev.clientY, moved: false, edge: null, plot: onPlot(at(ev)) && at(ev) }
       // A finger is wider than the edge of the answers, so near it counts as on it.
       const [x, y] = at(ev).map(v => v / 16)
-      if (spot.edge && Math.abs(x - spot.edge) < 14 && y > 52 && y < h - spot.foot) finger.edge = spot.edge - x
+      if (spot.edge && Math.abs(x - spot.edge) < 14 && y > top && y < h - spot.foot) finger.edge = spot.edge - x
       return
     }
     rest()
@@ -251,7 +262,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
     if (ev.touches.length > 1 || onPlot(at(ev.touches[0]))) { pan = null; return }
     const t = ev.touches[0], place = at(t), y = place[1] / 16
     // A touch stops a glide, and does nothing else then. The buttons above and below always work.
-    const caught = !!gliding && y > 52 && y < h - spot.foot
+    const caught = !!gliding && y > top && y < h - spot.foot
     pan = { place, x: t.clientX, y: t.clientY, last: t.clientY, moved: false, mine: null, caught, trail: [] }
     rest()
   }, { passive: true })
@@ -286,7 +297,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
     if (!was.moved) {
       // A tap that wavered. The browser may not call that a click.
       const y = was.y - canvas.getBoundingClientRect().top
-      if (!was.caught && y > 52 && y < h - spot.foot) keys.focus({ preventScroll: true })
+      if (!was.caught && y > top && y < h - spot.foot) keys.focus({ preventScroll: true })
       return
     }
     const [from, to] = [was.trail[0], was.trail.at(-1)]
@@ -314,7 +325,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   // After a tap, the browser would give the focus to the page. Phones only show the keyboard from a click.
   canvas.addEventListener('mousedown', ev => ev.preventDefault())
   // The footer and the formula above it are for reading, so they don't call it up.
-  canvas.addEventListener('click', ev => { const y = at(ev)[1] / 16; if (y > 52 && y < h - spot.foot) keys.focus({ preventScroll: true }) })
+  canvas.addEventListener('click', ev => { const y = at(ev)[1] / 16; if (y > top && y < h - spot.foot) keys.focus({ preventScroll: true }) })
   canvas.addEventListener('pointercancel', () => { finger = null; send(EV.blur) })
   canvas.addEventListener('pointerleave', ev => { if (ev.pointerType !== 'touch' && !canvas.hasPointerCapture(ev.pointerId)) send(EV.move, 0, -16, -16) })
   canvas.addEventListener('wheel', ev => {
@@ -334,7 +345,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   const reset = () => { keys.value = ' '; keys.setSelectionRange(1, 1) }
   const type = (text, how = TELL.type) => { rest(); if (text) { tell(how, text); send() } }
   // Shortcuts the app takes. Others stay with the browser, which won't give up a few like ⌘N and ⌘T.
-  const taken = (c, ev) => pc && c === 'y' ? !ev.shiftKey && !ev.altKey : ev.shiftKey ? 'zck/?=+'.includes(c) : ev.altKey ? c === 'c' : 'zacxdefk/\\=+-0[],'.includes(c)
+  const taken = (c, ev) => bar !== null && !'zacxy'.includes(c) ? false : pc && c === 'y' ? !ev.shiftKey && !ev.altKey : ev.shiftKey ? 'zck/?=+'.includes(c) : ev.altKey ? c === 'c' : 'zacxdefk/\\=+-0[],'.includes(c)
 
   keys.addEventListener('keydown', ev => {
     rest()
@@ -389,13 +400,16 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   })
   keys.addEventListener('blur', () => { leaving = false; if (!ui.dead) send(EV.mods, 0) })
 
+  let told = 0
   async function rates() {
     const old = JSON.parse(store.get(RATES) ?? 'null')
+    // Another tab or the quick bar may have got newer ones.
+    if (old && old.at !== told && tell(TELL.rates, old.text)) { told = old.at; send() }
     if (old && Date.now() - old.at < HOUR) return
     try {
       const r = await fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD')
       const text = await r.text()
-      if (r.ok && tell(TELL.rates, text)) { store.set(RATES, JSON.stringify({ at: Date.now(), text })); send() }
+      if (r.ok && tell(TELL.rates, text)) { store.set(RATES, JSON.stringify({ at: told = Date.now(), text })); send() }
     } catch {}
   }
 
@@ -408,17 +422,26 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
   night.addEventListener('change', () => { tell(TELL.dark, night.matches ? '1' : '0'); send() })
   tell(TELL.zones, zones)
   const saved = JSON.parse(store.get(RATES) ?? 'null')
-  if (saved) { tell(TELL.clock, String(saved.at)); tell(TELL.rates, saved.text) }
+  if (saved) { tell(TELL.clock, String(saved.at)); tell(TELL.rates, saved.text); told = saved.at }
   tell(TELL.clock, String(Date.now()))
-  const files = store.keys().filter(k => k.startsWith(NOTE)).map(k => k.slice(NOTE.length))
-  files.sort((a, b) => (a === SHARED) - (b === SHARED) || (a < b ? 1 : -1))
-  for (const f of files) tell(TELL.note, `${f}\n${store.get(NOTE + f)}`)
+  if (bar === null) {
+    const files = store.keys().filter(k => k.startsWith(NOTE)).map(k => k.slice(NOTE.length))
+    files.sort((a, b) => (a === SHARED) - (b === SHARED) || (a < b ? 1 : -1))
+    for (const f of files) tell(TELL.note, `${f}\n${store.get(NOTE + f)}`)
+  }
   // What a plain $ is comes from the country until it's saved with the settings.
   const country = /-([A-Z]{2})\b/.exec(navigator.language ?? '')?.[1] ?? ''
-  tell(TELL.prefs, `country=${country}\n${store.get(PREFS) ?? ''}`)
+  const prefs = () => tell(TELL.prefs, `country=${country}\n${store.get(PREFS) ?? ''}`)
+  prefs()
   const zone = () => (Intl.DateTimeFormat().resolvedOptions().timeZone ?? 'UTC').split('/').pop().replaceAll('_', ' ')
   let place = zone()
-  tell(TELL.start, place)
+  if (bar === null) tell(TELL.start, place)
+  else {
+    tell(TELL.place, place)
+    tell(TELL.bar, bar)
+    // It looks and rounds the way the window's settings say.
+    followers.push(() => { prefs(); send() })
+  }
 
   reset()
   resize()
@@ -440,7 +463,7 @@ export async function start(box, { full = false, onLook = () => {} } = {}) {
     resize()
   }
   if (seen) { seen.addEventListener('resize', fit); seen.addEventListener('scroll', fit) }
-  addEventListener('storage', ev => {
+  if (bar === null) addEventListener('storage', ev => {
     if (ev.key?.startsWith(NOTE) && ev.newValue !== null) { tell(TELL.note, `${ev.key.slice(NOTE.length)}\n${ev.newValue}`); send() }
   })
   rates()

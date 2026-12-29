@@ -37,6 +37,10 @@ a:hover { color: var(--head) }
 .gets p { flex-basis: 100%; margin: 0; font-size: 13px }
 #app { position: relative; height: min(620px, 76vh); min-height: 420px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg) }
 #app > p { padding: 24px; color: var(--muted) }
+/* As wide and as high as in the app. The place stays when the bar opens over the page. */
+#place { height: 94px; margin: 4px 0 18px }
+#bar { position: relative; width: 100%; max-width: 602px; height: 94px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); box-shadow: 0 10px 30px #0005 }
+#bar.over { position: fixed; z-index: 1; top: 24vh; left: 50%; width: calc(100% - 32px); transform: translateX(-50%); box-shadow: 0 20px 70px #000a }
 .under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 32px; margin-top: 12px; color: var(--muted); font-size: 13px }
 .under p { margin: 0 }
 .topics { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 0 0 14px }
@@ -125,7 +129,9 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
   <section>
     <h2>Quick bar</h2>
     <div>
-      <p>⌃= on the Mac, or Ctrl Alt = on Windows, opens one line over the app you're in. Return copies the answer and closes it. The next line can go on from it, as in <code>* 2</code>.</p>
+      <div id="place"><div id="bar"></div></div>
+      <p>⌃= on the Mac, or Ctrl Alt = on Windows, opens one line over the app you're in. Return copies the answer and closes it. The next line can go on from it, as in <code>*&nbsp;2</code>.</p>
+      <p id="try">Try it above, or press the keys to open it over this page.</p>
       <p>Closing the window leaves Countess in the menu bar, or by the clock on Windows.</p>
     </div>
   </section>
@@ -147,7 +153,7 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
   <section>
     <h2>Blood</h2>
     <div>
-      <p>The parser, evaluator, editor and UI are written in <a href="https://github.com/anomalyco/blood">Blood</a>. The Mac and Windows apps are native code. The browser version is a 900 KB download.</p>
+      <p>The parser, evaluator, editor and UI are written in <a href="https://github.com/anomalyco/blood">Blood</a>. The Mac and Windows apps are native code. The browser version is a 1.1 MB download.</p>
     </div>
   </section>
 
@@ -187,6 +193,35 @@ try {
 } catch (err) {
   console.error(err)
   app.innerHTML = '<p>The browser version needs a current Chrome, Edge, Firefox or Safari.</p>'
+}
+
+// The quick bar. It starts after the app above, so that it doesn't hold that up.
+const bar = document.getElementById('bar')
+const over = () => bar.classList.contains('over')
+try {
+  const { start } = await import('./app/countess.js')
+  let from = null, fresh = true
+  const close = () => { if (over()) { bar.classList.remove('over'); from?.focus({ preventScroll: true }) } }
+  const { keys, canvas, send } = await start(bar, { bar: '18% tip on $86', onShut: close })
+  // Typing replaces the example.
+  const pick = () => { fresh = false; send(7, 1, 97) }
+  canvas.addEventListener('click', () => { if (fresh) pick() })
+  // Clicking elsewhere closes it, as in the app.
+  keys.addEventListener('blur', () => { from = null; close() })
+  const pc = !/Mac|iPhone|iPad/.test(navigator.platform)
+  addEventListener('keydown', ev => {
+    if (ev.code !== 'Equal' || !ev.ctrlKey || ev.altKey !== pc || ev.shiftKey || ev.metaKey) return
+    ev.preventDefault()
+    ev.stopPropagation()
+    if (over()) { close(); return }
+    if (document.activeElement !== keys) from = document.activeElement
+    bar.classList.add('over')
+    keys.focus({ preventScroll: true })
+    pick()
+  }, true)
+} catch (err) {
+  console.error(err)
+  for (const id of ['place', 'try']) document.getElementById(id).remove()
 }
 </script>
 </body>

@@ -37,6 +37,10 @@ a:hover { color: var(--head) }
 .gets p { flex-basis: 100%; margin: 0; font-size: 13px }
 #app { position: relative; height: min(620px, 76vh); min-height: 420px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg) }
 #app > p { padding: 24px; color: var(--muted) }
+/* As wide and as high as in the app. The place stays when the bar opens over the page. */
+#place { height: 94px; margin: 4px 0 18px }
+#bar { position: relative; width: 100%; max-width: 602px; height: 94px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); box-shadow: 0 10px 30px #0005 }
+#bar.over { position: fixed; z-index: 1; top: 24vh; left: 50%; width: calc(100% - 32px); transform: translateX(-50%); box-shadow: 0 20px 70px #000a }
 .under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 32px; margin-top: 12px; color: var(--muted); font-size: 13px }
 .under p { margin: 0 }
 .topics { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 0 0 14px }
@@ -223,10 +227,10 @@ dt { white-space: pre-wrap }
 <h2>Currencies</h2>
 <div>
 <dl>
-<div><dt>£48 in USD</dt><dd>$61.33</dd></div>
-<div><dt>$30 + €20</dt><dd>$51.33</dd></div>
-<div><dt>120 CHF in yen</dt><dd>¥22,569</dd></div>
-<div><dt>0.03 BTC in EUR</dt><dd>€1,381.81</dd></div>
+<div><dt>£48 in USD</dt><dd>$61.39</dd></div>
+<div><dt>$30 + €20</dt><dd>$51.35</dd></div>
+<div><dt>120 CHF in yen</dt><dd>¥22,560</dd></div>
+<div><dt>0.03 BTC in EUR</dt><dd>€1,356.37</dd></div>
 <div><dt>CA$50 + $10</dt><dd>$60.00 CAD</dd></div>
 </dl>
 <p class="dim">By code, sign or name.</p>
@@ -261,7 +265,7 @@ dt { white-space: pre-wrap }
 <div><dt>21:15 to 23:50</dt><dd>2h 35m</dd></div>
 <div><dt>9 to 5pm at $20 an hour</dt><dd>$160.00</dd></div>
 <div><dt>6:20 pm - 2h 35m</dt><dd>3:45 pm</dd></div>
-<div><dt>time in Tokyo</dt><dd>2:45 pm</dd></div>
+<div><dt>time in Tokyo</dt><dd>11:14 pm</dd></div>
 <div><dt>9:45 pm EST in Bucharest</dt><dd>4:45 am, Wed, Dec 30</dd></div>
 <div><dt>9 am LHR in SYD</dt><dd>8:00 pm</dd></div>
 <div><dt>OSL to HND</dt><dd>8,408 km</dd></div>
@@ -359,9 +363,9 @@ dt { white-space: pre-wrap }
 <h2>Chance and fun</h2>
 <div>
 <dl>
-<div><dt>roll 3d8</dt><dd>14</dd></div>
+<div><dt>roll 3d8</dt><dd>10</dd></div>
 <div><dt>flip a coin</dt><dd>tails</dd></div>
-<div><dt>random number between 13 and 31</dt><dd>22</dd></div>
+<div><dt>random number between 13 and 31</dt><dd>14</dd></div>
 <div><dt>9 ft in bananas</dt><dd>15.2 bananas</dd></div>
 <div><dt>4 years in dog years</dt><dd>28 dog years</dd></div>
 <div><dt>2 tons in elephants</dt><dd>0.3 elephants</dd></div>

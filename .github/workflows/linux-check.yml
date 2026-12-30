@@ -1,0 +1,38 @@
+# Runs the check that comes with the Linux test build. The pictures it takes are kept for a week.
+name: Linux check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ${{ matrix.on }}
+    strategy:
+      fail-fast: false
+      matrix:
+        on: [ubuntu-22.04, ubuntu-24.04]
+    timeout-minutes: 20
+    steps:
+      - name: Get the test build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download linux-test --repo "$GITHUB_REPOSITORY" --pattern Countess-linux-test.tar.gz
+          tar -xzf Countess-linux-test.tar.gz
+          sudo apt-get update -q
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -qy --no-install-recommends $(cat Countess/packages-check.txt) > /dev/null
+      - name: Check
+        run: ./Countess/check.sh
+      - name: On GNOME
+        if: always()
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -qy --no-install-recommends gnome-shell xwayland > /dev/null
+          ./Countess/check.sh gnome
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures-${{ matrix.on }}
+          path: |
+            Countess/pictures
+            Countess/*.log
+          retention-days: 7

@@ -9,11 +9,31 @@ const KEYS = {
   ArrowLeft: 63234, ArrowRight: 63235, Home: 63273, End: 63275, PageUp: 63276, PageDown: 63277,
 }
 // The icons, which are lines and arcs. Blood's own renderer for pages leaves them out.
+const num = (v, p) => v.getFloat32(p, true)
+const byte = v => Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055))
+
+function triangles(ctx, f, scale, overlay) {
+  if (!f.triCount) return
+  const d = new DataView(f.tris.buffer, f.tris.byteOffset), clips = new DataView(f.clips.buffer, f.clips.byteOffset)
+  const half = p => decodeHalf(d.getUint16(p, true))
+  for (let i = 0; i < f.triCount; i++) {
+    const p = i * 64, slot = d.getUint32(p + 48, true), a = half(p + 30)
+    if (!!(d.getUint32(p + 52, true) & 4) !== overlay || !(a > 0)) continue
+    ctx.save()
+    ctx.setTransform(scale, 0, 0, scale, 0, 0)
+    if (slot < f.clipCount) { ctx.beginPath(); ctx.rect(num(clips, slot * 32), num(clips, slot * 32 + 4), num(clips, slot * 32 + 8), num(clips, slot * 32 + 12)); ctx.clip() }
+    ctx.fillStyle = `rgba(${byte(half(p + 24) / a)},${byte(half(p + 26) / a)},${byte(half(p + 28) / a)},${a})`
+    ctx.beginPath()
+    for (const q of [0, 8, 16]) ctx.lineTo(num(d, p + q), num(d, p + q + 4))
+    ctx.fill()
+    ctx.restore()
+  }
+}
+
 function strokes(ctx, f, scale, overlay) {
   if (!f.strokeCount) return
   const d = new DataView(f.strokes.buffer, f.strokes.byteOffset), clips = new DataView(f.clips.buffer, f.clips.byteOffset)
-  const num = (v, p) => v.getFloat32(p, true), half = p => decodeHalf(d.getUint16(p, true))
-  const byte = v => Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055))
+  const half = p => decodeHalf(d.getUint16(p, true))
   for (let i = 0; i < f.strokeCount; i++) {
     const p = i * 64, slot = d.getUint32(p + 48, true), caps = d.getUint32(p + 56, true), a = half(p + 46)
     if (!!(caps & 4) !== overlay || !(a > 0)) continue
@@ -35,7 +55,8 @@ const MONO = 'ui-monospace,SFMono-Regular,Menlo,monospace'
 const NOTE = 'countess:note:', PREFS = 'countess:prefs', RATES = 'countess:rates'
 const SHARED = 'shared.txt'
 const HOUR = 3600e3
-const LOOKS = ['light', 'dark', 'sanguine']
+// What the app calls its colours, in its order. The page around it can use them as --bg, --text and so on.
+const INKS = ['bg', 'side', 'line', 'text', 'muted', 'faint', 'answer', 'caret', 'unit', 'name', 'func', 'head', 'bad', 'here']
 const pc = !/Mac|iPhone|iPad/.test(navigator.platform)
 const coder = new TextEncoder(), decoder = new TextDecoder('utf-8', { ignoreBOM: true })
 
@@ -46,6 +67,14 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v) } catch { memory.set(k, v) } },
   remove(k) { try { localStorage.removeItem(k) } catch { memory.delete(k) } },
   keys() { try { return Object.keys(localStorage) } catch { return [...memory.keys()] } },
+}
+
+// Puts the app's colours on the page: `look` is a name, `dark` or `light`, and a number for each of `INKS`.
+export function wear(look) {
+  const [name, kind, ...inks] = look.split(' '), root = document.documentElement
+  root.dataset.look = name
+  root.style.colorScheme = kind
+  INKS.forEach((k, i) => root.style.setProperty('--' + k, '#' + Number(inks[i]).toString(16).padStart(6, '0')))
 }
 
 // What to do when the window's settings change.
@@ -83,7 +112,7 @@ export async function start(box, { full = false, bar = null, onLook = () => {}, 
   const ui = await openWindow(wasm, w, h, matchMedia('(prefers-reduced-motion: reduce)').matches)
   const e = ui.exports
   let raf = 0, timer = 0, leaving = false, composing = false, frame = null
-  const spot = { x: 0, y: 0, scroll: 0, cursor: 0, side: 0, look: -1, foot: 30, edge: 0, plot: [0, 0, 0, 0], dot: false }
+  const spot = { x: 0, y: 0, scroll: 0, cursor: 0, side: 0, foot: 30, edge: 0, plot: [0, 0, 0, 0], dot: false }
 
   function tell(kind, data = '') {
     const bytes = typeof data === 'string' ? coder.encode(data) : data
@@ -113,6 +142,7 @@ export async function start(box, { full = false, bar = null, onLook = () => {}, 
       else if (text[0] === 's') { const at = rest.indexOf('\n'); store.set(NOTE + rest.slice(0, at), rest.slice(at + 1)) }
       else if (text[0] === 'd') store.remove(NOTE + rest)
       else if (text[0] === 'p') { store.set(PREFS, rest); for (const f of followers) f() }
+      else if (text[0] === 'l') onLook(rest)
       else if (text[0] === 'q') onShut()
     }
   }
@@ -127,7 +157,6 @@ export async function start(box, { full = false, bar = null, onLook = () => {}, 
     spot.edge = f[7]
     spot.plot = [f[8], f[9], f[10], f[11]]
     spot.dot = f[12] > 0
-    if (f[5] !== spot.look) onLook(LOOKS[spot.look = f[5]])
   }
 
   // Real buttons over the drawn ones, for screen readers.
@@ -161,9 +190,11 @@ export async function start(box, { full = false, bar = null, onLook = () => {}, 
     raf = timer = 0
     frame = ui.step(performance.now(), kind, mods, a, b)
     drawQuads2d(ctx, frame, w, h, scale, 'base', true)
+    triangles(ctx, frame, scale, false)
     strokes(ctx, frame, scale, false)
     labels(ctx, frame.runs, w, h, scale, 'base', false)
     drawQuads2d(ctx, frame, w, h, scale, 'overlay', false)
+    triangles(ctx, frame, scale, true)
     strokes(ctx, frame, scale, true)
     labels(ctx, frame.runs, w, h, scale, 'overlay', false)
     ask()
@@ -429,7 +460,7 @@ export async function start(box, { full = false, bar = null, onLook = () => {}, 
     files.sort((a, b) => (a === SHARED) - (b === SHARED) || (a < b ? 1 : -1))
     for (const f of files) tell(TELL.note, `${f}\n${store.get(NOTE + f)}`)
   }
-  // What a plain $ is comes from the country until it's saved with the settings.
+  // The money in use comes from the country until it's saved with the settings.
   const country = /-([A-Z]{2})\b/.exec(navigator.language ?? '')?.[1] ?? ''
   const prefs = () => tell(TELL.prefs, `country=${country}\n${store.get(PREFS) ?? ''}`)
   prefs()

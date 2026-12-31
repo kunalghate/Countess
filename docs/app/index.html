@@ -7,8 +7,7 @@
 <meta name="description" content="Countess, the notepad calculator, in your browser.">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <style>
-html, body { margin: 0; height: 100%; overflow: hidden; background: #3d0b14; color: #f8e9e1 }
-[data-look=dark] body { background: #1b1a1d } [data-look=light] body { background: #fcfaf7; color: #2a2629 }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg, #3d0b14); color: var(--text, #f8e9e1) }
 #app { position: fixed; inset: 0; height: 100dvh }
 p { font: 15px/24px system-ui, sans-serif; padding: 24px }
 </style>
@@ -16,9 +15,9 @@ p { font: 15px/24px system-ui, sans-serif; padding: 24px }
 <body>
 <div id="app"></div>
 <script type="module">
-import { start } from './countess.js'
+import { start, wear } from './countess.js'
 const app = document.getElementById('app')
-start(app, { full: true, onLook: l => { document.documentElement.dataset.look = l } }).catch(err => {
+start(app, { full: true, onLook: wear }).catch(err => {
   console.error(err)
   app.innerHTML = '<p>Countess couldn\'t start in this browser. It needs a current version of Chrome, Edge, Firefox or Safari.</p>'
 })

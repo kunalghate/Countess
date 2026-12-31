@@ -12,7 +12,7 @@ Notepad calculator for Mac and Windows. Inspired by [Numi](https://numi.app/), w
 
 On a Mac:
 
-1. Download `Countess-0.2.39.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+1. Download `Countess-0.2.40.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
 2. Drag **Countess** to **Applications**.
 
 On Windows:
@@ -69,7 +69,7 @@ Notes are in `~/Library/Application Support/Countess`, encrypted with AES-256. O
 - Version 0.2.0 and earlier saved plain text, so backups from then aren't encrypted.
 - Notes in the [browser version](https://getcountess.app/) aren't encrypted.
 
-The app goes online for exchange rates from Coinbase and a daily version check on GitHub. You can turn the check off in the settings (⌘,).
+The app goes online for exchange rates from Coinbase and an hourly version check on GitHub. You can turn the check off in the settings (⌘,).
 
 ## Problems and ideas
 

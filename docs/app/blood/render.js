@@ -1236,16 +1236,20 @@ function paintRun(ink, r, scale) {
     ink.font = (FACES[face] ?? FACES[0]).replace('{s}', String(size))
     ink.textAlign = ['left', 'center', 'right'][align] ?? 'left'
     ink.fillStyle = fill
-    // Changed for Countess: Blood estimates widths here, so center what's on a button in its space.
-    const slack = face === FACE.medium && size === 12 && !(align & 3) ? Math.max(0, w - ink.measureText(text).width) / 2 : 0
+    // Changed for Countess: Blood estimates widths here. Center what's on a button in its space,
+    // and draw words that come out a little too wide narrower instead of cutting off a letter.
+    const words = face !== FACE.mono && face !== FACE.tabularMono
+    const wide = words ? ink.measureText(text).width : w
+    const fit = wide > w && wide < w * 1.3 ? w : undefined
+    const slack = face === FACE.medium && size === 12 && !(align & 3) ? Math.max(0, w - wide) / 2 : 0
     const tx = x + slack + (align & 3) * w / 2
     const cy = Math.round((y + h / 2) * scale) / scale
     if (scaleY !== 1) {
       ink.translate(0, cy)
       ink.scale(1, scaleY)
-      ink.fillText(text, tx, 0)
+      ink.fillText(text, tx, 0, fit)
     } else {
-      ink.fillText(text, tx, cy)
+      ink.fillText(text, tx, cy, fit)
     }
   } finally {
     ink.restore()

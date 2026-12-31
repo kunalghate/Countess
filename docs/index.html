@@ -13,8 +13,6 @@
 <style>
 /* The app's own colours. */
 :root { --bg: #3d0b14; --line: #621b28; --text: #f8e9e1; --muted: #c99a99; --answer: #ffc76b; --caret: #ff8372; --unit: #9bd5e0; --name: #ffabc0; --func: #d4baf7; --head: #fff; --here: #4c121e; color-scheme: dark }
-[data-look=dark] { --bg: #1b1a1d; --line: #2c2a2f; --text: #eae6e1; --muted: #918b91; --answer: #f2b45c; --caret: #ff4b4b; --unit: #8cc7d9; --name: #e89ab0; --func: #b9a5ec; --head: #fff; --here: #242327 }
-[data-look=light] { --bg: #fcfaf7; --line: #e0dad1; --text: #2a2629; --muted: #6f676e; --answer: #8f5300; --caret: #d3232c; --unit: #17687f; --name: #a62a52; --func: #6243b0; --head: #000; --here: #f3efe9; color-scheme: light }
 
 * { box-sizing: border-box }
 html { -webkit-text-size-adjust: 100% }
@@ -73,9 +71,9 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
       <p>Notepad calculator for Mac and Windows. Inspired by <a href="https://numi.app/">Numi</a>, written in <a href="https://github.com/anomalyco/blood">Blood</a>.</p>
     </div>
     <div class="gets">
-      <a class="get" href="https://github.com/kunalghate/Countess/releases/download/v0.2.39/Countess-0.2.39.dmg">Download for Mac</a>
+      <a class="get" href="https://github.com/kunalghate/Countess/releases/download/v0.2.40/Countess-0.2.40.dmg">Download for Mac</a>
       <a class="get" href="https://github.com/kunalghate/Countess/releases/download/v0.2.31/Countess-Setup-0.2.31.exe">Download for Windows</a>
-      <p>Version 0.2.39 for Mac, 0.2.31 for Windows</p>
+      <p>Version 0.2.40 for Mac, 0.2.31 for Windows</p>
     </div>
   </header>
 
@@ -180,7 +178,7 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
     <div>
       <p>Mac: Apple silicon, macOS 15 or later. <a href="https://github.com/kunalghate/Countess#install">Install steps</a></p>
       <p>Windows: 10 or 11, Intel or AMD. This version is new, and Windows 10 is untested. It isn't signed, so Windows warns about it.</p>
-      <p>The app goes online for exchange rates from Coinbase and a daily version check on GitHub. You can turn the check off.</p>
+      <p>The app goes online for exchange rates from Coinbase and an hourly version check on GitHub. You can turn the check off.</p>
     </div>
   </section>
 </main>
@@ -188,8 +186,8 @@ footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex
 <script type="module">
 const app = document.getElementById('app')
 try {
-  const { start } = await import('./app/countess.js')
-  await start(app, { onLook: l => { document.documentElement.dataset.look = l } })
+  const { start, wear } = await import('./app/countess.js')
+  await start(app, { onLook: wear })
 } catch (err) {
   console.error(err)
   app.innerHTML = '<p>The browser version needs a current Chrome, Edge, Firefox or Safari.</p>'

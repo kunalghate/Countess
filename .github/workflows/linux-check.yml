@@ -5,38 +5,59 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
-    name: ${{ matrix.image }}
-    runs-on: ubuntu-24.04
-    container:
-      image: ${{ matrix.image }}
-      options: --shm-size=1g --security-opt seccomp=unconfined
+  ubuntu:
+    name: ${{ matrix.on }}
+    runs-on: ${{ matrix.on }}
     strategy:
       fail-fast: false
       matrix:
-        image: ['ubuntu:22.04', 'ubuntu:24.04', 'debian:12', 'fedora:latest', 'archlinux:latest']
-    timeout-minutes: 25
+        on: [ubuntu-22.04, ubuntu-24.04]
+    timeout-minutes: 20
     steps:
       - name: Get the test build
         run: |
-          command -v curl > /dev/null || { apt-get update -q && apt-get install -qy curl ca-certificates; } > /dev/null
-          command -v tar > /dev/null && command -v gzip > /dev/null || dnf install -qy tar gzip > /dev/null
           curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/download/linux-test/Countess-linux-test.tar.gz" | tar -xz
           ./Countess/prepare.sh
       - name: Check
         run: ./Countess/check.sh
       - name: On GNOME
         if: always()
-        run: |
-          ./Countess/prepare.sh gnome
-          ./Countess/check.sh gnome
-      - name: Name the pictures
-        if: always()
-        run: echo "name=$(echo '${{ matrix.image }}' | tr -d ':.')" >> "$GITHUB_ENV"
+        run: ./Countess/prepare.sh gnome && ./Countess/check.sh gnome
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: pictures-${{ env.name }}
+          name: pictures-${{ matrix.on }}
+          path: |
+            Countess/pictures
+            Countess/*.log
+          retention-days: 7
+  others:
+    name: ${{ matrix.on }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        on: [debian, fedora, archlinux]
+        include:
+          - { on: debian, tag: '12' }
+          - { on: fedora, tag: latest }
+          - { on: archlinux, tag: latest }
+    timeout-minutes: 20
+    steps:
+      - name: Get the test build
+        run: curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/download/linux-test/Countess-linux-test.tar.gz" | tar -xz
+      # As someone who isn't root, with what a computer of one's own allows.
+      - name: Check
+        run: |
+          docker run --rm --init --privileged --shm-size=1g -v "$PWD/Countess:/check" "$IMAGE" bash -c '
+            /check/prepare.sh && useradd -m someone && chown -R someone /check && su someone -c /check/check.sh; e=$?
+            chmod -R a+rX /check; exit $e'
+        env:
+          IMAGE: ${{ matrix.on }}:${{ matrix.tag }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures-${{ matrix.on }}
           path: |
             Countess/pictures
             Countess/*.log

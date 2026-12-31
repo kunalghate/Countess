@@ -12,7 +12,7 @@ Notepad calculator for Mac and Windows. Inspired by [Numi](https://numi.app/), w
 
 On a Mac:
 
-1. Download `Countess-0.2.37.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+1. Download `Countess-0.2.38.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
 2. Drag **Countess** to **Applications**.
 
 On Windows:

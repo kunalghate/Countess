@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Get the test build
         run: |
-          curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/download/linux-test/Countess-linux-test.tar.gz" | tar -xz
+          curl -fsSL --connect-timeout 20 --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/linux-test/Countess-linux-test.tar.gz" | tar -xz
           ./Countess/prepare.sh
       - name: Check
         run: ./Countess/check.sh
@@ -45,7 +45,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Get the test build
-        run: curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/download/linux-test/Countess-linux-test.tar.gz" | tar -xz
+        run: curl -fsSL --connect-timeout 20 --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/linux-test/Countess-linux-test.tar.gz" | tar -xz
       # As someone who isn't root, with what a computer of one's own allows. Ubuntu keeps others from making their own
       # sandboxes, which the icons of Fedora's and Arch's desktops are read in.
       - name: Check
@@ -70,7 +70,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Get the test build
-        run: curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/download/linux-test/Countess-linux-test.tar.gz" | tar -xz
+        run: curl -fsSL --connect-timeout 20 --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/linux-test/Countess-linux-test.tar.gz" | tar -xz
       - name: Check
         run: |
           sudo apt-get update -q > /dev/null; sudo apt-get install -qy "linux-modules-extra-$(uname -r)" > /dev/null || true

@@ -2,9 +2,9 @@
 
 # Countess
 
-Notepad calculator for Mac and Windows. Inspired by [Numi](https://numi.app/), written in [Blood](https://github.com/anomalyco/blood).
+Notepad calculator for Mac, Windows and Linux. Inspired by [Numi](https://numi.app/), written in [Blood](https://github.com/anomalyco/blood).
 
-**[Try it in your browser](https://getcountess.app/)** or **[download it](https://github.com/kunalghate/Countess/releases)** for a Mac with Apple silicon and macOS 15 or later, or a PC with Windows 10 or 11.
+**[Try it in your browser](https://getcountess.app/)** or **[download it](https://github.com/kunalghate/Countess/releases)** for a Mac with Apple silicon and macOS 15 or later, or a PC with Windows 10 or 11 or with Linux.
 
 ![Countess in its deep red Sanguine theme, with a trip budget in dollars and euros, a flight distance and a recipe conversion](images/sanguine.png)
 
@@ -22,7 +22,14 @@ On Windows:
 
 The Windows version is new. It was checked on Windows Server 2025, not on Windows 10 yet. Its shortcuts have Ctrl for ⌘ and Alt for ⌥.
 
-New versions show an **Update** button at the top of the window. To look right away, choose **Check for Updates…** in the Countess menu on a Mac, or click the version in the settings on either.
+On Linux, with an Intel or AMD processor:
+
+1. Download `Countess-0.2.41-linux-x86_64.tar.gz` from [its release](https://github.com/kunalghate/Countess/releases/tag/v0.2.41) and unpack it where you want to keep it, for example with `mkdir -p ~/.local/opt && tar -xzf Countess-0.2.41-linux-x86_64.tar.gz -C ~/.local/opt`.
+2. Open `Countess` in the new folder. From then on it's in the menu of apps, and `countess` is a command.
+
+It runs on Ubuntu 22.04, Debian 12, Fedora, Arch and anything newer, on X11 and Wayland, and needs a graphics driver with Vulkan. The Linux version is new. It was checked on those four systems, with GNOME, Hyprland, Sway and Xfce, but on virtual machines only. `./Countess --uninstall` takes it out of the menu again.
+
+New versions show an **Update** button at the top of the window. To look right away, choose **Check for Updates…** in the Countess menu on a Mac, or click the version in the settings on any of them.
 
 ## What you can write
 
@@ -60,9 +67,21 @@ Closing the window leaves Countess in the menu bar, where a click on the icon op
 
 On Windows the icon is by the clock, often behind the small arrow there. Ctrl Q quits.
 
+On Linux it's the same on X11. On Wayland no app can listen for keys pressed in others, so there the desktop has to open the bar. Give the command `countess --bar` a shortcut in the keyboard settings, or on Hyprland, which Omarchy has too, add one of these. Omarchy's own file for it is `~/.config/hypr/bindings.lua` or `bindings.conf`.
+
+```
+-- with a .lua file
+hl.bind("CTRL + ALT + equal", hl.dsp.exec_cmd("~/.local/bin/countess --bar"))
+
+# with a .conf file, up to Omarchy 3
+bind = CTRL ALT, equal, exec, ~/.local/bin/countess --bar
+```
+
+Desktops without a place for icons, such as plain GNOME, show none. There, closing the window quits.
+
 ## Notes
 
-Notes are in `~/Library/Application Support/Countess`, encrypted with AES-256. On Windows they're in `%APPDATA%\Countess`. The key is in your login Keychain, or in Credential Manager, under “Countess notes”. After updating from 0.2.16 or earlier, macOS asks for your password once: choose **Always Allow**.
+Notes are in `~/Library/Application Support/Countess`, encrypted with AES-256. On Windows they're in `%APPDATA%\Countess`, on Linux in `~/.local/share/Countess`. The key is in your login Keychain, in Credential Manager or in the desktop's keyring, under “Countess notes”. Without a keyring, Linux keeps it in a file in `~/.config/Countess` that only you can read. After updating from 0.2.16 or earlier, macOS asks for your password once: choose **Always Allow**.
 
 - Without the key, the notes can't be recovered. Time Machine and Migration Assistant copy it with the login keychain. ⇧⌘E saves every note as plain text in Downloads.
 - Anyone using your Mac while it's unlocked can open Countess and read them.
@@ -79,4 +98,4 @@ The app goes online for exchange rates from Coinbase and an hourly version check
 
 Countess is modeled on [Numi](https://numi.app/) and wouldn't exist without it. Tags, trip planning and airport distances were inspired by [Soulver](https://soulver.app/). Not affiliated with either.
 
-Written in [Blood](https://github.com/anomalyco/blood). Cup weights are mostly from [King Arthur Baking](https://www.kingarthurbaking.com/learn/ingredient-weight-chart). Airport positions come from [OurAirports](https://ourairports.com/data/). Airport time zones were looked up with [timezonefinder](https://github.com/jannikmi/timezonefinder), whose boundaries come from © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors under the ODbL. License notices come with the app, in `Contents/Resources/Licenses.txt` or, on Windows, beside it.
+Written in [Blood](https://github.com/anomalyco/blood). Cup weights are mostly from [King Arthur Baking](https://www.kingarthurbaking.com/learn/ingredient-weight-chart). Airport positions come from [OurAirports](https://ourairports.com/data/). Airport time zones were looked up with [timezonefinder](https://github.com/jannikmi/timezonefinder), whose boundaries come from © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors under the ODbL. License notices come with the app, in `Contents/Resources/Licenses.txt` or, on Windows and Linux, beside it.

@@ -14,6 +14,8 @@ p { font: 15px/24px system-ui, sans-serif; padding: 24px }
 </head>
 <body>
 <div id="app"></div>
+<!-- Counts visits. It is GoatCounter's own script, served from here so that nobody else's code runs next to the notes. -->
+<script data-goatcounter="https://countess.goatcounter.com/count" async src="../count.js"></script>
 <script type="module">
 import { start, wear } from './countess.js'
 const app = document.getElementById('app')

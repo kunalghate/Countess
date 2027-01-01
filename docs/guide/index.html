@@ -861,7 +861,7 @@ footer { max-width: 1120px }
 <p class="tags"><code>time in</code></p>
 <figure class="note" data-note="time in Vienna&#10;9 pm Vienna in New York&#10;9 am LHR in SYD">
 <dl>
-<div><dt>time in Vienna</dt><dd>6:11 pm</dd></div>
+<div><dt>time in Vienna</dt><dd>7:03 pm</dd></div>
 <div><dt>9 pm Vienna in New York</dt><dd>3:00 pm</dd></div>
 <div><dt>9 am LHR in SYD</dt><dd>8:00 pm</dd></div>
 </dl>
@@ -999,8 +999,8 @@ footer { max-width: 1120px }
 <dl>
 <div><dt>9 ft in bananas</dt><dd>15.2 bananas</dd></div>
 <div><dt>2 tons in elephants</dt><dd>0.3 elephants</dd></div>
-<div><dt>roll 3d8</dt><dd>10</dd></div>
-<div><dt>flip a coin</dt><dd>tails</dd></div>
+<div><dt>roll 3d8</dt><dd>14</dd></div>
+<div><dt>flip a coin</dt><dd>heads</dd></div>
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
@@ -1298,7 +1298,7 @@ footer { max-width: 1120px }
 <div><dt>£48 in USD</dt><dd>$60.83</dd></div>
 <div><dt>$30 + €20</dt><dd>$51.08</dd></div>
 <div><dt>120 CHF in yen</dt><dd>¥22,358</dd></div>
-<div><dt>0.03 BTC in EUR</dt><dd>€1,400.46</dd></div>
+<div><dt>0.03 BTC in EUR</dt><dd>€1,398.22</dd></div>
 <div><dt>CA$50 + $10</dt><dd>$60.00 CAD</dd></div>
 </dl>
 <p class="dim">By code, sign or name.</p>
@@ -1333,7 +1333,7 @@ footer { max-width: 1120px }
 <div><dt>21:15 to 23:50</dt><dd>2h 35m</dd></div>
 <div><dt>9 to 5pm at $20 an hour</dt><dd>$160.00</dd></div>
 <div><dt>6:20 pm - 2h 35m</dt><dd>3:45 pm</dd></div>
-<div><dt>time in Tokyo</dt><dd>2:11 am, Sat, Jan 2</dd></div>
+<div><dt>time in Tokyo</dt><dd>3:03 am, Sat, Jan 2</dd></div>
 <div><dt>9:45 pm EST in Bucharest</dt><dd>4:45 am, Sat, Jan 2</dd></div>
 <div><dt>9 am LHR in SYD</dt><dd>8:00 pm</dd></div>
 <div><dt>OSL to HND</dt><dd>8,408 km</dd></div>
@@ -1432,9 +1432,9 @@ footer { max-width: 1120px }
 <h2>Chance and fun</h2>
 <div>
 <dl>
-<div><dt>roll 3d8</dt><dd>18</dd></div>
-<div><dt>flip a coin</dt><dd>tails</dd></div>
-<div><dt>random number between 13 and 31</dt><dd>27</dd></div>
+<div><dt>roll 3d8</dt><dd>14</dd></div>
+<div><dt>flip a coin</dt><dd>heads</dd></div>
+<div><dt>random number between 13 and 31</dt><dd>17</dd></div>
 <div><dt>9 ft in bananas</dt><dd>15.2 bananas</dd></div>
 <div><dt>4 years in dog years</dt><dd>28 dog years</dd></div>
 <div><dt>2 tons in elephants</dt><dd>0.3 elephants</dd></div>
@@ -1520,6 +1520,8 @@ footer { max-width: 1120px }
   </div>
 </main>
 <footer><nav><a href="../">Countess</a><a href="https://github.com/kunalghate/Countess">GitHub</a><a href="https://github.com/kunalghate/Countess/issues">Issues</a></nav></footer>
+<!-- Counts visits. It is GoatCounter's own script, served from here so that nobody else's code runs next to the notes. -->
+<script data-goatcounter="https://countess.goatcounter.com/count" async src="../count.js"></script>
 <script type="module">
 const $ = (q, from = document) => [...from.querySelectorAll(q)]
 const find = document.getElementById('find'), hits = document.getElementById('hits'), menu = document.getElementById('menu'), open = document.getElementById('open')
@@ -1611,9 +1613,17 @@ function go(p) {
   find.value = ''
   find.blur()
   history.pushState(null, '', '#' + (p.el.id || p.el.closest('.topic').id))
+  opened()
   p.el.scrollIntoView({ block: p.el.id ? 'start' : 'center' })
   flash(p.el.id ? p.el.querySelector('h3, h2') : p.el)
 }
+// Which topics people open.
+function opened() {
+  const name = document.getElementById(location.hash.slice(1))?.querySelector('h2, h3')?.textContent
+  if (name) window.goatcounter?.count?.({ path: 'guide: ' + name, title: name, event: true })
+}
+addEventListener('hashchange', opened)
+addEventListener('load', opened)
 function flash(el) { el.classList.remove('here'); void el.offsetWidth; el.classList.add('here') }
 find.addEventListener('input', update)
 find.addEventListener('focus', update)

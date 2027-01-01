@@ -1,6 +1,6 @@
-version 0.2.41
+version 0.2.42
 windows 10
-size 4662272
-sha256 69901dda0efb1a98a965cbf7c1c7ca885f40b9945eb3450883fcc8cf707ffdb0
-url https://github.com/kunalghate/Countess/releases/download/v0.2.41/Countess-Setup-0.2.41.exe
-signature MEUCIQCz+fW790mI5ybZCtWBv/IpWLnxqXKenwQ3frOQ4ObkSwIgb3LU0ILmZV0vXTns/bQyFSnNYvMRXSYIqIgS1JIxf9w=
+size 4700160
+sha256 c02a1bb2736603f713467aa8bf1342bc7505c68558a30955c13d1fe7fb8af7d3
+url https://github.com/kunalghate/Countess/releases/download/v0.2.42/Countess-Setup-0.2.42.exe
+signature MEYCIQChd2lY8kdtAYDN0DUkWB1uPVagoWWBobpHABbt6JdIuwIhAIRDPTONyqOx3gJTenKWxLabDgdwsb2CzPlEgu6ylDRo

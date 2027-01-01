@@ -46,9 +46,11 @@ jobs:
     steps:
       - name: Get the test build
         run: curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/download/linux-test/Countess-linux-test.tar.gz" | tar -xz
-      # As someone who isn't root, with what a computer of one's own allows.
+      # As someone who isn't root, with what a computer of one's own allows. Ubuntu keeps others from making their own
+      # sandboxes, which the icons of Fedora's and Arch's desktops are read in.
       - name: Check
         run: |
+          sudo sysctl -qw kernel.apparmor_restrict_unprivileged_userns=0
           docker run --rm --init --privileged --shm-size=1g -v "$PWD/Countess:/check" "$IMAGE" bash -c '
             /check/prepare.sh && useradd -m someone && chown -R someone /check && su someone -c /check/check.sh; e=$?
             chmod -R a+rX /check; exit $e'
@@ -58,6 +60,28 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pictures-${{ matrix.on }}
+          path: |
+            Countess/pictures
+            Countess/*.log
+          retention-days: 7
+  # Omarchy's desktop. It wants a screen and a keyboard, so the machine's kernel pretends to have them.
+  hyprland:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Get the test build
+        run: curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/download/linux-test/Countess-linux-test.tar.gz" | tar -xz
+      - name: Check
+        run: |
+          sudo apt-get update -q > /dev/null; sudo apt-get install -qy "linux-modules-extra-$(uname -r)" > /dev/null || true
+          sudo modprobe uinput; sudo modprobe vkms enable_cursor=1
+          docker run --rm --init --privileged -v /dev:/dev -v /run/udev:/run/udev:ro -v "$PWD/Countess:/check" archlinux:latest bash -c '
+            /check/hyprland.sh; e=$?
+            chmod -R a+rX /check; exit $e'
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures-hyprland
           path: |
             Countess/pictures
             Countess/*.log

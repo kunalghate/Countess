@@ -2,6 +2,12 @@
 name: Windows check
 on:
   workflow_dispatch:
+    inputs:
+      what:
+        description: The check, or live, which updates an older version from the real page
+        type: choice
+        options: [check, live]
+        default: check
 permissions:
   contents: read
 jobs:
@@ -21,7 +27,9 @@ jobs:
         run: tzutil /s "India Standard Time"
       - name: Check
         shell: powershell
-        run: .\Countess\check.ps1
+        env:
+          WHAT: ${{ inputs.what }}
+        run: '& ".\Countess\$env:WHAT.ps1"'
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

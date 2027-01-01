@@ -2,6 +2,12 @@
 name: Linux check
 on:
   workflow_dispatch:
+    inputs:
+      what:
+        description: The check, or live, which updates an older version from the real page
+        type: choice
+        options: [check, live]
+        default: check
 permissions:
   contents: read
 jobs:
@@ -19,9 +25,9 @@ jobs:
           curl -fsSL --connect-timeout 20 --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/linux-test/Countess-linux-test.tar.gz" | tar -xz
           ./Countess/prepare.sh
       - name: Check
-        run: ./Countess/check.sh
+        run: ./Countess/check.sh ${{ inputs.what == 'live' && 'live' || '' }}
       - name: On GNOME
-        if: always()
+        if: always() && inputs.what != 'live'
         run: ./Countess/prepare.sh gnome && ./Countess/check.sh gnome
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -32,6 +38,7 @@ jobs:
             Countess/*.log
           retention-days: 7
   others:
+    if: inputs.what != 'live'
     name: ${{ matrix.on }}
     runs-on: ubuntu-24.04
     strategy:
@@ -66,6 +73,7 @@ jobs:
           retention-days: 7
   # Omarchy's desktop. It wants a screen and a keyboard, so the machine's kernel pretends to have them.
   hyprland:
+    if: inputs.what != 'live'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

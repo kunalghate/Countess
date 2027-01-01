@@ -17,7 +17,7 @@ On a Mac:
 
 On Windows:
 
-1. Download `Countess-Setup-0.2.31.exe` from [its release](https://github.com/kunalghate/Countess/releases/tag/v0.2.31) and open it. It isn't signed yet, so Windows warns about it.
+1. Download `Countess-Setup-0.2.41.exe` from [its release](https://github.com/kunalghate/Countess/releases/tag/v0.2.41) and open it. It isn't signed yet, so Windows warns about it.
 2. Choose **Install**. It needs no administrator password. Windows' list of installed apps can remove it again.
 
 The Windows version is new. It was checked on Windows Server 2025, not on Windows 10 yet. Its shortcuts have Ctrl for ⌘ and Alt for ⌥.

@@ -99,6 +99,7 @@ mark { background: none; color: var(--answer); text-decoration: underline; text-
 .chips a:hover { border-color: var(--answer); color: var(--head) }
 .chapter { display: block; border: 0; padding: 0 0 20px }
 .chapter > h2, .all > h2 { font-size: 28px; line-height: 36px; letter-spacing: -.01em }
+.chapter > h2 { margin-bottom: 20px }
 .about { color: var(--muted); margin: 4px 0 26px }
 article { border-top: 1px solid var(--line); padding: 24px 0 18px; max-width: 76ch }
 h3 { margin: 0; font: inherit; font-weight: 700; font-size: 19px; line-height: 28px; color: var(--head) }
@@ -152,13 +153,13 @@ footer { max-width: 1120px }
   <header>
     <div>
       <h1><a href="../"><img src="../icon.svg" alt="" width="62" height="62">Countess</a></h1>
-      <p>The guide. Every note here works: press Try it and change something.</p>
+      <p>The guide. Press Try it under a note to change it.</p>
     </div>
     <div class="gets"><a class="get" href="../">Get Countess</a></div>
   </header>
   <aside>
     <div class="find" role="search">
-      <input type="search" id="find" placeholder="Search, as in average" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input type="search" id="find" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false">
       <kbd>/</kbd>
       <div id="hits" role="listbox" aria-label="Results" hidden></div>
     </div>
@@ -234,9 +235,8 @@ footer { max-width: 1120px }
     <p class="dim day">Dates, times and exchange rates are from January 1, 2027. Press Try it for today's.</p>
 <section class="chapter" id="your-first-note">
 <h2>Your first note</h2>
-<p class="about">The Countess is throwing a ball. She opens an empty note and starts typing.</p>
-<article id="type-a-line" data-short="Type a line" data-also="label: begin start basics hello how it works words text calculator label colon multiply times">
-<h3><a href="#type-a-line">Where do I start?</a></h3>
+<article id="type-a-line" data-also="label: begin start basics hello how it works words text calculator label colon multiply times where">
+<h3><a href="#type-a-line">Type a line</a></h3>
 <p class="tags"><code>label:</code></p>
 <figure class="note" data-note="Wine: $18 × 20&#10;Candles: 6 boxes at $38&#10;$84 split 4 ways">
 <dl>
@@ -246,11 +246,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Type a line, and the answer is on the right. There's no <code>=</code> to press. Write <code>*</code> or <code>x</code> for ×, and <code>/</code> for ÷.</p>
+<p class="text">The answer is on the right as you type. You don't need to press <code>=</code>. Write <code>*</code> or <code>x</code> for ×, and <code>/</code> for ÷.</p>
 <p class="do"><b>Try:</b> Change any number.</p>
 </article>
-<article id="in-your-own-words" data-short="In your own words" data-also="half of a dozen words plain english natural language sentence half dozen quarter twice">
-<h3><a href="#in-your-own-words">Do I have to write it like a formula?</a></h3>
+<article id="in-your-own-words" data-also="half of a dozen words plain english natural language sentence half dozen quarter twice write formula">
+<h3><a href="#in-your-own-words">In your own words</a></h3>
 <p class="tags"><code>half of</code><code>a dozen</code></p>
 <figure class="note" data-note="half of $360&#10;a dozen candles at $4 each&#10;40 guests at $9 each&#10;two hundred plus 60">
 <dl>
@@ -261,10 +261,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">No. Try it the way you'd say it. If Countess can't make sense of a line, it leaves out the answer, and says why when it can.</p>
+<p class="text">Words work as well as signs. If Countess can't read a line, it shows no answer, and says why when it can.</p>
 </article>
-<article id="percent" data-short="Percent" data-also="% of - 10% percentage percent off discount increase decrease share">
-<h3><a href="#percent">How do percentages work?</a></h3>
+<article id="percent" data-also="% of - 10% percentage percent off discount increase decrease share percentages work">
+<h3><a href="#percent">Percent</a></h3>
 <p class="tags"><code>% of</code><code>- 10%</code></p>
 <figure class="note" data-note="20% of $360&#10;$360 - 10%&#10;$360 + 10%&#10;$72 as % of $360">
 <dl>
@@ -275,10 +275,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Say it the way you'd say it out loud. <code>- 10%</code> takes a tenth of the number in front of it.</p>
+<p class="text"><code>- 10%</code> takes off a tenth of the number in front of it. <code>+ 10%</code> adds a tenth.</p>
 </article>
-<article id="headings-and-remarks" data-short="Headings and remarks" data-also="# // comment comments heading title header text notes quote remark ignore">
-<h3><a href="#headings-and-remarks">Can I write things that aren't sums?</a></h3>
+<article id="headings-and-remarks" data-also="# // comment comments heading title header text notes quote remark ignore write things aren sums">
+<h3><a href="#headings-and-remarks">Headings and remarks</a></h3>
 <p class="tags"><code>#</code><code>//</code></p>
 <figure class="note" data-note="# The ball&#10;// Ask the castle about parking&#10;Flowers: $120 // from the market&#10;Cheese: $45 &quot;for 12 people&quot;">
 <dl>
@@ -289,10 +289,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Yes. A line that starts with <code>#</code> and a space is a heading, and everything after <code>//</code> is a remark. Quotes hide a number that isn't part of the sum, such as the 12.</p>
+<p class="text">A line that starts with <code>#</code> and a space is a heading. Everything after <code>//</code> is a remark. Put a number in quotes to leave it out of the sum, such as the 12 here.</p>
 </article>
-<article id="rounding" data-short="Rounding" data-also="to 2 dp to nearest rounded up round decimals decimal places whole number nearest digits precision ceiling floor fraction">
-<h3><a href="#rounding">Can I have a rounder number?</a></h3>
+<article id="rounding" data-also="to 2 dp to nearest rounded up round decimals decimal places whole number nearest digits precision ceiling floor fraction rounder">
+<h3><a href="#rounding">Rounding</a></h3>
 <p class="tags"><code>to 2 dp</code><code>to nearest</code><code>rounded up</code></p>
 <figure class="note" data-note="$1,028 / 7&#10;$1,028 / 7 to 0 dp&#10;$1,028 / 7 to nearest 5&#10;45 × 320 ml / 750 ml rounded up&#10;0.375 as fraction">
 <dl>
@@ -304,10 +304,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Put it at the end of the line. Countess always works with the exact number: <code>to 0 dp</code> changes only what you see. <code>to nearest</code> and <code>rounded up</code> change the number itself.</p>
+<p class="text">Put it at the end of the line. <code>to 0 dp</code> changes only what you see, and Countess goes on working with the exact number. <code>to nearest</code> and <code>rounded up</code> change the number itself.</p>
 </article>
-<article id="copy-an-answer" data-short="Copy an answer" data-also="⌘C copy paste clipboard export spreadsheet excel share result click double-click">
-<h3><a href="#copy-an-answer">How do I get an answer out?</a></h3>
+<article id="copy-an-answer" data-also="⌘C copy paste clipboard export spreadsheet excel share result click double-click get answer out">
+<h3><a href="#copy-an-answer">Copy an answer</a></h3>
 <p class="tags"><code>⌘C</code></p>
 <figure class="note" data-note="Wine: $18 × 20&#10;Band: $300&#10;total">
 <dl>
@@ -322,9 +322,8 @@ footer { max-width: 1120px }
 </section>
 <section class="chapter" id="adding-up">
 <h2>Adding up</h2>
-<p class="about">The bills are coming in.</p>
-<article id="total" data-short="Total" data-also="total sum add up plus altogether everything label colon list">
-<h3><a href="#total">What does it all cost?</a></h3>
+<article id="total" data-also="total sum add up plus altogether everything label colon list all cost">
+<h3><a href="#total">Total</a></h3>
 <p class="tags"><code>total</code></p>
 <figure class="note" data-note="Band: $300&#10;Candles: $38 × 6&#10;Flowers: $120&#10;total">
 <dl>
@@ -335,11 +334,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text"><code>total</code> adds up the lines above it. The words before a colon are labels. They're for you, and Countess skips them.</p>
-<p class="do"><b>Try:</b> Change the 6 candles to 10. The total follows.</p>
+<p class="text"><code>total</code> adds up the lines above it. The words before a colon are a label, and aren't part of the sum.</p>
+<p class="do"><b>Try:</b> Change the 6 candles to 10.</p>
 </article>
-<article id="grand-total" data-short="Grand total" data-also="grand total blank line empty line whole note everything missing wrong total stops section">
-<h3><a href="#grand-total">Why did total leave something out?</a></h3>
+<article id="grand-total" data-also="grand total blank line empty line whole note everything missing wrong total stops section leave something out">
+<h3><a href="#grand-total">Grand total</a></h3>
 <p class="tags"><code>grand total</code></p>
 <figure class="note" data-note="Band: $300&#10;Candles: $38 × 6&#10;&#10;Wine: $18 × 20&#10;Cheese: $140&#10;total&#10;&#10;grand total">
 <dl>
@@ -355,10 +354,10 @@ footer { max-width: 1120px }
 <button type="button" class="try">Try it</button>
 </figure>
 <p class="text">A <code>total</code> stops at an empty line, so each list gets its own. <code>grand total</code> takes the whole note.</p>
-<p class="do"><b>Try:</b> Delete the empty line above Wine. Now <code>total</code> has all four.</p>
+<p class="do"><b>Try:</b> Delete the empty line above Wine. <code>total</code> then adds up all four lines.</p>
 </article>
-<article id="subtotal" data-short="Subtotal" data-also="subtotal section group split parts categories per list">
-<h3><a href="#subtotal">How much is each part?</a></h3>
+<article id="subtotal" data-also="subtotal section group split parts categories per list much each part">
+<h3><a href="#subtotal">Subtotal</a></h3>
 <p class="tags"><code>subtotal</code></p>
 <figure class="note" data-note="Band: $300&#10;Candles: $38 × 6&#10;subtotal&#10;&#10;Wine: $18 × 20&#10;Cheese: $140&#10;subtotal&#10;&#10;grand total">
 <dl>
@@ -374,10 +373,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text"><code>subtotal</code> adds up everything since the last <code>subtotal</code>. <code>grand total</code> doesn't count anything twice.</p>
+<p class="text"><code>subtotal</code> adds up everything since the last <code>subtotal</code>. <code>grand total</code> counts each line once.</p>
 </article>
-<article id="tax-tip-and-discount" data-short="Tax, tip and discount" data-also="prev + 10% service charge vat gst sales tax percent percentage discount fee carry on">
-<h3><a href="#tax-tip-and-discount">How do I add tax or a tip to the total?</a></h3>
+<article id="tax-tip-and-discount" data-also="prev + 10% service charge vat gst sales tax percent percentage discount fee carry on add tip total">
+<h3><a href="#tax-tip-and-discount">Tax, tip and discount</a></h3>
 <p class="tags"><code>prev</code><code>+ 10%</code></p>
 <figure class="note" data-note="Band: $300&#10;Candles: $38 × 6&#10;Flowers: $120&#10;total&#10;+ 10% service&#10;prev / 40">
 <dl>
@@ -390,11 +389,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">A line that starts with a sign goes on from the line above. <code>prev</code> is the answer just above, so the last line is what each of 40 guests costs.</p>
-<p class="do"><b>Try:</b> Change <code>+ 10% service</code> to <code>- 10%</code>, for a discount.</p>
+<p class="text">A line that starts with a sign goes on from the line above. <code>prev</code> is the answer just above, so the last line is the cost for each of 40 guests.</p>
+<p class="do"><b>Try:</b> Change <code>+ 10% service</code> to <code>- 10%</code> for a discount.</p>
 </article>
-<article id="average-median-and-count" data-short="Average, median and count" data-also="avg median max min count average mean middle typical highest lowest largest smallest biggest how many number of items statistics">
-<h3><a href="#average-median-and-count">Which band is cheap, and which is normal?</a></h3>
+<article id="average-median-and-count" data-also="avg median max min count average mean middle typical highest lowest largest smallest biggest how many number of items statistics band cheap normal">
+<h3><a href="#average-median-and-count">Average, median and count</a></h3>
 <p class="tags"><code>avg</code><code>median</code><code>max</code><code>min</code><code>count</code></p>
 <figure class="note" data-note="The Howlers: $300&#10;Count Basics: $260&#10;Night Shift: $340&#10;The Philharmonic: $700&#10;avg&#10;median&#10;max&#10;min&#10;count">
 <dl>
@@ -410,10 +409,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">The Philharmonic pulls the average up to $400. The <code>median</code> is the one in the middle, $320, and it doesn't mind a show-off.</p>
+<p class="text"><code>avg</code> is $400 because one band costs much more than the others. <code>median</code> is the middle of the list, $320.</p>
 </article>
-<article id="numbers-that-aren-t-costs" data-short="Numbers that aren't costs" data-also=" total too high wrong number of people guests quantity counted">
-<h3><a href="#numbers-that-aren-t-costs">Do 40 guests count as $40?</a></h3>
+<article id="numbers-that-aren-t-costs" data-also=" total too high wrong number of people guests quantity counted count as">
+<h3><a href="#numbers-that-aren-t-costs">Numbers that aren't costs</a></h3>
 <p class="tags"></p>
 <figure class="note" data-note="guests = 40&#10;Wine: $9 × guests&#10;Band: $300&#10;total&#10;total / guests">
 <dl>
@@ -425,15 +424,14 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">No. Once a price is multiplied by it, <code>guests</code> is a number of guests and not a cost, so <code>total</code> leaves it out.</p>
-<p class="mind">If no line uses it yet, <code>total</code> can't tell, and <code>guests = 40</code> adds 40. Put it above a heading: a line that starts with <code>#</code> and a space.</p>
+<p class="text"><code>total</code> leaves out <code>guests</code>, because a price is multiplied by it.</p>
+<p class="mind">If no line uses <code>guests</code> yet, <code>total</code> adds 40 for it. To keep it out, put it above a heading, which is a line that starts with <code>#</code> and a space.</p>
 </article>
 </section>
 <section class="chapter" id="using-earlier-answers">
 <h2>Using earlier answers</h2>
-<p class="about">One bill leads to the next. None of them needs typing twice.</p>
-<article id="the-answer-above" data-short="The answer above" data-also="prev previous last result ans above continue chain">
-<h3><a href="#the-answer-above">How do I go on from the last answer?</a></h3>
+<article id="the-answer-above" data-also="prev previous last result ans above continue chain go answer">
+<h3><a href="#the-answer-above">The answer above</a></h3>
 <p class="tags"><code>prev</code></p>
 <figure class="note" data-note="Wine: $360&#10;prev + 10%&#10;prev / 40">
 <dl>
@@ -443,10 +441,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text"><code>prev</code> is the answer just above. The middle line adds the service, and the last one is what each guest drinks.</p>
+<p class="text"><code>prev</code> is the answer just above. The middle line adds 10% for service, and the last one is the cost for each of 40 guests.</p>
 </article>
-<article id="start-with-a-sign" data-short="Start with a sign" data-also="+ - × / carry on continue operator plus minus times divide running">
-<h3><a href="#start-with-a-sign">Is there something shorter?</a></h3>
+<article id="start-with-a-sign" data-also="+ - × / carry on continue operator plus minus times divide running something shorter">
+<h3><a href="#start-with-a-sign">Start with a sign</a></h3>
 <p class="tags"><code>+ - × /</code></p>
 <figure class="note" data-note="Wine: $360&#10;+ 10% service&#10;- $20 voucher&#10;/ 40">
 <dl>
@@ -457,11 +455,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Start a line with a sign, and it goes on from the line above. A <code>total</code> below counts only the last of them, because it has the others in it.</p>
+<p class="text">A line that starts with a sign goes on from the line above. A <code>total</code> below counts only the last one, which has the others in it.</p>
 <p class="mind">Leave a space after a minus. <code>- 20</code> takes 20 away, and <code>-20</code> is a number below zero.</p>
 </article>
-<article id="names-of-your-own" data-short="Names of your own" data-also="name = variable variables name label define assign reuse">
-<h3><a href="#names-of-your-own">How do I give a number a name?</a></h3>
+<article id="names-of-your-own" data-also="name = variable variables name label define assign reuse give">
+<h3><a href="#names-of-your-own">Names of your own</a></h3>
 <p class="tags"><code>name =</code></p>
 <figure class="note" data-note="bottle price = $18&#10;bottles = 20&#10;wine = bottle price × bottles&#10;wine / 40">
 <dl>
@@ -472,11 +470,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Anything with <code>=</code> after it is a name, even two words. Use it on any line below.</p>
+<p class="text">Write a name, <code>=</code> and a number. The name can have more than one word, and works on any line below.</p>
 <p class="do"><b>Try:</b> Change the 20 bottles to 24.</p>
 </article>
-<article id="line-numbers" data-short="Line numbers" data-also="line1 line number reference refer row cell link">
-<h3><a href="#line-numbers">Can I point at a line instead?</a></h3>
+<article id="line-numbers" data-also="line1 line number reference refer row cell link point at instead">
+<h3><a href="#line-numbers">Line numbers</a></h3>
 <p class="tags"><code>line1</code></p>
 <figure class="note" data-note="Wine: $360&#10;Band: $300&#10;line1 + line2&#10;line2 as % of line1">
 <dl>
@@ -487,10 +485,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text"><code>line1</code> is the answer of the first line. You don't have to count: double-click an answer, and Countess puts it in for you. It follows its line when you move things around.</p>
+<p class="text"><code>line1</code> is the answer of the first line. Double-click an answer to put it in the line you're on. If you move lines around, the number changes with them.</p>
 </article>
-<article id="running-balance" data-short="Running balance" data-also="-= += budget balance remaining left spend subtract update change decrease increase running">
-<h3><a href="#running-balance">How do I keep a budget going down?</a></h3>
+<article id="running-balance" data-also="-= += budget balance remaining left spend subtract update change decrease increase running keep going down">
+<h3><a href="#running-balance">Running balance</a></h3>
 <p class="tags"><code>-=</code><code>+=</code></p>
 <figure class="note" data-note="budget = $2,000&#10;budget -= $300 band&#10;budget -= $360 wine&#10;budget -= 10%&#10;budget">
 <dl>
@@ -502,10 +500,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text"><code>-=</code> takes something off the name and <code>+=</code> adds to it. Each line shows what's left.</p>
+<p class="text"><code>-=</code> takes something off and <code>+=</code> adds something. Each line shows what's left.</p>
 </article>
-<article id="your-own-functions" data-short="Your own functions" data-also="plate(n) = function functions formula reusable parameter argument custom">
-<h3><a href="#your-own-functions">Can I make a sum I can use again?</a></h3>
+<article id="your-own-functions" data-also="plate(n) = function functions formula reusable parameter argument custom make sum use again">
+<h3><a href="#your-own-functions">Your own functions</a></h3>
 <p class="tags"><code>plate(n) =</code></p>
 <figure class="note" data-note="plate(n) = n × $26 + $150&#10;plate(40)&#10;plate(60)&#10;plate(60) - plate(40)">
 <dl>
@@ -516,10 +514,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Put the part that changes in brackets. The caterer asks $26 a plate and $150 to come at all, and now every size of ball is one short line.</p>
+<p class="text">Put the part that changes in brackets. This caterer charges $26 a plate, and $150 once.</p>
 </article>
-<article id="shared-names" data-short="Shared names" data-also="Shared names global everywhere all notes shared common constant across">
-<h3><a href="#shared-names">Do names work in my other notes?</a></h3>
+<article id="shared-names" data-also="Shared names global everywhere all notes shared common constant across names work other">
+<h3><a href="#shared-names">Shared names</a></h3>
 <p class="tags"><code>Shared names</code></p>
 <figure class="note" data-note="hourly = $85&#10;6 h × $85/h">
 <dl>
@@ -528,14 +526,13 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">In this note only, unless you put them on the page called <b>Shared names</b>, at the end of the list of notes. Write <code>hourly = $85</code> there, and <code>6 × hourly</code> works everywhere.</p>
+<p class="text">A name works in its own note. To use one in every note, write it on the page called <b>Shared names</b>, at the end of the list of notes. With <code>hourly = $85</code> there, <code>6 × hourly</code> works everywhere.</p>
 </article>
 </section>
 <section class="chapter" id="tags">
 <h2>Tags</h2>
-<p class="about">The bills are all mixed up. Tags sort them without moving a line.</p>
-<article id="total-of-a-tag" data-short="Total of a tag" data-also="#tag tags hashtag category categories filter only some lines group expenses">
-<h3><a href="#total-of-a-tag">Can I add up only the food?</a></h3>
+<article id="total-of-a-tag" data-also="#tag tags hashtag category categories filter only some lines group expenses add up food">
+<h3><a href="#total-of-a-tag">Total of a tag</a></h3>
 <p class="tags"><code>#tag</code></p>
 <figure class="note" data-note="Band: $300 #music&#10;Wine: $360 #food&#10;Piano: $90 #music&#10;Cheese: $140 #food&#10;&#10;total of #food&#10;total of #music">
 <dl>
@@ -549,10 +546,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Put a <code>#</code> and a word at the end of a line. The tagged lines can be anywhere above, in any order.</p>
+<p class="text">Put a <code>#</code> and a word at the end of a line. The lines with that tag can be anywhere above, in any order.</p>
 </article>
-<article id="two-tags-on-a-line" data-short="Two tags on a line" data-also="#food #paid several multiple tags both paid unpaid status">
-<h3><a href="#two-tags-on-a-line">Can a line be in two groups?</a></h3>
+<article id="two-tags-on-a-line" data-also="#food #paid several multiple tags both paid unpaid status line two groups">
+<h3><a href="#two-tags-on-a-line">Two tags on a line</a></h3>
 <p class="tags"><code>#food #paid</code></p>
 <figure class="note" data-note="Band: $300 #music #paid&#10;Wine: $360 #food&#10;Cheese: $140 #food #paid&#10;&#10;total of #paid&#10;grand total - total of #paid">
 <dl>
@@ -565,11 +562,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Yes. The last line is what she still has to pay.</p>
+<p class="text">The last line is what still has to be paid.</p>
 <p class="do"><b>Try:</b> Write <code>#paid</code> after the wine.</p>
 </article>
-<article id="average-and-count-of-a-tag" data-short="Average and count of a tag" data-also="avg of #tag average count share percentage highest lowest median most largest">
-<h3><a href="#average-and-count-of-a-tag">What else can a tag tell me?</a></h3>
+<article id="average-and-count-of-a-tag" data-also="avg of #tag average count share percentage highest lowest median most largest tag tell">
+<h3><a href="#average-and-count-of-a-tag">Average and count of a tag</a></h3>
 <p class="tags"><code>avg of #tag</code></p>
 <figure class="note" data-note="Taxi: $18 #travel&#10;Lunch: $14 #food&#10;Taxi: $22 #travel&#10;Dinner: $46 #food&#10;&#10;avg of #travel&#10;count of #food&#10;max of #food&#10;total of #food as % of grand total">
 <dl>
@@ -585,10 +582,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">All the words that work on a list work on a tag.</p>
+<p class="text"><code>avg</code>, <code>count</code>, <code>max</code> and the other words for lists also work on a tag.</p>
 </article>
-<article id="tags-across-a-note" data-short="Tags across a note" data-also="# week heading section week month across whole note">
-<h3><a href="#tags-across-a-note">Do tags stop at a heading?</a></h3>
+<article id="tags-across-a-note" data-also="# week heading section week month across whole note tags stop at">
+<h3><a href="#tags-across-a-note">Tags across a note</a></h3>
 <p class="tags"><code># week</code></p>
 <figure class="note" data-note="# Week 1&#10;Taxi: $18 #travel&#10;Lunch: $14 #food&#10;# Week 2&#10;Taxi: $22 #travel&#10;Dinner: $46 #food&#10;&#10;total of #travel">
 <dl>
@@ -603,14 +600,13 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">No, and that's the use of them. A <code>total</code> stops at a heading or an empty line, and a tag looks at the whole note above it.</p>
+<p class="text">A <code>total</code> stops at a heading or an empty line. The total of a tag takes every line above it in the note.</p>
 </article>
 </section>
 <section class="chapter" id="what-if">
 <h2>What if?</h2>
-<p class="about">Forty guests said yes. Should she sell tickets?</p>
-<article id="change-one-number" data-short="Change one number" data-also="⌥ drag names variable variables equals = change one number recalculate scenario budget profit">
-<h3><a href="#change-one-number">What if more people come?</a></h3>
+<article id="change-one-number" data-also="⌥ drag names variable variables equals = change one number recalculate scenario budget profit if more people come">
+<h3><a href="#change-one-number">Change one number</a></h3>
 <p class="tags"><code>⌥ drag</code></p>
 <figure class="note" data-note="guests = 40&#10;ticket = $30&#10;costs = $1,028&#10;guests × ticket - costs">
 <dl>
@@ -621,11 +617,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Give a number a name with <code>=</code>, and use the name below it. Change the number, and every line that uses it follows.</p>
-<p class="do"><b>Try:</b> Hold ⌥ and drag the 40, or Alt on Windows and Linux. The profit moves with it.</p>
+<p class="text">Give a number a name with <code>=</code>, and use the name below it. When you change the number, every line that uses it follows.</p>
+<p class="do"><b>Try:</b> Hold ⌥ and drag the 40, or Alt on Windows and Linux.</p>
 </article>
-<article id="what-if-as-a-graph" data-short="What if, as a graph" data-also="what if whatif what-if sensitivity analysis slider chart plot curve drag explore">
-<h3><a href="#what-if-as-a-graph">What about every other number?</a></h3>
+<article id="what-if-as-a-graph" data-also="what if whatif what-if sensitivity analysis slider chart plot curve drag explore about every other">
+<h3><a href="#what-if-as-a-graph">What if, as a graph</a></h3>
 <p class="tags"><code>what if</code></p>
 <figure class="note" data-note="guests = 40&#10;ticket = $30&#10;costs = $1,028&#10;guests × ticket - costs">
 <dl>
@@ -636,11 +632,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Click the last line, then the formula at the bottom, and choose <b>guests 40</b>. The graph shows the profit for every number of guests. Drag the dot to try one.</p>
+<p class="text">Click the last line, then the formula at the bottom, and choose <b>guests 40</b>. The graph shows the profit for more and fewer guests. Drag the dot to try a number.</p>
 <img class="shot" src="what-if.png" alt="The graph of the profit for more and fewer guests" width="1369" height="1120" loading="lazy">
 </article>
-<article id="solve-for-a-number" data-short="Solve for a number" data-also="solve break even breakeven equation unknown find x goal seek target algebra">
-<h3><a href="#solve-for-a-number">How many guests until it pays for itself?</a></h3>
+<article id="solve-for-a-number" data-also="solve break even breakeven equation unknown find x goal seek target algebra many guests until pays itself">
+<h3><a href="#solve-for-a-number">Solve for a number</a></h3>
 <p class="tags"><code>solve</code></p>
 <figure class="note" data-note="tickets × $30 = $1,028&#10;tickets × $30 - $1,028 = $500">
 <dl>
@@ -649,11 +645,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Write what should be true, with a word for what you don't know. Countess finds it. She needs 35 guests to cover the costs, and 51 to make $500.</p>
+<p class="text">Write the equation, with a word for the number you don't know. Rounded up, it takes 35 tickets to cover the costs and 51 to make $500.</p>
 <p class="do"><b>Try:</b> Change the ticket to $25.</p>
 </article>
-<article id="compare-two-plans" data-short="Compare two plans" data-also="larger of compare comparison two options versus vs better cheaper larger smaller difference choose">
-<h3><a href="#compare-two-plans">Should it be a small ball or a big one?</a></h3>
+<article id="compare-two-plans" data-also="larger of compare comparison two options versus vs better cheaper larger smaller difference choose should small ball big one">
+<h3><a href="#compare-two-plans">Compare two plans</a></h3>
 <p class="tags"><code>larger of</code></p>
 <figure class="note" data-note="small = 40 × $30 - $1,028&#10;big = 60 × $25 - $1,388&#10;small - big&#10;larger of small and big">
 <dl>
@@ -664,10 +660,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">One line for each plan, and one for the difference. The small ball makes $60 more.</p>
+<p class="text">Write one line for each plan and one for the difference. Here <code>small</code> makes $60 more.</p>
 </article>
-<article id="if-then-else" data-short="If, then, else" data-also="if then else condition conditional when unless threshold rule tier more than less than">
-<h3><a href="#if-then-else">What if the price depends on the number?</a></h3>
+<article id="if-then-else" data-also="if then else condition conditional when unless threshold rule tier more than less than if price depends">
+<h3><a href="#if-then-else">If, then, else</a></h3>
 <p class="tags"><code>if</code></p>
 <figure class="note" data-note="guests = 90&#10;if guests &gt; 80 then hall = $900 else hall = $450&#10;hall / guests">
 <dl>
@@ -677,11 +673,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Above 80 guests, she needs the big hall.</p>
-<p class="do"><b>Try:</b> Change 90 to 80. The hall gets cheaper, and so does each guest.</p>
+<p class="text">With more than 80 guests, the hall costs $900.</p>
+<p class="do"><b>Try:</b> Change 90 to 80.</p>
 </article>
-<article id="loans" data-short="Loans" data-also="monthly repayment total interest mortgage loan repayment monthly payment interest rate term years home house borrow">
-<h3><a href="#loans">What if I pay off the house sooner?</a></h3>
+<article id="loans" data-also="monthly repayment total interest mortgage loan repayment monthly payment interest rate term years home house borrow if pay off sooner">
+<h3><a href="#loans">Loans</a></h3>
 <p class="tags"><code>monthly repayment</code><code>total interest</code></p>
 <figure class="note" data-note="loan = $336,000&#10;monthly repayment on loan over 30 years at 6.1%&#10;monthly repayment on loan over 15 years at 6.1%&#10;total interest on loan over 30 years at 6.1%&#10;total interest on loan over 15 years at 6.1%">
 <dl>
@@ -693,15 +689,14 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Even a castle has a mortgage. Half the time costs about $800 more a month, and saves more than half of the interest.</p>
+<p class="text">Over 15 years, this loan costs about $800 more a month, and less than half the interest.</p>
 <p class="do"><b>Try:</b> Click the second line, then the formula at the bottom, and choose <b>6.1%</b>. The graph shows the payment at every rate.</p>
 </article>
 </section>
 <section class="chapter" id="money">
 <h2>Money</h2>
-<p class="about">Dinner, discounts, and what a castle costs to run.</p>
-<article id="split-a-bill" data-short="Split a bill" data-also="tip split restaurant bill dinner gratuity share people divide each">
-<h3><a href="#split-a-bill">Who pays what?</a></h3>
+<article id="split-a-bill" data-also="tip split restaurant bill dinner gratuity share people divide each who pays">
+<h3><a href="#split-a-bill">Split a bill</a></h3>
 <p class="tags"><code>tip</code><code>split</code></p>
 <figure class="note" data-note="$86 + 18% tip&#10;$86 + 18% tip split 3 ways&#10;$45 per person for 6 people">
 <dl>
@@ -711,10 +706,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">The tip goes on first, then the bill is split.</p>
+<p class="text">The tip goes on first, and then the bill is split.</p>
 </article>
-<article id="discount-then-tax" data-short="Discount, then tax" data-also="off tax sale vat gst sales tax coupon reduction">
-<h3><a href="#discount-then-tax">What's the price after the discount and the tax?</a></h3>
+<article id="discount-then-tax" data-also="off tax sale vat gst sales tax coupon reduction price after discount">
+<h3><a href="#discount-then-tax">Discount, then tax</a></h3>
 <p class="tags"><code>off</code><code>tax</code></p>
 <figure class="note" data-note="$240 - 25%&#10;$240 - 25% + 9% tax&#10;$180 is what % off $240">
 <dl>
@@ -724,10 +719,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">A velvet cloak, reduced. Each percentage works on what the line has come to so far, as at the till.</p>
+<p class="text">Each percentage works on the result so far, so the 9% is on the price after the discount.</p>
 </article>
-<article id="work-backwards" data-short="Work backwards" data-also="without off what reverse original price net gross excluding before tax remove">
-<h3><a href="#work-backwards">What was it before tax?</a></h3>
+<article id="work-backwards" data-also="without off what reverse original price net gross excluding before tax remove was">
+<h3><a href="#work-backwards">Work backwards</a></h3>
 <p class="tags"><code>without</code><code>off what</code></p>
 <figure class="note" data-note="$196.20 without 9% tax&#10;$180 is 25% off what">
 <dl>
@@ -736,10 +731,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="mind">Taking 9% off $196.20 gives $178.54, and that's not it. The tax was 9% of the smaller number.</p>
+<p class="text"><code>without 9% tax</code> gives the price before tax.</p>
+<p class="mind"><code>$196.20 - 9%</code> gives $178.54, which is too low, because the tax was 9% of the price before tax.</p>
 </article>
-<article id="growth" data-short="Growth" data-also="growth from to … as % increase change percent difference raise inflation">
-<h3><a href="#growth">How much did it go up?</a></h3>
+<article id="growth" data-also="growth from to … as % increase change percent difference raise inflation much go up">
+<h3><a href="#growth">Growth</a></h3>
 <p class="tags"><code>growth from</code><code>to … as %</code></p>
 <figure class="note" data-note="$1,800 to $2,160 as %&#10;growth from $1,800 to $2,160&#10;$75,000 + 4%">
 <dl>
@@ -749,10 +745,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">The first two are the same question. The last is a raise.</p>
+<p class="text">The first two lines are two ways to ask the same thing. The last one is a 4% raise.</p>
 </article>
-<article id="change-money" data-short="Change money" data-also="in EUR currency currencies exchange rate convert euro dollar pound yen foreign">
-<h3><a href="#change-money">What's that in euros?</a></h3>
+<article id="change-money" data-also="in EUR currency currencies exchange rate convert euro dollar pound yen foreign euros">
+<h3><a href="#change-money">Change money</a></h3>
 <p class="tags"><code>in EUR</code></p>
 <figure class="note" data-note="$1,028 in EUR&#10;£48 in USD&#10;$30 + €20&#10;120 CHF in yen">
 <dl>
@@ -763,10 +759,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Use a sign, a code or a name. A sum in two currencies comes out in the first. Rates are fetched every hour.</p>
+<p class="text">Use a sign, a code or a name. If a line has two currencies, the answer is in the first one. Countess gets new rates every hour.</p>
 </article>
-<article id="pay-and-subscriptions" data-short="Pay and subscriptions" data-also="a month for a year subscription salary wage income yearly annual monthly hourly per">
-<h3><a href="#pay-and-subscriptions">What does it come to?</a></h3>
+<article id="pay-and-subscriptions" data-also="a month for a year subscription salary wage income yearly annual monthly hourly per come">
+<h3><a href="#pay-and-subscriptions">Pay and subscriptions</a></h3>
 <p class="tags"><code>a month</code><code>for a year</code></p>
 <figure class="note" data-note="$12.99 a month for a year&#10;$75k a year in $/month&#10;$28 an hour for 38 hours">
 <dl>
@@ -778,8 +774,8 @@ footer { max-width: 1120px }
 </figure>
 <p class="text"><code>k</code> is a thousand, and <code>M</code> a million.</p>
 </article>
-<article id="price-per-kilo" data-short="Price per kilo" data-also="$/kg unit price compare supermarket per kg per pound cheaper best value grocery">
-<h3><a href="#price-per-kilo">Which one is cheaper?</a></h3>
+<article id="price-per-kilo" data-also="$/kg unit price compare supermarket per kg per pound cheaper best value grocery one">
+<h3><a href="#price-per-kilo">Price per kilo</a></h3>
 <p class="tags"><code>$/kg</code></p>
 <figure class="note" data-note="$3.20 / 500 g in $/kg&#10;$5.40 / 900 g in $/kg">
 <dl>
@@ -788,10 +784,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">The big bag, by 40 cents a kilo.</p>
+<p class="text">With both prices in <code>$/kg</code>, you can compare them. The second is 40 cents a kilo cheaper.</p>
 </article>
-<article id="savings" data-short="Savings" data-also="a month at 5% save saving invest interest compound retirement fund growth double">
-<h3><a href="#savings">What will my savings be?</a></h3>
+<article id="savings" data-also="a month at 5% save saving invest interest compound retirement fund growth double will savings">
+<h3><a href="#savings">Savings</a></h3>
 <p class="tags"><code>a month at 5%</code></p>
 <figure class="note" data-note="$200 a month at 5% for 10 years&#10;$2,400 for 5 years at 4.5%&#10;time to double at 4.5%">
 <dl>
@@ -801,14 +797,13 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">The first is money put away every month, and the second one amount left alone. For a mortgage, see <a href="#loans">Loans</a>.</p>
+<p class="text">The first line is $200 put away every month. The second is one amount that's left to grow. For a mortgage, see <a href="#loans">Loans</a>.</p>
 </article>
 </section>
 <section class="chapter" id="dates-and-time">
 <h2>Dates and time</h2>
-<p class="about">The ball is on October 31. What else would it be?</p>
-<article id="days-until" data-short="Days until" data-also="days until countdown days between weeks left deadline holiday halloween christmas">
-<h3><a href="#days-until">How long until the ball?</a></h3>
+<article id="days-until" data-also="days until countdown days between weeks left deadline holiday halloween christmas long until ball">
+<h3><a href="#days-until">Days until</a></h3>
 <p class="tags"><code>days until</code></p>
 <figure class="note" data-note="ball = October 31&#10;days until ball&#10;ball - 6 weeks&#10;workdays until ball">
 <dl>
@@ -819,10 +814,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">A date can have a name too. Invitations go out 6 weeks before. Without a year, a date is in this one.</p>
+<p class="text">You can give a date a name with <code>=</code>. A date without a year is in this year.</p>
 </article>
-<article id="add-days-to-a-date" data-short="Add days to a date" data-also="today + after before weekday date add subtract later ago from now 90 days">
-<h3><a href="#add-days-to-a-date">What day is that?</a></h3>
+<article id="add-days-to-a-date" data-also="today + after before weekday date add subtract later ago from now 90 days day">
+<h3><a href="#add-days-to-a-date">Add days to a date</a></h3>
 <p class="tags"><code>today +</code><code>after</code><code>before</code></p>
 <figure class="note" data-note="today + 90 days&#10;90 days after March 3&#10;what day is July 4&#10;5 weeks ago">
 <dl>
@@ -833,10 +828,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Days, weeks, months and years all work, and so does <code>workdays</code>.</p>
+<p class="text">This works with days, weeks, months, years and <code>workdays</code>.</p>
 </article>
-<article id="between-two-dates" data-short="Between two dates" data-also="to duration from until between number of days nights workdays range">
-<h3><a href="#between-two-dates">How many days is that?</a></h3>
+<article id="between-two-dates" data-also="to duration from until between number of days nights workdays range many">
+<h3><a href="#between-two-dates">Between two dates</a></h3>
 <p class="tags"><code>to</code></p>
 <figure class="note" data-note="September 1 to October 31&#10;workdays from September 1 to October 31&#10;June 3 1988 to October 31 2027 in years">
 <dl>
@@ -847,8 +842,8 @@ footer { max-width: 1120px }
 <button type="button" class="try">Try it</button>
 </figure>
 </article>
-<article id="hours-and-pay" data-short="Hours and pay" data-also="7:30 pm to time hours minutes timesheet shift duration wage clock">
-<h3><a href="#hours-and-pay">How long does the band play?</a></h3>
+<article id="hours-and-pay" data-also="7:30 pm to time hours minutes timesheet shift duration wage clock long band play">
+<h3><a href="#hours-and-pay">Hours and pay</a></h3>
 <p class="tags"><code>7:30 pm to</code></p>
 <figure class="note" data-note="7:30 pm to 1:15 am&#10;5h 45m × $20/hour&#10;9 to 5pm at $20 an hour&#10;3h 20m + 50 min">
 <dl>
@@ -859,23 +854,23 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">A time after midnight is the next morning. <code>19:30</code> works as well as <code>7:30 pm</code>.</p>
+<p class="text">In the first line, <code>1:15 am</code> is the next morning. You can also write <code>19:30</code> for <code>7:30 pm</code>.</p>
 </article>
-<article id="time-zones" data-short="Time zones" data-also="time in timezone zone world clock call meeting city abroad convert">
-<h3><a href="#time-zones">What time is it there?</a></h3>
+<article id="time-zones" data-also="time in timezone zone world clock call meeting city abroad convert time">
+<h3><a href="#time-zones">Time zones</a></h3>
 <p class="tags"><code>time in</code></p>
 <figure class="note" data-note="time in Vienna&#10;9 pm Vienna in New York&#10;9 am LHR in SYD">
 <dl>
-<div><dt>time in Vienna</dt><dd>5:24 pm</dd></div>
+<div><dt>time in Vienna</dt><dd>6:11 pm</dd></div>
 <div><dt>9 pm Vienna in New York</dt><dd>3:00 pm</dd></div>
 <div><dt>9 am LHR in SYD</dt><dd>8:00 pm</dd></div>
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Use cities, zones such as <code>EST</code>, or the codes of airports.</p>
+<p class="text">Use a city, a zone such as <code>EST</code>, or an airport code.</p>
 </article>
-<article id="plan-a-trip" data-short="Plan a trip" data-also="leave nights home by travel itinerary holiday vacation nights days schedule route">
-<h3><a href="#plan-a-trip">Can it plan the trip?</a></h3>
+<article id="plan-a-trip" data-also="leave nights home by travel itinerary holiday vacation nights days schedule route plan trip">
+<h3><a href="#plan-a-trip">Plan a trip</a></h3>
 <p class="tags"><code>leave</code><code>nights</code><code>home by</code></p>
 <figure class="note" data-note="Leave October 26&#10;Vienna 3 nights&#10;Bran 5 days&#10;Home by November 5">
 <dl>
@@ -886,11 +881,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Start with <code>leave</code>. Every stop gets its dates, and the last line says how many days are left over.</p>
-<p class="do"><b>Try:</b> Stay in Vienna for 6 nights.</p>
+<p class="text">Start with <code>leave</code>. Each stop gets its dates, and the last line shows how many days are left.</p>
+<p class="do"><b>Try:</b> Change Vienna to 6 nights.</p>
 </article>
-<article id="distances" data-short="Distances" data-also="VIE to OTP airport distance flight miles kilometers drive speed hours far">
-<h3><a href="#distances">How far is the flight?</a></h3>
+<article id="distances" data-also="VIE to OTP airport distance flight miles kilometers drive speed hours far">
+<h3><a href="#distances">Distances</a></h3>
 <p class="tags"><code>VIE to OTP</code></p>
 <figure class="note" data-note="VIE to OTP&#10;450 km at 90 km/h&#10;distance between JFK and VIE">
 <dl>
@@ -900,14 +895,13 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Two airport codes give the distance as a plane flies. A distance and a speed give the time.</p>
+<p class="text">Two airport codes give the distance by air. A distance and a speed give the time.</p>
 </article>
 </section>
 <section class="chapter" id="units-and-recipes">
 <h2>Units and recipes</h2>
-<p class="about">Somebody has to bake for forty.</p>
-<article id="convert" data-short="Convert" data-also="in conversion units metric imperial length weight temperature volume speed">
-<h3><a href="#convert">How do I convert something?</a></h3>
+<article id="convert" data-also="in conversion units metric imperial length weight temperature volume speed convert something">
+<h3><a href="#convert">Convert</a></h3>
 <p class="tags"><code>in</code></p>
 <figure class="note" data-note="80 kg in lb&#10;5 miles in km&#10;72 f in c&#10;2 gal in L">
 <dl>
@@ -920,8 +914,8 @@ footer { max-width: 1120px }
 </figure>
 <p class="text">Write <code>in</code> and the unit you want. <code>to</code> and <code>as</code> work too.</p>
 </article>
-<article id="feet-and-inches" data-short="Feet and inches" data-also="6'2" ft height tall inches foot body cm">
-<h3><a href="#feet-and-inches">How tall is that in feet?</a></h3>
+<article id="feet-and-inches" data-also="6'2" ft height tall inches foot body cm feet">
+<h3><a href="#feet-and-inches">Feet and inches</a></h3>
 <p class="tags"><code>6'2"</code><code>ft</code></p>
 <figure class="note" data-note="6'2&quot; in cm&#10;178 cm in feet and inches&#10;4 ft + 30 cm in m">
 <dl>
@@ -931,10 +925,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Different units add up, as long as they measure the same thing.</p>
+<p class="text">You can add different units if they measure the same thing.</p>
 </article>
-<article id="area" data-short="Area" data-also="m² sq ft room size square feet meters floor surface space">
-<h3><a href="#area">Will forty people fit?</a></h3>
+<article id="area" data-also="m² sq ft room size square feet meters floor surface space will forty people fit">
+<h3><a href="#area">Area</a></h3>
 <p class="tags"><code>m²</code><code>sq ft</code></p>
 <figure class="note" data-note="12 m × 9 m&#10;12 m × 9 m in sq ft&#10;12 m × 9 m / 40">
 <dl>
@@ -944,10 +938,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Each guest gets 2.7 m². That's enough for a waltz.</p>
+<p class="text">The last line is the space for each of 40 guests.</p>
 </article>
-<article id="bottles-and-glasses" data-short="Bottles and glasses" data-also="ml L drinks bottles glasses litre liter party volume wine per person">
-<h3><a href="#bottles-and-glasses">How much wine is that?</a></h3>
+<article id="bottles-and-glasses" data-also="ml L drinks bottles glasses litre liter party volume wine per person much">
+<h3><a href="#bottles-and-glasses">Bottles and glasses</a></h3>
 <p class="tags"><code>ml</code><code>L</code></p>
 <figure class="note" data-note="40 × 300 ml in L&#10;40 × 300 ml / 750 ml&#10;45 × 320 ml / 750 ml rounded up">
 <dl>
@@ -957,10 +951,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Millilitres divided by millilitres is a plain number, so the second line is bottles.</p>
+<p class="text">Millilitres divided by millilitres give a plain number, so the second line is how many 750 ml bottles that is.</p>
 </article>
-<article id="recipes" data-short="Recipes" data-also="cups flour in g cooking baking grams cups sugar butter honey tablespoon ingredient scale weight">
-<h3><a href="#recipes">What's a cup of flour in grams?</a></h3>
+<article id="recipes" data-also="cups flour in g cooking baking grams cups sugar butter honey tablespoon ingredient scale weight cup flour">
+<h3><a href="#recipes">Recipes</a></h3>
 <p class="tags"><code>cups flour in g</code></p>
 <figure class="note" data-note="2 1/2 cups flour in g&#10;2 1/2 cups flour × 4 in g&#10;350 g sugar in cups&#10;2 sticks butter in g">
 <dl>
@@ -971,10 +965,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Say what's in the cup. A cup of honey weighs almost three times as much as a cup of flour.</p>
+<p class="text">Name the ingredient, because a cup of honey weighs almost three times as much as a cup of flour.</p>
 </article>
-<article id="oven-temperatures" data-short="Oven temperatures" data-also="gas mark temperature fahrenheit celsius bake degrees gas">
-<h3><a href="#oven-temperatures">How hot is the oven?</a></h3>
+<article id="oven-temperatures" data-also="gas mark temperature fahrenheit celsius bake degrees gas hot oven">
+<h3><a href="#oven-temperatures">Oven temperatures</a></h3>
 <p class="tags"><code>gas mark</code></p>
 <figure class="note" data-note="350 F in C&#10;gas mark 4 in C">
 <dl>
@@ -984,8 +978,8 @@ footer { max-width: 1120px }
 <button type="button" class="try">Try it</button>
 </figure>
 </article>
-<article id="speed-and-fuel" data-short="Speed and fuel" data-also="at drive car petrol gas mileage pace running download time rate">
-<h3><a href="#speed-and-fuel">How long, how fast, how much fuel?</a></h3>
+<article id="speed-and-fuel" data-also="at drive car petrol gas mileage pace running download time rate long fast much fuel">
+<h3><a href="#speed-and-fuel">Speed and fuel</a></h3>
 <p class="tags"><code>at</code></p>
 <figure class="note" data-note="300 km at 6 L/100km&#10;300 km at 6 L/100km × $1.80/L&#10;42 GB at 35 MB/s&#10;8 km in 44 min">
 <dl>
@@ -996,28 +990,27 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Put an amount <code>at</code> a rate. Countess works out which of them to divide.</p>
+<p class="text">Write an amount, <code>at</code> and a rate. Countess multiplies or divides, whichever fits the units.</p>
 </article>
-<article id="silly-units" data-short="Silly units" data-also="in bananas fun funny joke elephants bananas giraffe random dice coin">
-<h3><a href="#silly-units">Is there a sillier unit?</a></h3>
+<article id="silly-units" data-also="in bananas fun funny joke elephants bananas giraffe random dice coin sillier unit">
+<h3><a href="#silly-units">Silly units</a></h3>
 <p class="tags"><code>in bananas</code></p>
 <figure class="note" data-note="9 ft in bananas&#10;2 tons in elephants&#10;roll 3d8&#10;flip a coin">
 <dl>
 <div><dt>9 ft in bananas</dt><dd>15.2 bananas</dd></div>
 <div><dt>2 tons in elephants</dt><dd>0.3 elephants</dd></div>
-<div><dt>roll 3d8</dt><dd>18</dd></div>
+<div><dt>roll 3d8</dt><dd>10</dd></div>
 <div><dt>flip a coin</dt><dd>tails</dd></div>
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">There are more, such as giraffes and llamas.</p>
+<p class="text">There are also giraffes and llamas. <code>3d8</code> is three dice with eight sides.</p>
 </article>
 </section>
 <section class="chapter" id="graphs-and-algebra">
 <h2>Graphs and algebra</h2>
-<p class="about">For the nights when nobody dances.</p>
-<article id="draw-a-graph" data-short="Draw a graph" data-also="plot f(x) = plot chart curve function draw sine parabola x y">
-<h3><a href="#draw-a-graph">How do I draw a graph?</a></h3>
+<article id="draw-a-graph" data-also="plot f(x) = plot chart curve function draw sine parabola x y graph">
+<h3><a href="#draw-a-graph">Draw a graph</a></h3>
 <p class="tags"><code>plot</code><code>f(x) =</code></p>
 <figure class="note" data-note="plot x^2 - 4x from -2 to 6&#10;wave(x) = sin(x) + sin(2x)&#10;r(x) = (x + 1)/(x - 3)">
 <dl>
@@ -1027,11 +1020,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Click <b>Show graph</b> at the bottom. Drag the graph to move it, and point at the curve to read it. A dashed line is an asymptote, which the curve closes in on.</p>
+<p class="text">Click <b>Show graph</b> at the bottom. Drag the graph to move it, and point at the curve to read it. A dashed line is an asymptote, which the curve gets closer and closer to.</p>
 <img class="shot" src="../examples/graph.png" alt="The graph of r(x) = (x + 1)/(x - 3) in Countess" width="1120" height="1120" loading="lazy">
 </article>
-<article id="find-x" data-short="Find x" data-also="x = solve equation unknown quadratic algebra roots homework">
-<h3><a href="#find-x">Can it find x?</a></h3>
+<article id="find-x" data-also="x = solve equation unknown quadratic algebra roots homework find">
+<h3><a href="#find-x">Find x</a></h3>
 <p class="tags"><code>x =</code></p>
 <figure class="note" data-note="2x + 3 = 11&#10;x² - 5x + 6 = 0&#10;x² = 16&#10;solve x = cos(x)">
 <dl>
@@ -1042,10 +1035,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Write the equation. With two answers, you get both. <code>≈</code> means the answer was searched for, and not worked out exactly.</p>
+<p class="text">If an equation has two answers, you get both. <code>≈</code> means that Countess searched for the answer, so it isn't exact.</p>
 </article>
-<article id="every-step" data-short="Every step" data-also="steps show work working explain steps learn method homework teacher">
-<h3><a href="#every-step">Can I see how?</a></h3>
+<article id="every-step" data-also="steps show work working explain steps learn method homework teacher see">
+<h3><a href="#every-step">Every step</a></h3>
 <p class="tags"><code>steps</code></p>
 <figure class="note" data-note="x² - 5x + 6 = 0">
 <dl>
@@ -1053,11 +1046,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Click the step at the bottom of the window. All of them open, with the reasons, above a graph of both sides.</p>
+<p class="text">Click the step at the bottom of the window to see all of them with their reasons, above a graph of both sides.</p>
 <img class="shot" src="../examples/equation.png" alt="The steps and the graph of x^2 - 5x + 6 = 0 in Countess" width="1120" height="1120" loading="lazy">
 </article>
-<article id="equations-with-words-and-units" data-short="Equations with words and units" data-also="price × 1.08 = word problem real units physics name unknown speed time">
-<h3><a href="#equations-with-words-and-units">Does x have to be x?</a></h3>
+<article id="equations-with-words-and-units" data-also="price × 1.08 = word problem real units physics name unknown speed time">
+<h3><a href="#equations-with-words-and-units">Equations with words and units</a></h3>
 <p class="tags"><code>price × 1.08 =</code></p>
 <figure class="note" data-note="price × 1.08 = $54&#10;60 km/h × t = 150 km&#10;solve 3t = 12 for t">
 <dl>
@@ -1067,10 +1060,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Almost any word will do, and the answer has its unit. In the last line <code>t</code> could be tons, so <code>solve … for t</code> says what you mean.</p>
+<p class="text">The unknown can be almost any word, and the answer has its unit. <code>t</code> is also a unit, tons, so the last line says <code>for t</code>.</p>
 </article>
-<article id="ask-a-function" data-short="Ask a function" data-also="f(x) = 5 function value inverse root zero break even where reaches">
-<h3><a href="#ask-a-function">When does my function reach a number?</a></h3>
+<article id="ask-a-function" data-also="f(x) = 5 function value inverse root zero break even where reaches reach">
+<h3><a href="#ask-a-function">Ask a function</a></h3>
 <p class="tags"><code>f(x) = 5</code></p>
 <figure class="note" data-note="profit(n) = n × $30 - $1,028&#10;profit(40)&#10;profit(n) = 0&#10;profit(n) = $500">
 <dl>
@@ -1081,10 +1074,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Put a number in to get the answer, or an answer in to get the number. The ball pays for itself at 35 guests.</p>
+<p class="text"><code>profit(40)</code> is the profit from 40 guests. <code>profit(n) = $500</code> is how many guests make $500.</p>
 </article>
-<article id="functions" data-short="Functions" data-also="sin log sqrt trigonometry cosine tangent logarithm root factorial hyperbolic combinations scientific">
-<h3><a href="#functions">What about sine, logs and the rest?</a></h3>
+<article id="functions" data-also="sin log sqrt trigonometry cosine tangent logarithm root factorial hyperbolic combinations scientific about sine logs rest">
+<h3><a href="#functions">Functions</a></h3>
 <p class="tags"><code>sin</code><code>log</code><code>sqrt</code></p>
 <figure class="note" data-note="sqrt(144)&#10;sin(30°)&#10;log 1000&#10;5 choose 2&#10;6!">
 <dl>
@@ -1096,10 +1089,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Press ⌘K, or Ctrl K, for all of them by group, each with an example.</p>
+<p class="text">Press ⌘K, or Ctrl K, to see all of them by group, with an example of each.</p>
 </article>
-<article id="hex-and-binary" data-short="Hex and binary" data-also="in hex hexadecimal binary bits bytes developer base convert shift and or xor">
-<h3><a href="#hex-and-binary">And for programmers?</a></h3>
+<article id="hex-and-binary" data-also="in hex hexadecimal binary bits bytes developer base convert shift and or xor programmers">
+<h3><a href="#hex-and-binary">Hex and binary</a></h3>
 <p class="tags"><code>in hex</code></p>
 <figure class="note" data-note="255 in hex&#10;0xC0 &amp; 72&#10;200 in bin&#10;1 &lt;&lt; 10">
 <dl>
@@ -1114,9 +1107,8 @@ footer { max-width: 1120px }
 </section>
 <section class="chapter" id="keys-and-the-quick-bar">
 <h2>Keys and the quick bar</h2>
-<p class="about">For when the guests are waiting.</p>
-<article id="quick-bar" data-short="Quick bar" data-also="⌃= quick bar popup shortcut global hotkey spotlight launcher menu bar tray">
-<h3><a href="#quick-bar">Can I use it without leaving my app?</a></h3>
+<article id="quick-bar" data-also="⌃= quick bar popup shortcut global hotkey spotlight launcher menu bar tray use without leaving app">
+<h3><a href="#quick-bar">Quick bar</a></h3>
 <p class="tags"><code>⌃=</code></p>
 <figure class="note" data-note="18% tip on $86&#10;* 2">
 <dl>
@@ -1125,11 +1117,11 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">On a Mac press ⌃=, and on Windows and Linux Ctrl Alt =. One line opens over whatever you're doing. Return copies the answer and closes it. Next time, <code>* 2</code> goes on from there.</p>
-<p class="mind">On Linux with Wayland, the desktop has to open it: give <code>countess --bar</code> a shortcut in its settings.</p>
+<p class="text">Press ⌃= on a Mac, or Ctrl Alt = on Windows and Linux. One line opens over the app you're in. Return copies the answer and closes it. Next time, <code>* 2</code> goes on from that answer.</p>
+<p class="mind">On Linux with Wayland, the desktop has to open it. Give <code>countess --bar</code> a shortcut in its settings.</p>
 </article>
-<article id="search-your-notes" data-short="Search your notes" data-also="⌘F find search old note list open switch lost">
-<h3><a href="#search-your-notes">How do I find an old note?</a></h3>
+<article id="search-your-notes" data-also="⌘F find search old note list open switch lost">
+<h3><a href="#search-your-notes">Search your notes</a></h3>
 <p class="tags"><code>⌘F</code></p>
 <figure class="note" data-note="# Ball, October 31&#10;Wine: $360">
 <dl>
@@ -1138,10 +1130,10 @@ footer { max-width: 1120px }
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
-<p class="text">Press ⌘F, or Ctrl F, and type a word from it. It looks through every note. A note's first line is its name in the list.</p>
+<p class="text">Press ⌘F, or Ctrl F, and type a word. It searches every note. A note's first line is its name in the list.</p>
 </article>
-<article id="all-the-keys" data-short="All the keys" data-also="shortcuts shortcut shortcuts keyboard hotkeys keys theme dark light settings text size duplicate move delete undo">
-<h3><a href="#all-the-keys">Are there keys for everything?</a></h3>
+<article id="all-the-keys" data-also="shortcuts shortcut shortcuts keyboard hotkeys keys theme dark light settings text size duplicate move delete undo everything">
+<h3><a href="#all-the-keys">All the keys</a></h3>
 <p class="tags"><code>shortcuts</code></p>
 <table class="keys">
 <thead><tr><th></th><th>Mac</th><th>Windows, Linux</th></tr></thead>
@@ -1306,7 +1298,7 @@ footer { max-width: 1120px }
 <div><dt>£48 in USD</dt><dd>$60.83</dd></div>
 <div><dt>$30 + €20</dt><dd>$51.08</dd></div>
 <div><dt>120 CHF in yen</dt><dd>¥22,358</dd></div>
-<div><dt>0.03 BTC in EUR</dt><dd>€1,397.85</dd></div>
+<div><dt>0.03 BTC in EUR</dt><dd>€1,400.46</dd></div>
 <div><dt>CA$50 + $10</dt><dd>$60.00 CAD</dd></div>
 </dl>
 <p class="dim">By code, sign or name.</p>
@@ -1341,7 +1333,7 @@ footer { max-width: 1120px }
 <div><dt>21:15 to 23:50</dt><dd>2h 35m</dd></div>
 <div><dt>9 to 5pm at $20 an hour</dt><dd>$160.00</dd></div>
 <div><dt>6:20 pm - 2h 35m</dt><dd>3:45 pm</dd></div>
-<div><dt>time in Tokyo</dt><dd>1:23 am, Sat, Jan 2</dd></div>
+<div><dt>time in Tokyo</dt><dd>2:11 am, Sat, Jan 2</dd></div>
 <div><dt>9:45 pm EST in Bucharest</dt><dd>4:45 am, Sat, Jan 2</dd></div>
 <div><dt>9 am LHR in SYD</dt><dd>8:00 pm</dd></div>
 <div><dt>OSL to HND</dt><dd>8,408 km</dd></div>
@@ -1441,8 +1433,8 @@ footer { max-width: 1120px }
 <div>
 <dl>
 <div><dt>roll 3d8</dt><dd>18</dd></div>
-<div><dt>flip a coin</dt><dd>heads</dd></div>
-<div><dt>random number between 13 and 31</dt><dd>14</dd></div>
+<div><dt>flip a coin</dt><dd>tails</dd></div>
+<div><dt>random number between 13 and 31</dt><dd>27</dd></div>
 <div><dt>9 ft in bananas</dt><dd>15.2 bananas</dd></div>
 <div><dt>4 years in dog years</dt><dd>28 dog years</dd></div>
 <div><dt>2 tons in elephants</dt><dd>0.3 elephants</dd></div>
@@ -1532,11 +1524,11 @@ footer { max-width: 1120px }
 const $ = (q, from = document) => [...from.querySelectorAll(q)]
 const find = document.getElementById('find'), hits = document.getElementById('hits'), menu = document.getElementById('menu'), open = document.getElementById('open')
 
-// Search. Every question and every example is in the page already.
+// Search. Everything it finds is in the page already.
 const plain = t => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
 const words = t => plain(t).match(/[\p{L}\p{N}#$€£¥%]+/gu) ?? []
 const places = [
-  ...$('article').map(el => ({ el, name: el.dataset.short, under: el.querySelector('h3').textContent, main: words(el.dataset.short + ' ' + el.querySelector('h3').textContent + ' ' + $('.tags code', el).map(c => c.textContent).join(' ')), also: words(el.dataset.also), text: words(el.textContent), jump: $('.tags code', el).map(c => plain(c.textContent)), rank: 6 })),
+  ...$('article').map(el => ({ el, name: el.querySelector('h3').textContent, under: el.closest('.chapter').querySelector('h2').textContent, main: words(el.querySelector('h3').textContent + ' ' + $('.tags code', el).map(c => c.textContent).join(' ')), also: words(el.dataset.also), text: words(el.textContent), jump: $('.tags code', el).map(c => plain(c.textContent)), rank: 6 })),
   ...$('.topic').map(el => ({ el, name: el.querySelector('h2').textContent, under: 'Every example', main: words(el.querySelector('h2').textContent), also: words(el.dataset.also), text: [], rank: 1 })),
   ...$('.topic dl div').map(el => ({ el, name: el.querySelector('dt').textContent, got: el.querySelector('dd').textContent, under: el.closest('.topic').querySelector('h2').textContent, main: words(el.querySelector('dt').textContent), also: [], text: [], rank: 0 })),
 ]

@@ -12,19 +12,19 @@ Notepad calculator for Mac, Windows and Linux. Inspired by [Numi](https://numi.a
 
 On a Mac:
 
-1. Download `Countess-0.2.43.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+1. Download `Countess-0.2.44.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
 2. Drag **Countess** to **Applications**.
 
 On Windows:
 
-1. Download `Countess-Setup-0.2.43.exe` from [its release](https://github.com/kunalghate/Countess/releases/tag/v0.2.43) and open it. It isn't signed yet, so Windows warns about it.
+1. Download `Countess-Setup-0.2.44.exe` from [its release](https://github.com/kunalghate/Countess/releases/tag/v0.2.44) and open it. It isn't signed yet, so Windows warns about it.
 2. Choose **Install**. It needs no administrator password. Windows' list of installed apps can remove it again.
 
 The Windows version is new. It was checked on Windows Server 2025, not on Windows 10 yet. Its shortcuts have Ctrl for ⌘ and Alt for ⌥.
 
 On Linux, with an Intel or AMD processor:
 
-1. Download `Countess-0.2.43-linux-x86_64.tar.gz` from [its release](https://github.com/kunalghate/Countess/releases/tag/v0.2.43) and unpack it where you want to keep it, for example with `mkdir -p ~/.local/opt && tar -xzf Countess-0.2.43-linux-x86_64.tar.gz -C ~/.local/opt`.
+1. Download `Countess-0.2.44-linux-x86_64.tar.gz` from [its release](https://github.com/kunalghate/Countess/releases/tag/v0.2.44) and unpack it where you want to keep it, for example with `mkdir -p ~/.local/opt && tar -xzf Countess-0.2.44-linux-x86_64.tar.gz -C ~/.local/opt`.
 2. Open `Countess` in the new folder. From then on it's in the menu of apps, and `countess` is a command.
 
 It runs on Ubuntu 22.04, Debian 12, Fedora, Arch and anything newer, on X11 and Wayland, and needs a graphics driver with Vulkan. The Linux version is new. It was checked on those four systems, with GNOME, Hyprland, Sway and Xfce, but on virtual machines only. `./Countess --uninstall` takes it out of the menu again.
@@ -49,7 +49,7 @@ New versions show an **Update** button at the top of the window. To look right a
 | Your own names | `candles = $38`, then `candles * 6` |
 | Just for fun | `roll 3d8`, `9 ft in bananas` |
 
-[All examples, with their answers](https://getcountess.app/examples/)
+[The guide](https://getcountess.app/guide/) explains all of it with short notes you can change, and has every example.
 
 The footer shows the formula behind the line you're on, such as `500 − 90` for `18% discount on 500`. Click it or press ⌘E to see it with fractions and copy it as LaTeX. A function gets a graph with its asymptotes, an equation the steps and a graph, and for other results it can graph what happens when one of the numbers changes. ⌘K lists the functions by group. `total` adds up the lines above. Hold ⌥ and drag a number to change it. ⌘, opens the settings and ⌘? opens examples of everything it understands, by topic, and all the shortcuts.
 

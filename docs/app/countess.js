@@ -92,7 +92,7 @@ async function load(name) {
  * Starts the app inside `box`. `full` is for a page with nothing else on it. With `bar` it's the quick bar, with that
  * text in it, and `onShut` hears when Return or Escape would have closed it.
  */
-export async function start(box, { full = false, bar = null, onLook = () => {}, onShut = () => {} } = {}) {
+export async function start(box, { full = false, bar = null, draft = null, onLook = () => {}, onShut = () => {} } = {}) {
   // What's above the note, or nothing.
   const top = bar === null ? 52 : 0
   const [wasm, zones] = await Promise.all([unzip('countess.wasm.gz'), unzip('zones.gz')])
@@ -139,10 +139,12 @@ export async function start(box, { full = false, bar = null, onLook = () => {}, 
       const text = decoder.decode(new Uint8Array(e.memory.buffer, desk, n))
       const rest = text.slice(1)
       if (text[0] === 'c') navigator.clipboard?.writeText(rest).catch(() => {})
+      else if (draft !== null && 'sdp'.includes(text[0])) continue
       else if (text[0] === 's') { const at = rest.indexOf('\n'); store.set(NOTE + rest.slice(0, at), rest.slice(at + 1)) }
       else if (text[0] === 'd') store.remove(NOTE + rest)
       else if (text[0] === 'p') { store.set(PREFS, rest); for (const f of followers) f() }
       else if (text[0] === 'l') onLook(rest)
+      else if (text[0] === 'o') window.open(rest, '_blank', 'noopener')
       else if (text[0] === 'q') onShut()
     }
   }
@@ -455,14 +457,17 @@ export async function start(box, { full = false, bar = null, onLook = () => {}, 
   const saved = JSON.parse(store.get(RATES) ?? 'null')
   if (saved) { tell(TELL.clock, String(saved.at)); tell(TELL.rates, saved.text); told = saved.at }
   tell(TELL.clock, String(Date.now()))
-  if (bar === null) {
+  // A page's own example. It isn't one of the reader's notes, and changes none of their settings.
+  const show = text => { tell(TELL.note, `1.txt\n${text}`); send() }
+  if (draft !== null) tell(TELL.note, `1.txt\n${draft}`)
+  else if (bar === null) {
     const files = store.keys().filter(k => k.startsWith(NOTE)).map(k => k.slice(NOTE.length))
     files.sort((a, b) => (a === SHARED) - (b === SHARED) || (a < b ? 1 : -1))
     for (const f of files) tell(TELL.note, `${f}\n${store.get(NOTE + f)}`)
   }
   // The money in use comes from the country until it's saved with the settings.
   const country = /-([A-Z]{2})\b/.exec(navigator.language ?? '')?.[1] ?? ''
-  const prefs = () => tell(TELL.prefs, `country=${country}\n${store.get(PREFS) ?? ''}`)
+  const prefs = () => tell(TELL.prefs, `country=${country}\n${store.get(PREFS) ?? ''}${draft === null ? '' : '\nsidebar=off'}`)
   prefs()
   const zone = () => (Intl.DateTimeFormat().resolvedOptions().timeZone ?? 'UTC').split('/').pop().replaceAll('_', ' ')
   let place = zone()
@@ -494,7 +499,7 @@ export async function start(box, { full = false, bar = null, onLook = () => {}, 
     resize()
   }
   if (seen) { seen.addEventListener('resize', fit); seen.addEventListener('scroll', fit) }
-  if (bar === null) addEventListener('storage', ev => {
+  if (bar === null && draft === null) addEventListener('storage', ev => {
     if (ev.key?.startsWith(NOTE) && ev.newValue !== null) { tell(TELL.note, `${ev.key.slice(NOTE.length)}\n${ev.newValue}`); send() }
   })
   rates()
@@ -505,5 +510,5 @@ export async function start(box, { full = false, bar = null, onLook = () => {}, 
     send()
     rates()
   }, 5000)
-  return { send, tell, keys, canvas, spot }
+  return { send, tell, show, keys, canvas, spot }
 }

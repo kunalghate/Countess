@@ -1,0 +1,1722 @@
+<!doctype html>
+<html lang="en" data-look="sanguine">
+<!-- Made by web/guide.py from web/guide.txt and the examples in the app. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countess guide</title>
+<meta name="description" content="How to use Countess: totals, subtotals, averages, tags, what-if, loans, units, dates and more, in short notes you can change.">
+<meta property="og:title" content="Countess guide">
+<meta property="og:description" content="Short notes you can change, with the answers.">
+<meta property="og:image" content="https://getcountess.app/app-sanguine.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<style>
+/* The app's own colours. */
+:root { --bg: #3d0b14; --line: #621b28; --text: #f8e9e1; --muted: #c99a99; --answer: #ffc76b; --caret: #ff8372; --unit: #9bd5e0; --name: #ffabc0; --func: #d4baf7; --head: #fff; --here: #4c121e; color-scheme: dark }
+
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/26px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace }
+main, footer { max-width: 1040px; margin: 0 auto; padding: 0 24px }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; padding: 52px 0 28px }
+h1, h2 { margin: 0; font: inherit; font-weight: 700; color: var(--head) }
+h1 { font-size: 40px; line-height: 48px; letter-spacing: -.02em }
+/* The picture has an empty edge of a tenth. */
+h1 img { width: 62px; height: 62px; margin: -7px 8px -7px -6px; vertical-align: -14px }
+h2 { font-size: 18px }
+p { margin: 0 0 14px }
+header p { margin: 6px 0 0; color: var(--muted) }
+a { color: var(--answer); text-underline-offset: 4px; text-decoration-thickness: 1px }
+a:hover { color: var(--head) }
+:focus-visible { outline: 2px solid var(--caret); outline-offset: 3px; border-radius: 3px }
+.get { display: inline-block; background: var(--answer); color: var(--bg); font-weight: 700; text-decoration: none; border-radius: 8px; padding: 9px 18px; white-space: nowrap }
+.get:hover { background: var(--head); color: var(--bg) }
+.gets { display: flex; flex-wrap: wrap; gap: 10px }
+.gets p { flex-basis: 100%; margin: 0; font-size: 13px }
+#app { position: relative; height: min(620px, 76vh); min-height: 420px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg) }
+#app > p { padding: 24px; color: var(--muted) }
+/* As wide and as high as in the app. The place stays when the bar opens over the page. */
+#place { height: 94px; margin: 4px 0 18px }
+#bar { position: relative; width: 100%; max-width: 602px; height: 94px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); box-shadow: 0 10px 30px #0005 }
+#bar.over { position: fixed; z-index: 1; top: 24vh; left: 50%; width: calc(100% - 32px); transform: translateX(-50%); box-shadow: 0 20px 70px #000a }
+.under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 32px; margin-top: 12px; color: var(--muted); font-size: 13px }
+.under p { margin: 0 }
+.topics { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 0 0 14px }
+.topics a { text-decoration: none }
+.topics a:hover { text-decoration: underline }
+section { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 40px; border-top: 1px solid var(--line); padding: 32px 0 26px }
+header + #app ~ section:first-of-type { margin-top: 56px }
+section > div { max-width: 76ch }
+dl { margin: 0 0 14px }
+dl div { display: flex; justify-content: space-between; gap: 24px }
+dd { margin: 0; color: var(--answer); white-space: nowrap; text-align: right }
+code { font: inherit; color: var(--unit); overflow-wrap: anywhere }
+.dim { color: var(--muted); font-size: 13px; line-height: 22px }
+footer { color: var(--muted); font-size: 13px; padding-bottom: 48px }
+footer nav { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 4px 28px }
+@media (max-width: 700px) {
+  body { font-size: 14px; line-height: 24px }
+  main, footer { padding-left: 16px; padding-right: 16px }
+  header { padding-top: 32px }
+  section { grid-template-columns: minmax(0, 1fr) }
+  dl div { gap: 14px }
+}
+
+/* Only on this page. */
+html { scroll-padding-top: 24px }
+main { max-width: 1120px; display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 0 56px }
+header { grid-column: 1 / -1; padding-bottom: 20px }
+h1 a, h3 a { color: inherit; text-decoration: none }
+aside { position: sticky; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; padding: 16px 0 0; font-size: 14px; line-height: 22px }
+.find { position: relative; z-index: 2; margin-bottom: 14px }
+.find input { width: 100%; font: inherit; font-size: 15px; color: var(--text); background: var(--here); border: 1px solid var(--line); border-radius: 8px; padding: 9px 36px 9px 12px }
+.find input::placeholder { color: var(--muted) }
+.find input::-webkit-search-cancel-button { display: none }
+.find input:focus { outline: 2px solid var(--answer); outline-offset: -1px }
+.find kbd { position: absolute; right: 10px; top: 9px; font: inherit; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; pointer-events: none }
+.find input:focus + kbd { display: none }
+#hits { position: absolute; top: calc(100% + 6px); left: 0; width: min(560px, calc(100vw - 32px)); max-height: min(66vh, 560px); overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 20px 60px #0009; padding: 6px }
+#hits[hidden] { display: none }
+#hits a { display: block; color: var(--text); text-decoration: none; border-radius: 6px; padding: 7px 10px }
+#hits a[aria-selected=true] { background: var(--here) }
+#hits small { display: block; color: var(--muted); font-size: 12px; line-height: 18px }
+#hits .row { display: flex; justify-content: space-between; gap: 20px }
+#hits .row .got { color: var(--answer); text-align: right }
+#hits p { margin: 0; padding: 8px 10px; color: var(--muted) }
+mark { background: none; color: var(--answer); text-decoration: underline; text-underline-offset: 3px }
+.menu { overflow: auto; flex: 1; padding-bottom: 40px; scrollbar-width: thin }
+.menu ol, .menu ul { list-style: none; margin: 0; padding: 0 }
+.menu > ol > li { margin-bottom: 14px }
+.menu > ol > li > a, .menu h4 { color: var(--head); font: inherit; font-weight: 700; margin: 0 }
+.menu a { display: block; color: var(--muted); text-decoration: none; padding: 2px 0 2px 12px; border-left: 2px solid transparent }
+.menu li li a, .menu ul a { border-left-color: var(--line) }
+.menu > ol > li > a, .menu h4 { padding-left: 0; border: 0; padding-bottom: 5px }
+.menu a:hover { color: var(--head) }
+.menu a[aria-current] { color: var(--answer); border-left-color: var(--answer) }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 }
+.day { margin: 0 0 34px }
+.chips a { color: var(--unit); text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 1px 9px; font-size: 14px }
+.chips a:hover { border-color: var(--answer); color: var(--head) }
+.chapter { display: block; border: 0; padding: 0 0 20px }
+.chapter > h2, .all > h2 { font-size: 28px; line-height: 36px; letter-spacing: -.01em }
+.about { color: var(--muted); margin: 4px 0 26px }
+article { border-top: 1px solid var(--line); padding: 24px 0 18px; max-width: 76ch }
+h3 { margin: 0; font: inherit; font-weight: 700; font-size: 19px; line-height: 28px; color: var(--head) }
+.tags { margin: 2px 0 14px; display: flex; flex-wrap: wrap; gap: 0 16px; font-size: 14px }
+.note { position: relative; margin: 0 0 16px; background: var(--here); border: 1px solid var(--line); border-radius: 10px; overflow: hidden }
+.note dl { margin: 0; padding: 14px 18px 10px }
+.note dt, .topic dt { white-space: pre-wrap; min-width: 0 }
+.note dd { white-space: normal; max-width: 62% }
+.note .gap { height: 26px }
+.try { display: block; width: 100%; font: inherit; font-size: 14px; text-align: left; color: var(--answer); background: none; border: 0; border-top: 1px solid var(--line); padding: 7px 18px; cursor: pointer }
+.try:hover { background: var(--bg); color: var(--head) }
+.live { position: relative; overflow: hidden }
+.live p { margin: 0; padding: 18px; color: var(--muted) }
+p.do b { color: var(--answer) }
+p.mind { border-left: 2px solid var(--caret); padding-left: 14px }
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; margin: 0 0 16px }
+.keys { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 14px }
+.keys td, .keys th { text-align: left; font-weight: 400; padding: 4px 12px 4px 0; vertical-align: top }
+.keys th { color: var(--muted) }
+.keys td + td { color: var(--answer) }
+.keys tr + tr td, .keys tbody tr:first-child td { border-top: 1px solid var(--line) }
+.all { padding-top: 32px }
+.topic { grid-template-columns: 160px minmax(0, 1fr); gap: 8px 32px }
+.topic dd { white-space: normal; overflow-wrap: break-word; flex: 0 0 auto; max-width: 60% }
+.block { border-left: 2px solid var(--line); padding-left: 14px; margin-left: -16px }
+.here { animation: here 2.4s ease-out; border-radius: 4px }
+@keyframes here { 0%, 50% { background: var(--line); box-shadow: 0 0 0 6px var(--line) } }
+footer { max-width: 1120px }
+@media (max-width: 900px) {
+  html { scroll-padding-top: 76px }
+  main { display: block }
+  header { padding-bottom: 12px }
+  aside { height: auto; z-index: 3; background: var(--bg); padding: 10px 16px; margin: 0 -16px; border-bottom: 1px solid var(--line); flex-direction: row; gap: 10px }
+  .find { flex: 1; margin: 0 }
+  .find kbd { display: none }
+  .find input { font-size: 16px }
+  #open { display: block }
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: 74vh; background: var(--bg); border-bottom: 1px solid var(--line); padding: 14px 16px 24px; box-shadow: 0 30px 50px #0008 }
+  .menu.open { display: block }
+  .menu a { padding-top: 6px; padding-bottom: 6px }
+  .topic { grid-template-columns: minmax(0, 1fr) }
+  .block { margin-left: 0 }
+  .chips { margin-top: 20px }
+}
+@media (min-width: 901px) { #open { display: none } }
+#open { font: inherit; color: var(--answer); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; cursor: pointer }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1><a href="../"><img src="../icon.svg" alt="" width="62" height="62">Countess</a></h1>
+      <p>The guide. Every note here works: press Try it and change something.</p>
+    </div>
+    <div class="gets"><a class="get" href="../">Get Countess</a></div>
+  </header>
+  <aside>
+    <div class="find" role="search">
+      <input type="search" id="find" placeholder="Search, as in average" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div id="hits" role="listbox" aria-label="Results" hidden></div>
+    </div>
+    <button type="button" id="open" aria-expanded="false" aria-controls="menu">Contents</button>
+    <nav class="menu" id="menu" aria-label="Contents">
+      <ol>
+<li><a href="#your-first-note">Your first note</a>
+<ol><li><a href="#type-a-line">Type a line</a></li><li><a href="#in-your-own-words">In your own words</a></li><li><a href="#percent">Percent</a></li><li><a href="#headings-and-remarks">Headings and remarks</a></li><li><a href="#rounding">Rounding</a></li><li><a href="#copy-an-answer">Copy an answer</a></li></ol></li>
+<li><a href="#adding-up">Adding up</a>
+<ol><li><a href="#total">Total</a></li><li><a href="#grand-total">Grand total</a></li><li><a href="#subtotal">Subtotal</a></li><li><a href="#tax-tip-and-discount">Tax, tip and discount</a></li><li><a href="#average-median-and-count">Average, median and count</a></li><li><a href="#numbers-that-aren-t-costs">Numbers that aren't costs</a></li></ol></li>
+<li><a href="#using-earlier-answers">Using earlier answers</a>
+<ol><li><a href="#the-answer-above">The answer above</a></li><li><a href="#start-with-a-sign">Start with a sign</a></li><li><a href="#names-of-your-own">Names of your own</a></li><li><a href="#line-numbers">Line numbers</a></li><li><a href="#running-balance">Running balance</a></li><li><a href="#your-own-functions">Your own functions</a></li><li><a href="#shared-names">Shared names</a></li></ol></li>
+<li><a href="#tags">Tags</a>
+<ol><li><a href="#total-of-a-tag">Total of a tag</a></li><li><a href="#two-tags-on-a-line">Two tags on a line</a></li><li><a href="#average-and-count-of-a-tag">Average and count of a tag</a></li><li><a href="#tags-across-a-note">Tags across a note</a></li></ol></li>
+<li><a href="#what-if">What if?</a>
+<ol><li><a href="#change-one-number">Change one number</a></li><li><a href="#what-if-as-a-graph">What if, as a graph</a></li><li><a href="#solve-for-a-number">Solve for a number</a></li><li><a href="#compare-two-plans">Compare two plans</a></li><li><a href="#if-then-else">If, then, else</a></li><li><a href="#loans">Loans</a></li></ol></li>
+<li><a href="#money">Money</a>
+<ol><li><a href="#split-a-bill">Split a bill</a></li><li><a href="#discount-then-tax">Discount, then tax</a></li><li><a href="#work-backwards">Work backwards</a></li><li><a href="#growth">Growth</a></li><li><a href="#change-money">Change money</a></li><li><a href="#pay-and-subscriptions">Pay and subscriptions</a></li><li><a href="#price-per-kilo">Price per kilo</a></li><li><a href="#savings">Savings</a></li></ol></li>
+<li><a href="#dates-and-time">Dates and time</a>
+<ol><li><a href="#days-until">Days until</a></li><li><a href="#add-days-to-a-date">Add days to a date</a></li><li><a href="#between-two-dates">Between two dates</a></li><li><a href="#hours-and-pay">Hours and pay</a></li><li><a href="#time-zones">Time zones</a></li><li><a href="#plan-a-trip">Plan a trip</a></li><li><a href="#distances">Distances</a></li></ol></li>
+<li><a href="#units-and-recipes">Units and recipes</a>
+<ol><li><a href="#convert">Convert</a></li><li><a href="#feet-and-inches">Feet and inches</a></li><li><a href="#area">Area</a></li><li><a href="#bottles-and-glasses">Bottles and glasses</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#oven-temperatures">Oven temperatures</a></li><li><a href="#speed-and-fuel">Speed and fuel</a></li><li><a href="#silly-units">Silly units</a></li></ol></li>
+<li><a href="#graphs-and-algebra">Graphs and algebra</a>
+<ol><li><a href="#draw-a-graph">Draw a graph</a></li><li><a href="#find-x">Find x</a></li><li><a href="#every-step">Every step</a></li><li><a href="#equations-with-words-and-units">Equations with words and units</a></li><li><a href="#ask-a-function">Ask a function</a></li><li><a href="#functions">Functions</a></li><li><a href="#hex-and-binary">Hex and binary</a></li></ol></li>
+<li><a href="#keys-and-the-quick-bar">Keys and the quick bar</a>
+<ol><li><a href="#quick-bar">Quick bar</a></li><li><a href="#search-your-notes">Search your notes</a></li><li><a href="#all-the-keys">All the keys</a></li></ol></li>
+</ol>
+      <h4>Every example</h4>
+      <ul>
+<li><a href="#sums-and-rounding">Sums and rounding</a></li>
+<li><a href="#percentages">Percentages</a></li>
+<li><a href="#bills-and-prices">Bills and prices</a></li>
+<li><a href="#parts-and-averages">Parts and averages</a></li>
+<li><a href="#rates">Rates</a></li>
+<li><a href="#savings-and-loans">Savings and loans</a></li>
+<li><a href="#units">Units</a></li>
+<li><a href="#currencies">Currencies</a></li>
+<li><a href="#dates-and-trips">Dates and trips</a></li>
+<li><a href="#times-and-places">Times and places</a></li>
+<li><a href="#cooking">Cooking</a></li>
+<li><a href="#running">Running</a></li>
+<li><a href="#maths-functions">Maths functions</a></li>
+<li><a href="#graphs">Graphs</a></li>
+<li><a href="#equations">Equations</a></li>
+<li><a href="#programming">Programming</a></li>
+<li><a href="#chance-and-fun">Chance and fun</a></li>
+<li><a href="#names">Names</a></li>
+<li><a href="#totals-and-tags">Totals and tags</a></li>
+<li><a href="#how-a-result-shows">How a result shows</a></li>
+<li><a href="#writing-notes">Writing notes</a></li>
+</ul>
+    </nav>
+  </aside>
+  <div>
+    <nav class="chips" aria-label="Jump to a word">
+<a href="#total">total</a>
+<a href="#subtotal">subtotal</a>
+<a href="#grand-total">grand total</a>
+<a href="#average-median-and-count">avg</a>
+<a href="#tax-tip-and-discount">prev</a>
+<a href="#line-numbers">line1</a>
+<a href="#total-of-a-tag">#tag</a>
+<a href="#what-if-as-a-graph">what if</a>
+<a href="#solve-for-a-number">solve</a>
+<a href="#if-then-else">if</a>
+<a href="#split-a-bill">tip</a>
+<a href="#discount-then-tax">tax</a>
+<a href="#change-money">in EUR</a>
+<a href="#days-until">days until</a>
+<a href="#time-zones">time in</a>
+<a href="#draw-a-graph">plot</a>
+</nav>
+    <p class="dim day">Dates, times and exchange rates are from January 1, 2027. Press Try it for today's.</p>
+<section class="chapter" id="your-first-note">
+<h2>Your first note</h2>
+<p class="about">The Countess is throwing a ball. She opens an empty note and starts typing.</p>
+<article id="type-a-line" data-short="Type a line" data-also="label: begin start basics hello how it works words text calculator label colon multiply times">
+<h3><a href="#type-a-line">Where do I start?</a></h3>
+<p class="tags"><code>label:</code></p>
+<figure class="note" data-note="Wine: $18 × 20&#10;Candles: 6 boxes at $38&#10;$84 split 4 ways">
+<dl>
+<div><dt>Wine: $18 × 20</dt><dd>$360.00</dd></div>
+<div><dt>Candles: 6 boxes at $38</dt><dd>$228.00</dd></div>
+<div><dt>$84 split 4 ways</dt><dd>$21.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Type a line, and the answer is on the right. There's no <code>=</code> to press. Write <code>*</code> or <code>x</code> for ×, and <code>/</code> for ÷.</p>
+<p class="do"><b>Try:</b> Change any number.</p>
+</article>
+<article id="in-your-own-words" data-short="In your own words" data-also="half of a dozen words plain english natural language sentence half dozen quarter twice">
+<h3><a href="#in-your-own-words">Do I have to write it like a formula?</a></h3>
+<p class="tags"><code>half of</code><code>a dozen</code></p>
+<figure class="note" data-note="half of $360&#10;a dozen candles at $4 each&#10;40 guests at $9 each&#10;two hundred plus 60">
+<dl>
+<div><dt>half of $360</dt><dd>$180.00</dd></div>
+<div><dt>a dozen candles at $4 each</dt><dd>$48.00</dd></div>
+<div><dt>40 guests at $9 each</dt><dd>$360.00</dd></div>
+<div><dt>two hundred plus 60</dt><dd>260</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">No. Try it the way you'd say it. If Countess can't make sense of a line, it leaves out the answer, and says why when it can.</p>
+</article>
+<article id="percent" data-short="Percent" data-also="% of - 10% percentage percent off discount increase decrease share">
+<h3><a href="#percent">How do percentages work?</a></h3>
+<p class="tags"><code>% of</code><code>- 10%</code></p>
+<figure class="note" data-note="20% of $360&#10;$360 - 10%&#10;$360 + 10%&#10;$72 as % of $360">
+<dl>
+<div><dt>20% of $360</dt><dd>$72.00</dd></div>
+<div><dt>$360 - 10%</dt><dd>$324.00</dd></div>
+<div><dt>$360 + 10%</dt><dd>$396.00</dd></div>
+<div><dt>$72 as % of $360</dt><dd>20%</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Say it the way you'd say it out loud. <code>- 10%</code> takes a tenth of the number in front of it.</p>
+</article>
+<article id="headings-and-remarks" data-short="Headings and remarks" data-also="# // comment comments heading title header text notes quote remark ignore">
+<h3><a href="#headings-and-remarks">Can I write things that aren't sums?</a></h3>
+<p class="tags"><code>#</code><code>//</code></p>
+<figure class="note" data-note="# The ball&#10;// Ask the castle about parking&#10;Flowers: $120 // from the market&#10;Cheese: $45 &quot;for 12 people&quot;">
+<dl>
+<div><dt># The ball</dt><dd></dd></div>
+<div><dt>// Ask the castle about parking</dt><dd></dd></div>
+<div><dt>Flowers: $120 // from the market</dt><dd>$120.00</dd></div>
+<div><dt>Cheese: $45 "for 12 people"</dt><dd>$45.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Yes. A line that starts with <code>#</code> and a space is a heading, and everything after <code>//</code> is a remark. Quotes hide a number that isn't part of the sum, such as the 12.</p>
+</article>
+<article id="rounding" data-short="Rounding" data-also="to 2 dp to nearest rounded up round decimals decimal places whole number nearest digits precision ceiling floor fraction">
+<h3><a href="#rounding">Can I have a rounder number?</a></h3>
+<p class="tags"><code>to 2 dp</code><code>to nearest</code><code>rounded up</code></p>
+<figure class="note" data-note="$1,028 / 7&#10;$1,028 / 7 to 0 dp&#10;$1,028 / 7 to nearest 5&#10;45 × 320 ml / 750 ml rounded up&#10;0.375 as fraction">
+<dl>
+<div><dt>$1,028 / 7</dt><dd>$146.86</dd></div>
+<div><dt>$1,028 / 7 to 0 dp</dt><dd>$147</dd></div>
+<div><dt>$1,028 / 7 to nearest 5</dt><dd>$145.00</dd></div>
+<div><dt>45 × 320 ml / 750 ml rounded up</dt><dd>20</dd></div>
+<div><dt>0.375 as fraction</dt><dd>3/8</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Put it at the end of the line. Countess always works with the exact number: <code>to 0 dp</code> changes only what you see. <code>to nearest</code> and <code>rounded up</code> change the number itself.</p>
+</article>
+<article id="copy-an-answer" data-short="Copy an answer" data-also="⌘C copy paste clipboard export spreadsheet excel share result click double-click">
+<h3><a href="#copy-an-answer">How do I get an answer out?</a></h3>
+<p class="tags"><code>⌘C</code></p>
+<figure class="note" data-note="Wine: $18 × 20&#10;Band: $300&#10;total">
+<dl>
+<div><dt>Wine: $18 × 20</dt><dd>$360.00</dd></div>
+<div><dt>Band: $300</dt><dd>$300.00</dd></div>
+<div><dt>total</dt><dd>$660.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Click an answer to copy it. Double-click it to use it in the line you're on. Select lines and press ⌘C, or Ctrl C on Windows and Linux, to copy them with their answers. In a spreadsheet the answers get their own column.</p>
+</article>
+</section>
+<section class="chapter" id="adding-up">
+<h2>Adding up</h2>
+<p class="about">The bills are coming in.</p>
+<article id="total" data-short="Total" data-also="total sum add up plus altogether everything label colon list">
+<h3><a href="#total">What does it all cost?</a></h3>
+<p class="tags"><code>total</code></p>
+<figure class="note" data-note="Band: $300&#10;Candles: $38 × 6&#10;Flowers: $120&#10;total">
+<dl>
+<div><dt>Band: $300</dt><dd>$300.00</dd></div>
+<div><dt>Candles: $38 × 6</dt><dd>$228.00</dd></div>
+<div><dt>Flowers: $120</dt><dd>$120.00</dd></div>
+<div><dt>total</dt><dd>$648.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text"><code>total</code> adds up the lines above it. The words before a colon are labels. They're for you, and Countess skips them.</p>
+<p class="do"><b>Try:</b> Change the 6 candles to 10. The total follows.</p>
+</article>
+<article id="grand-total" data-short="Grand total" data-also="grand total blank line empty line whole note everything missing wrong total stops section">
+<h3><a href="#grand-total">Why did total leave something out?</a></h3>
+<p class="tags"><code>grand total</code></p>
+<figure class="note" data-note="Band: $300&#10;Candles: $38 × 6&#10;&#10;Wine: $18 × 20&#10;Cheese: $140&#10;total&#10;&#10;grand total">
+<dl>
+<div><dt>Band: $300</dt><dd>$300.00</dd></div>
+<div><dt>Candles: $38 × 6</dt><dd>$228.00</dd></div>
+<div class="gap"></div>
+<div><dt>Wine: $18 × 20</dt><dd>$360.00</dd></div>
+<div><dt>Cheese: $140</dt><dd>$140.00</dd></div>
+<div><dt>total</dt><dd>$500.00</dd></div>
+<div class="gap"></div>
+<div><dt>grand total</dt><dd>$1,028.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">A <code>total</code> stops at an empty line, so each list gets its own. <code>grand total</code> takes the whole note.</p>
+<p class="do"><b>Try:</b> Delete the empty line above Wine. Now <code>total</code> has all four.</p>
+</article>
+<article id="subtotal" data-short="Subtotal" data-also="subtotal section group split parts categories per list">
+<h3><a href="#subtotal">How much is each part?</a></h3>
+<p class="tags"><code>subtotal</code></p>
+<figure class="note" data-note="Band: $300&#10;Candles: $38 × 6&#10;subtotal&#10;&#10;Wine: $18 × 20&#10;Cheese: $140&#10;subtotal&#10;&#10;grand total">
+<dl>
+<div><dt>Band: $300</dt><dd>$300.00</dd></div>
+<div><dt>Candles: $38 × 6</dt><dd>$228.00</dd></div>
+<div><dt>subtotal</dt><dd>$528.00</dd></div>
+<div class="gap"></div>
+<div><dt>Wine: $18 × 20</dt><dd>$360.00</dd></div>
+<div><dt>Cheese: $140</dt><dd>$140.00</dd></div>
+<div><dt>subtotal</dt><dd>$500.00</dd></div>
+<div class="gap"></div>
+<div><dt>grand total</dt><dd>$1,028.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text"><code>subtotal</code> adds up everything since the last <code>subtotal</code>. <code>grand total</code> doesn't count anything twice.</p>
+</article>
+<article id="tax-tip-and-discount" data-short="Tax, tip and discount" data-also="prev + 10% service charge vat gst sales tax percent percentage discount fee carry on">
+<h3><a href="#tax-tip-and-discount">How do I add tax or a tip to the total?</a></h3>
+<p class="tags"><code>prev</code><code>+ 10%</code></p>
+<figure class="note" data-note="Band: $300&#10;Candles: $38 × 6&#10;Flowers: $120&#10;total&#10;+ 10% service&#10;prev / 40">
+<dl>
+<div><dt>Band: $300</dt><dd>$300.00</dd></div>
+<div><dt>Candles: $38 × 6</dt><dd>$228.00</dd></div>
+<div><dt>Flowers: $120</dt><dd>$120.00</dd></div>
+<div><dt>total</dt><dd>$648.00</dd></div>
+<div><dt>+ 10% service</dt><dd>$712.80</dd></div>
+<div><dt>prev / 40</dt><dd>$17.82</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">A line that starts with a sign goes on from the line above. <code>prev</code> is the answer just above, so the last line is what each of 40 guests costs.</p>
+<p class="do"><b>Try:</b> Change <code>+ 10% service</code> to <code>- 10%</code>, for a discount.</p>
+</article>
+<article id="average-median-and-count" data-short="Average, median and count" data-also="avg median max min count average mean middle typical highest lowest largest smallest biggest how many number of items statistics">
+<h3><a href="#average-median-and-count">Which band is cheap, and which is normal?</a></h3>
+<p class="tags"><code>avg</code><code>median</code><code>max</code><code>min</code><code>count</code></p>
+<figure class="note" data-note="The Howlers: $300&#10;Count Basics: $260&#10;Night Shift: $340&#10;The Philharmonic: $700&#10;avg&#10;median&#10;max&#10;min&#10;count">
+<dl>
+<div><dt>The Howlers: $300</dt><dd>$300.00</dd></div>
+<div><dt>Count Basics: $260</dt><dd>$260.00</dd></div>
+<div><dt>Night Shift: $340</dt><dd>$340.00</dd></div>
+<div><dt>The Philharmonic: $700</dt><dd>$700.00</dd></div>
+<div><dt>avg</dt><dd>$400.00</dd></div>
+<div><dt>median</dt><dd>$320.00</dd></div>
+<div><dt>max</dt><dd>$700.00</dd></div>
+<div><dt>min</dt><dd>$260.00</dd></div>
+<div><dt>count</dt><dd>4</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">The Philharmonic pulls the average up to $400. The <code>median</code> is the one in the middle, $320, and it doesn't mind a show-off.</p>
+</article>
+<article id="numbers-that-aren-t-costs" data-short="Numbers that aren't costs" data-also=" total too high wrong number of people guests quantity counted">
+<h3><a href="#numbers-that-aren-t-costs">Do 40 guests count as $40?</a></h3>
+<p class="tags"></p>
+<figure class="note" data-note="guests = 40&#10;Wine: $9 × guests&#10;Band: $300&#10;total&#10;total / guests">
+<dl>
+<div><dt>guests = 40</dt><dd>40</dd></div>
+<div><dt>Wine: $9 × guests</dt><dd>$360.00</dd></div>
+<div><dt>Band: $300</dt><dd>$300.00</dd></div>
+<div><dt>total</dt><dd>$660.00</dd></div>
+<div><dt>total / guests</dt><dd>$16.50</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">No. Once a price is multiplied by it, <code>guests</code> is a number of guests and not a cost, so <code>total</code> leaves it out.</p>
+<p class="mind">If no line uses it yet, <code>total</code> can't tell, and <code>guests = 40</code> adds 40. Put it above a heading: a line that starts with <code>#</code> and a space.</p>
+</article>
+</section>
+<section class="chapter" id="using-earlier-answers">
+<h2>Using earlier answers</h2>
+<p class="about">One bill leads to the next. None of them needs typing twice.</p>
+<article id="the-answer-above" data-short="The answer above" data-also="prev previous last result ans above continue chain">
+<h3><a href="#the-answer-above">How do I go on from the last answer?</a></h3>
+<p class="tags"><code>prev</code></p>
+<figure class="note" data-note="Wine: $360&#10;prev + 10%&#10;prev / 40">
+<dl>
+<div><dt>Wine: $360</dt><dd>$360.00</dd></div>
+<div><dt>prev + 10%</dt><dd>$396.00</dd></div>
+<div><dt>prev / 40</dt><dd>$9.90</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text"><code>prev</code> is the answer just above. The middle line adds the service, and the last one is what each guest drinks.</p>
+</article>
+<article id="start-with-a-sign" data-short="Start with a sign" data-also="+ - × / carry on continue operator plus minus times divide running">
+<h3><a href="#start-with-a-sign">Is there something shorter?</a></h3>
+<p class="tags"><code>+ - × /</code></p>
+<figure class="note" data-note="Wine: $360&#10;+ 10% service&#10;- $20 voucher&#10;/ 40">
+<dl>
+<div><dt>Wine: $360</dt><dd>$360.00</dd></div>
+<div><dt>+ 10% service</dt><dd>$396.00</dd></div>
+<div><dt>- $20 voucher</dt><dd>$376.00</dd></div>
+<div><dt>/ 40</dt><dd>$9.40</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Start a line with a sign, and it goes on from the line above. A <code>total</code> below counts only the last of them, because it has the others in it.</p>
+<p class="mind">Leave a space after a minus. <code>- 20</code> takes 20 away, and <code>-20</code> is a number below zero.</p>
+</article>
+<article id="names-of-your-own" data-short="Names of your own" data-also="name = variable variables name label define assign reuse">
+<h3><a href="#names-of-your-own">How do I give a number a name?</a></h3>
+<p class="tags"><code>name =</code></p>
+<figure class="note" data-note="bottle price = $18&#10;bottles = 20&#10;wine = bottle price × bottles&#10;wine / 40">
+<dl>
+<div><dt>bottle price = $18</dt><dd>$18.00</dd></div>
+<div><dt>bottles = 20</dt><dd>20</dd></div>
+<div><dt>wine = bottle price × bottles</dt><dd>$360.00</dd></div>
+<div><dt>wine / 40</dt><dd>$9.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Anything with <code>=</code> after it is a name, even two words. Use it on any line below.</p>
+<p class="do"><b>Try:</b> Change the 20 bottles to 24.</p>
+</article>
+<article id="line-numbers" data-short="Line numbers" data-also="line1 line number reference refer row cell link">
+<h3><a href="#line-numbers">Can I point at a line instead?</a></h3>
+<p class="tags"><code>line1</code></p>
+<figure class="note" data-note="Wine: $360&#10;Band: $300&#10;line1 + line2&#10;line2 as % of line1">
+<dl>
+<div><dt>Wine: $360</dt><dd>$360.00</dd></div>
+<div><dt>Band: $300</dt><dd>$300.00</dd></div>
+<div><dt>line1 + line2</dt><dd>$660.00</dd></div>
+<div><dt>line2 as % of line1</dt><dd>83.333333%</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text"><code>line1</code> is the answer of the first line. You don't have to count: double-click an answer, and Countess puts it in for you. It follows its line when you move things around.</p>
+</article>
+<article id="running-balance" data-short="Running balance" data-also="-= += budget balance remaining left spend subtract update change decrease increase running">
+<h3><a href="#running-balance">How do I keep a budget going down?</a></h3>
+<p class="tags"><code>-=</code><code>+=</code></p>
+<figure class="note" data-note="budget = $2,000&#10;budget -= $300 band&#10;budget -= $360 wine&#10;budget -= 10%&#10;budget">
+<dl>
+<div><dt>budget = $2,000</dt><dd>$2,000.00</dd></div>
+<div><dt>budget -= $300 band</dt><dd>$1,700.00</dd></div>
+<div><dt>budget -= $360 wine</dt><dd>$1,340.00</dd></div>
+<div><dt>budget -= 10%</dt><dd>$1,206.00</dd></div>
+<div><dt>budget</dt><dd>$1,206.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text"><code>-=</code> takes something off the name and <code>+=</code> adds to it. Each line shows what's left.</p>
+</article>
+<article id="your-own-functions" data-short="Your own functions" data-also="plate(n) = function functions formula reusable parameter argument custom">
+<h3><a href="#your-own-functions">Can I make a sum I can use again?</a></h3>
+<p class="tags"><code>plate(n) =</code></p>
+<figure class="note" data-note="plate(n) = n × $26 + $150&#10;plate(40)&#10;plate(60)&#10;plate(60) - plate(40)">
+<dl>
+<div><dt>plate(n) = n × $26 + $150</dt><dd></dd></div>
+<div><dt>plate(40)</dt><dd>$1,190.00</dd></div>
+<div><dt>plate(60)</dt><dd>$1,710.00</dd></div>
+<div><dt>plate(60) - plate(40)</dt><dd>$520.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Put the part that changes in brackets. The caterer asks $26 a plate and $150 to come at all, and now every size of ball is one short line.</p>
+</article>
+<article id="shared-names" data-short="Shared names" data-also="Shared names global everywhere all notes shared common constant across">
+<h3><a href="#shared-names">Do names work in my other notes?</a></h3>
+<p class="tags"><code>Shared names</code></p>
+<figure class="note" data-note="hourly = $85&#10;6 h × $85/h">
+<dl>
+<div><dt>hourly = $85</dt><dd>$85.00</dd></div>
+<div><dt>6 h × $85/h</dt><dd>$510.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">In this note only, unless you put them on the page called <b>Shared names</b>, at the end of the list of notes. Write <code>hourly = $85</code> there, and <code>6 × hourly</code> works everywhere.</p>
+</article>
+</section>
+<section class="chapter" id="tags">
+<h2>Tags</h2>
+<p class="about">The bills are all mixed up. Tags sort them without moving a line.</p>
+<article id="total-of-a-tag" data-short="Total of a tag" data-also="#tag tags hashtag category categories filter only some lines group expenses">
+<h3><a href="#total-of-a-tag">Can I add up only the food?</a></h3>
+<p class="tags"><code>#tag</code></p>
+<figure class="note" data-note="Band: $300 #music&#10;Wine: $360 #food&#10;Piano: $90 #music&#10;Cheese: $140 #food&#10;&#10;total of #food&#10;total of #music">
+<dl>
+<div><dt>Band: $300 #music</dt><dd>$300.00</dd></div>
+<div><dt>Wine: $360 #food</dt><dd>$360.00</dd></div>
+<div><dt>Piano: $90 #music</dt><dd>$90.00</dd></div>
+<div><dt>Cheese: $140 #food</dt><dd>$140.00</dd></div>
+<div class="gap"></div>
+<div><dt>total of #food</dt><dd>$500.00</dd></div>
+<div><dt>total of #music</dt><dd>$390.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Put a <code>#</code> and a word at the end of a line. The tagged lines can be anywhere above, in any order.</p>
+</article>
+<article id="two-tags-on-a-line" data-short="Two tags on a line" data-also="#food #paid several multiple tags both paid unpaid status">
+<h3><a href="#two-tags-on-a-line">Can a line be in two groups?</a></h3>
+<p class="tags"><code>#food #paid</code></p>
+<figure class="note" data-note="Band: $300 #music #paid&#10;Wine: $360 #food&#10;Cheese: $140 #food #paid&#10;&#10;total of #paid&#10;grand total - total of #paid">
+<dl>
+<div><dt>Band: $300 #music #paid</dt><dd>$300.00</dd></div>
+<div><dt>Wine: $360 #food</dt><dd>$360.00</dd></div>
+<div><dt>Cheese: $140 #food #paid</dt><dd>$140.00</dd></div>
+<div class="gap"></div>
+<div><dt>total of #paid</dt><dd>$440.00</dd></div>
+<div><dt>grand total - total of #paid</dt><dd>$360.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Yes. The last line is what she still has to pay.</p>
+<p class="do"><b>Try:</b> Write <code>#paid</code> after the wine.</p>
+</article>
+<article id="average-and-count-of-a-tag" data-short="Average and count of a tag" data-also="avg of #tag average count share percentage highest lowest median most largest">
+<h3><a href="#average-and-count-of-a-tag">What else can a tag tell me?</a></h3>
+<p class="tags"><code>avg of #tag</code></p>
+<figure class="note" data-note="Taxi: $18 #travel&#10;Lunch: $14 #food&#10;Taxi: $22 #travel&#10;Dinner: $46 #food&#10;&#10;avg of #travel&#10;count of #food&#10;max of #food&#10;total of #food as % of grand total">
+<dl>
+<div><dt>Taxi: $18 #travel</dt><dd>$18.00</dd></div>
+<div><dt>Lunch: $14 #food</dt><dd>$14.00</dd></div>
+<div><dt>Taxi: $22 #travel</dt><dd>$22.00</dd></div>
+<div><dt>Dinner: $46 #food</dt><dd>$46.00</dd></div>
+<div class="gap"></div>
+<div><dt>avg of #travel</dt><dd>$20.00</dd></div>
+<div><dt>count of #food</dt><dd>2</dd></div>
+<div><dt>max of #food</dt><dd>$46.00</dd></div>
+<div><dt>total of #food as % of grand total</dt><dd>60%</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">All the words that work on a list work on a tag.</p>
+</article>
+<article id="tags-across-a-note" data-short="Tags across a note" data-also="# week heading section week month across whole note">
+<h3><a href="#tags-across-a-note">Do tags stop at a heading?</a></h3>
+<p class="tags"><code># week</code></p>
+<figure class="note" data-note="# Week 1&#10;Taxi: $18 #travel&#10;Lunch: $14 #food&#10;# Week 2&#10;Taxi: $22 #travel&#10;Dinner: $46 #food&#10;&#10;total of #travel">
+<dl>
+<div><dt># Week 1</dt><dd></dd></div>
+<div><dt>Taxi: $18 #travel</dt><dd>$18.00</dd></div>
+<div><dt>Lunch: $14 #food</dt><dd>$14.00</dd></div>
+<div><dt># Week 2</dt><dd></dd></div>
+<div><dt>Taxi: $22 #travel</dt><dd>$22.00</dd></div>
+<div><dt>Dinner: $46 #food</dt><dd>$46.00</dd></div>
+<div class="gap"></div>
+<div><dt>total of #travel</dt><dd>$40.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">No, and that's the use of them. A <code>total</code> stops at a heading or an empty line, and a tag looks at the whole note above it.</p>
+</article>
+</section>
+<section class="chapter" id="what-if">
+<h2>What if?</h2>
+<p class="about">Forty guests said yes. Should she sell tickets?</p>
+<article id="change-one-number" data-short="Change one number" data-also="⌥ drag names variable variables equals = change one number recalculate scenario budget profit">
+<h3><a href="#change-one-number">What if more people come?</a></h3>
+<p class="tags"><code>⌥ drag</code></p>
+<figure class="note" data-note="guests = 40&#10;ticket = $30&#10;costs = $1,028&#10;guests × ticket - costs">
+<dl>
+<div><dt>guests = 40</dt><dd>40</dd></div>
+<div><dt>ticket = $30</dt><dd>$30.00</dd></div>
+<div><dt>costs = $1,028</dt><dd>$1,028.00</dd></div>
+<div><dt>guests × ticket - costs</dt><dd>$172.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Give a number a name with <code>=</code>, and use the name below it. Change the number, and every line that uses it follows.</p>
+<p class="do"><b>Try:</b> Hold ⌥ and drag the 40, or Alt on Windows and Linux. The profit moves with it.</p>
+</article>
+<article id="what-if-as-a-graph" data-short="What if, as a graph" data-also="what if whatif what-if sensitivity analysis slider chart plot curve drag explore">
+<h3><a href="#what-if-as-a-graph">What about every other number?</a></h3>
+<p class="tags"><code>what if</code></p>
+<figure class="note" data-note="guests = 40&#10;ticket = $30&#10;costs = $1,028&#10;guests × ticket - costs">
+<dl>
+<div><dt>guests = 40</dt><dd>40</dd></div>
+<div><dt>ticket = $30</dt><dd>$30.00</dd></div>
+<div><dt>costs = $1,028</dt><dd>$1,028.00</dd></div>
+<div><dt>guests × ticket - costs</dt><dd>$172.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Click the last line, then the formula at the bottom, and choose <b>guests 40</b>. The graph shows the profit for every number of guests. Drag the dot to try one.</p>
+<img class="shot" src="what-if.png" alt="The graph of the profit for more and fewer guests" width="1369" height="1120" loading="lazy">
+</article>
+<article id="solve-for-a-number" data-short="Solve for a number" data-also="solve break even breakeven equation unknown find x goal seek target algebra">
+<h3><a href="#solve-for-a-number">How many guests until it pays for itself?</a></h3>
+<p class="tags"><code>solve</code></p>
+<figure class="note" data-note="tickets × $30 = $1,028&#10;tickets × $30 - $1,028 = $500">
+<dl>
+<div><dt>tickets × $30 = $1,028</dt><dd>tickets = 34.266667</dd></div>
+<div><dt>tickets × $30 - $1,028 = $500</dt><dd>tickets = 50.933333</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Write what should be true, with a word for what you don't know. Countess finds it. She needs 35 guests to cover the costs, and 51 to make $500.</p>
+<p class="do"><b>Try:</b> Change the ticket to $25.</p>
+</article>
+<article id="compare-two-plans" data-short="Compare two plans" data-also="larger of compare comparison two options versus vs better cheaper larger smaller difference choose">
+<h3><a href="#compare-two-plans">Should it be a small ball or a big one?</a></h3>
+<p class="tags"><code>larger of</code></p>
+<figure class="note" data-note="small = 40 × $30 - $1,028&#10;big = 60 × $25 - $1,388&#10;small - big&#10;larger of small and big">
+<dl>
+<div><dt>small = 40 × $30 - $1,028</dt><dd>$172.00</dd></div>
+<div><dt>big = 60 × $25 - $1,388</dt><dd>$112.00</dd></div>
+<div><dt>small - big</dt><dd>$60.00</dd></div>
+<div><dt>larger of small and big</dt><dd>$172.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">One line for each plan, and one for the difference. The small ball makes $60 more.</p>
+</article>
+<article id="if-then-else" data-short="If, then, else" data-also="if then else condition conditional when unless threshold rule tier more than less than">
+<h3><a href="#if-then-else">What if the price depends on the number?</a></h3>
+<p class="tags"><code>if</code></p>
+<figure class="note" data-note="guests = 90&#10;if guests &gt; 80 then hall = $900 else hall = $450&#10;hall / guests">
+<dl>
+<div><dt>guests = 90</dt><dd>90</dd></div>
+<div><dt>if guests &gt; 80 then hall = $900 else hall = $450</dt><dd>$900.00</dd></div>
+<div><dt>hall / guests</dt><dd>$10.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Above 80 guests, she needs the big hall.</p>
+<p class="do"><b>Try:</b> Change 90 to 80. The hall gets cheaper, and so does each guest.</p>
+</article>
+<article id="loans" data-short="Loans" data-also="monthly repayment total interest mortgage loan repayment monthly payment interest rate term years home house borrow">
+<h3><a href="#loans">What if I pay off the house sooner?</a></h3>
+<p class="tags"><code>monthly repayment</code><code>total interest</code></p>
+<figure class="note" data-note="loan = $336,000&#10;monthly repayment on loan over 30 years at 6.1%&#10;monthly repayment on loan over 15 years at 6.1%&#10;total interest on loan over 30 years at 6.1%&#10;total interest on loan over 15 years at 6.1%">
+<dl>
+<div><dt>loan = $336,000</dt><dd>$336,000.00</dd></div>
+<div><dt>monthly repayment on loan over 30 years at 6.1%</dt><dd>$2,036.14</dd></div>
+<div><dt>monthly repayment on loan over 15 years at 6.1%</dt><dd>$2,853.54</dd></div>
+<div><dt>total interest on loan over 30 years at 6.1%</dt><dd>$397,011.29</dd></div>
+<div><dt>total interest on loan over 15 years at 6.1%</dt><dd>$177,637.88</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Even a castle has a mortgage. Half the time costs about $800 more a month, and saves more than half of the interest.</p>
+<p class="do"><b>Try:</b> Click the second line, then the formula at the bottom, and choose <b>6.1%</b>. The graph shows the payment at every rate.</p>
+</article>
+</section>
+<section class="chapter" id="money">
+<h2>Money</h2>
+<p class="about">Dinner, discounts, and what a castle costs to run.</p>
+<article id="split-a-bill" data-short="Split a bill" data-also="tip split restaurant bill dinner gratuity share people divide each">
+<h3><a href="#split-a-bill">Who pays what?</a></h3>
+<p class="tags"><code>tip</code><code>split</code></p>
+<figure class="note" data-note="$86 + 18% tip&#10;$86 + 18% tip split 3 ways&#10;$45 per person for 6 people">
+<dl>
+<div><dt>$86 + 18% tip</dt><dd>$101.48</dd></div>
+<div><dt>$86 + 18% tip split 3 ways</dt><dd>$33.83</dd></div>
+<div><dt>$45 per person for 6 people</dt><dd>$270.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">The tip goes on first, then the bill is split.</p>
+</article>
+<article id="discount-then-tax" data-short="Discount, then tax" data-also="off tax sale vat gst sales tax coupon reduction">
+<h3><a href="#discount-then-tax">What's the price after the discount and the tax?</a></h3>
+<p class="tags"><code>off</code><code>tax</code></p>
+<figure class="note" data-note="$240 - 25%&#10;$240 - 25% + 9% tax&#10;$180 is what % off $240">
+<dl>
+<div><dt>$240 - 25%</dt><dd>$180.00</dd></div>
+<div><dt>$240 - 25% + 9% tax</dt><dd>$196.20</dd></div>
+<div><dt>$180 is what % off $240</dt><dd>25%</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">A velvet cloak, reduced. Each percentage works on what the line has come to so far, as at the till.</p>
+</article>
+<article id="work-backwards" data-short="Work backwards" data-also="without off what reverse original price net gross excluding before tax remove">
+<h3><a href="#work-backwards">What was it before tax?</a></h3>
+<p class="tags"><code>without</code><code>off what</code></p>
+<figure class="note" data-note="$196.20 without 9% tax&#10;$180 is 25% off what">
+<dl>
+<div><dt>$196.20 without 9% tax</dt><dd>$180.00</dd></div>
+<div><dt>$180 is 25% off what</dt><dd>$240.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="mind">Taking 9% off $196.20 gives $178.54, and that's not it. The tax was 9% of the smaller number.</p>
+</article>
+<article id="growth" data-short="Growth" data-also="growth from to … as % increase change percent difference raise inflation">
+<h3><a href="#growth">How much did it go up?</a></h3>
+<p class="tags"><code>growth from</code><code>to … as %</code></p>
+<figure class="note" data-note="$1,800 to $2,160 as %&#10;growth from $1,800 to $2,160&#10;$75,000 + 4%">
+<dl>
+<div><dt>$1,800 to $2,160 as %</dt><dd>20%</dd></div>
+<div><dt>growth from $1,800 to $2,160</dt><dd>20%</dd></div>
+<div><dt>$75,000 + 4%</dt><dd>$78,000.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">The first two are the same question. The last is a raise.</p>
+</article>
+<article id="change-money" data-short="Change money" data-also="in EUR currency currencies exchange rate convert euro dollar pound yen foreign">
+<h3><a href="#change-money">What's that in euros?</a></h3>
+<p class="tags"><code>in EUR</code></p>
+<figure class="note" data-note="$1,028 in EUR&#10;£48 in USD&#10;$30 + €20&#10;120 CHF in yen">
+<dl>
+<div><dt>$1,028 in EUR</dt><dd>€975.12</dd></div>
+<div><dt>£48 in USD</dt><dd>$60.83</dd></div>
+<div><dt>$30 + €20</dt><dd>$51.08</dd></div>
+<div><dt>120 CHF in yen</dt><dd>¥22,358</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Use a sign, a code or a name. A sum in two currencies comes out in the first. Rates are fetched every hour.</p>
+</article>
+<article id="pay-and-subscriptions" data-short="Pay and subscriptions" data-also="a month for a year subscription salary wage income yearly annual monthly hourly per">
+<h3><a href="#pay-and-subscriptions">What does it come to?</a></h3>
+<p class="tags"><code>a month</code><code>for a year</code></p>
+<figure class="note" data-note="$12.99 a month for a year&#10;$75k a year in $/month&#10;$28 an hour for 38 hours">
+<dl>
+<div><dt>$12.99 a month for a year</dt><dd>$155.88</dd></div>
+<div><dt>$75k a year in $/month</dt><dd>$6,250.00/month</dd></div>
+<div><dt>$28 an hour for 38 hours</dt><dd>$1,064.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text"><code>k</code> is a thousand, and <code>M</code> a million.</p>
+</article>
+<article id="price-per-kilo" data-short="Price per kilo" data-also="$/kg unit price compare supermarket per kg per pound cheaper best value grocery">
+<h3><a href="#price-per-kilo">Which one is cheaper?</a></h3>
+<p class="tags"><code>$/kg</code></p>
+<figure class="note" data-note="$3.20 / 500 g in $/kg&#10;$5.40 / 900 g in $/kg">
+<dl>
+<div><dt>$3.20 / 500 g in $/kg</dt><dd>$6.40/kg</dd></div>
+<div><dt>$5.40 / 900 g in $/kg</dt><dd>$6.00/kg</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">The big bag, by 40 cents a kilo.</p>
+</article>
+<article id="savings" data-short="Savings" data-also="a month at 5% save saving invest interest compound retirement fund growth double">
+<h3><a href="#savings">What will my savings be?</a></h3>
+<p class="tags"><code>a month at 5%</code></p>
+<figure class="note" data-note="$200 a month at 5% for 10 years&#10;$2,400 for 5 years at 4.5%&#10;time to double at 4.5%">
+<dl>
+<div><dt>$200 a month at 5% for 10 years</dt><dd>$31,056.46</dd></div>
+<div><dt>$2,400 for 5 years at 4.5%</dt><dd>$2,990.84</dd></div>
+<div><dt>time to double at 4.5%</dt><dd>15.747302 years</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">The first is money put away every month, and the second one amount left alone. For a mortgage, see <a href="#loans">Loans</a>.</p>
+</article>
+</section>
+<section class="chapter" id="dates-and-time">
+<h2>Dates and time</h2>
+<p class="about">The ball is on October 31. What else would it be?</p>
+<article id="days-until" data-short="Days until" data-also="days until countdown days between weeks left deadline holiday halloween christmas">
+<h3><a href="#days-until">How long until the ball?</a></h3>
+<p class="tags"><code>days until</code></p>
+<figure class="note" data-note="ball = October 31&#10;days until ball&#10;ball - 6 weeks&#10;workdays until ball">
+<dl>
+<div><dt>ball = October 31</dt><dd>Sun, Oct 31 2027</dd></div>
+<div><dt>days until ball</dt><dd>303 days</dd></div>
+<div><dt>ball - 6 weeks</dt><dd>Sun, Sep 19 2027</dd></div>
+<div><dt>workdays until ball</dt><dd>216 workdays</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">A date can have a name too. Invitations go out 6 weeks before. Without a year, a date is in this one.</p>
+</article>
+<article id="add-days-to-a-date" data-short="Add days to a date" data-also="today + after before weekday date add subtract later ago from now 90 days">
+<h3><a href="#add-days-to-a-date">What day is that?</a></h3>
+<p class="tags"><code>today +</code><code>after</code><code>before</code></p>
+<figure class="note" data-note="today + 90 days&#10;90 days after March 3&#10;what day is July 4&#10;5 weeks ago">
+<dl>
+<div><dt>today + 90 days</dt><dd>Thu, Apr 1 2027</dd></div>
+<div><dt>90 days after March 3</dt><dd>Tue, Jun 1 2027</dd></div>
+<div><dt>what day is July 4</dt><dd>Sun, Jul 4 2027</dd></div>
+<div><dt>5 weeks ago</dt><dd>Fri, Nov 27 2026</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Days, weeks, months and years all work, and so does <code>workdays</code>.</p>
+</article>
+<article id="between-two-dates" data-short="Between two dates" data-also="to duration from until between number of days nights workdays range">
+<h3><a href="#between-two-dates">How many days is that?</a></h3>
+<p class="tags"><code>to</code></p>
+<figure class="note" data-note="September 1 to October 31&#10;workdays from September 1 to October 31&#10;June 3 1988 to October 31 2027 in years">
+<dl>
+<div><dt>September 1 to October 31</dt><dd>60 days</dd></div>
+<div><dt>workdays from September 1 to October 31</dt><dd>43 workdays</dd></div>
+<div><dt>June 3 1988 to October 31 2027 in years</dt><dd>39.435616 years</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+</article>
+<article id="hours-and-pay" data-short="Hours and pay" data-also="7:30 pm to time hours minutes timesheet shift duration wage clock">
+<h3><a href="#hours-and-pay">How long does the band play?</a></h3>
+<p class="tags"><code>7:30 pm to</code></p>
+<figure class="note" data-note="7:30 pm to 1:15 am&#10;5h 45m × $20/hour&#10;9 to 5pm at $20 an hour&#10;3h 20m + 50 min">
+<dl>
+<div><dt>7:30 pm to 1:15 am</dt><dd>5h 45m</dd></div>
+<div><dt>5h 45m × $20/hour</dt><dd>$115.00</dd></div>
+<div><dt>9 to 5pm at $20 an hour</dt><dd>$160.00</dd></div>
+<div><dt>3h 20m + 50 min</dt><dd>4h 10m</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">A time after midnight is the next morning. <code>19:30</code> works as well as <code>7:30 pm</code>.</p>
+</article>
+<article id="time-zones" data-short="Time zones" data-also="time in timezone zone world clock call meeting city abroad convert">
+<h3><a href="#time-zones">What time is it there?</a></h3>
+<p class="tags"><code>time in</code></p>
+<figure class="note" data-note="time in Vienna&#10;9 pm Vienna in New York&#10;9 am LHR in SYD">
+<dl>
+<div><dt>time in Vienna</dt><dd>5:24 pm</dd></div>
+<div><dt>9 pm Vienna in New York</dt><dd>3:00 pm</dd></div>
+<div><dt>9 am LHR in SYD</dt><dd>8:00 pm</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Use cities, zones such as <code>EST</code>, or the codes of airports.</p>
+</article>
+<article id="plan-a-trip" data-short="Plan a trip" data-also="leave nights home by travel itinerary holiday vacation nights days schedule route">
+<h3><a href="#plan-a-trip">Can it plan the trip?</a></h3>
+<p class="tags"><code>leave</code><code>nights</code><code>home by</code></p>
+<figure class="note" data-note="Leave October 26&#10;Vienna 3 nights&#10;Bran 5 days&#10;Home by November 5">
+<dl>
+<div><dt>Leave October 26</dt><dd>Tue, Oct 26 2027</dd></div>
+<div><dt>Vienna 3 nights</dt><dd>3 nights · Oct 26 – 29</dd></div>
+<div><dt>Bran 5 days</dt><dd>5 days · Oct 29 – Nov 3</dd></div>
+<div><dt>Home by November 5</dt><dd>Fri, Nov 5 2027 · 2 days to spare</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Start with <code>leave</code>. Every stop gets its dates, and the last line says how many days are left over.</p>
+<p class="do"><b>Try:</b> Stay in Vienna for 6 nights.</p>
+</article>
+<article id="distances" data-short="Distances" data-also="VIE to OTP airport distance flight miles kilometers drive speed hours far">
+<h3><a href="#distances">How far is the flight?</a></h3>
+<p class="tags"><code>VIE to OTP</code></p>
+<figure class="note" data-note="VIE to OTP&#10;450 km at 90 km/h&#10;distance between JFK and VIE">
+<dl>
+<div><dt>VIE to OTP</dt><dd>832 km</dd></div>
+<div><dt>450 km at 90 km/h</dt><dd>5 h</dd></div>
+<div><dt>distance between JFK and VIE</dt><dd>6,823 km</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Two airport codes give the distance as a plane flies. A distance and a speed give the time.</p>
+</article>
+</section>
+<section class="chapter" id="units-and-recipes">
+<h2>Units and recipes</h2>
+<p class="about">Somebody has to bake for forty.</p>
+<article id="convert" data-short="Convert" data-also="in conversion units metric imperial length weight temperature volume speed">
+<h3><a href="#convert">How do I convert something?</a></h3>
+<p class="tags"><code>in</code></p>
+<figure class="note" data-note="80 kg in lb&#10;5 miles in km&#10;72 f in c&#10;2 gal in L">
+<dl>
+<div><dt>80 kg in lb</dt><dd>176.36981 lb</dd></div>
+<div><dt>5 miles in km</dt><dd>8.04672 km</dd></div>
+<div><dt>72 f in c</dt><dd>22.222222°C</dd></div>
+<div><dt>2 gal in L</dt><dd>7.570824 L</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Write <code>in</code> and the unit you want. <code>to</code> and <code>as</code> work too.</p>
+</article>
+<article id="feet-and-inches" data-short="Feet and inches" data-also="6'2" ft height tall inches foot body cm">
+<h3><a href="#feet-and-inches">How tall is that in feet?</a></h3>
+<p class="tags"><code>6'2"</code><code>ft</code></p>
+<figure class="note" data-note="6'2&quot; in cm&#10;178 cm in feet and inches&#10;4 ft + 30 cm in m">
+<dl>
+<div><dt>6'2" in cm</dt><dd>187.96 cm</dd></div>
+<div><dt>178 cm in feet and inches</dt><dd>5 ft 10.07874 in</dd></div>
+<div><dt>4 ft + 30 cm in m</dt><dd>1.5192 m</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Different units add up, as long as they measure the same thing.</p>
+</article>
+<article id="area" data-short="Area" data-also="m² sq ft room size square feet meters floor surface space">
+<h3><a href="#area">Will forty people fit?</a></h3>
+<p class="tags"><code>m²</code><code>sq ft</code></p>
+<figure class="note" data-note="12 m × 9 m&#10;12 m × 9 m in sq ft&#10;12 m × 9 m / 40">
+<dl>
+<div><dt>12 m × 9 m</dt><dd>108 m²</dd></div>
+<div><dt>12 m × 9 m in sq ft</dt><dd>1,162.502325 ft²</dd></div>
+<div><dt>12 m × 9 m / 40</dt><dd>2.7 m²</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Each guest gets 2.7 m². That's enough for a waltz.</p>
+</article>
+<article id="bottles-and-glasses" data-short="Bottles and glasses" data-also="ml L drinks bottles glasses litre liter party volume wine per person">
+<h3><a href="#bottles-and-glasses">How much wine is that?</a></h3>
+<p class="tags"><code>ml</code><code>L</code></p>
+<figure class="note" data-note="40 × 300 ml in L&#10;40 × 300 ml / 750 ml&#10;45 × 320 ml / 750 ml rounded up">
+<dl>
+<div><dt>40 × 300 ml in L</dt><dd>12 L</dd></div>
+<div><dt>40 × 300 ml / 750 ml</dt><dd>16</dd></div>
+<div><dt>45 × 320 ml / 750 ml rounded up</dt><dd>20</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Millilitres divided by millilitres is a plain number, so the second line is bottles.</p>
+</article>
+<article id="recipes" data-short="Recipes" data-also="cups flour in g cooking baking grams cups sugar butter honey tablespoon ingredient scale weight">
+<h3><a href="#recipes">What's a cup of flour in grams?</a></h3>
+<p class="tags"><code>cups flour in g</code></p>
+<figure class="note" data-note="2 1/2 cups flour in g&#10;2 1/2 cups flour × 4 in g&#10;350 g sugar in cups&#10;2 sticks butter in g">
+<dl>
+<div><dt>2 1/2 cups flour in g</dt><dd>300 g</dd></div>
+<div><dt>2 1/2 cups flour × 4 in g</dt><dd>1,200 g</dd></div>
+<div><dt>350 g sugar in cups</dt><dd>1.767677 cups</dd></div>
+<div><dt>2 sticks butter in g</dt><dd>227 g</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Say what's in the cup. A cup of honey weighs almost three times as much as a cup of flour.</p>
+</article>
+<article id="oven-temperatures" data-short="Oven temperatures" data-also="gas mark temperature fahrenheit celsius bake degrees gas">
+<h3><a href="#oven-temperatures">How hot is the oven?</a></h3>
+<p class="tags"><code>gas mark</code></p>
+<figure class="note" data-note="350 F in C&#10;gas mark 4 in C">
+<dl>
+<div><dt>350 F in C</dt><dd>176.666667°C</dd></div>
+<div><dt>gas mark 4 in C</dt><dd>180°C</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+</article>
+<article id="speed-and-fuel" data-short="Speed and fuel" data-also="at drive car petrol gas mileage pace running download time rate">
+<h3><a href="#speed-and-fuel">How long, how fast, how much fuel?</a></h3>
+<p class="tags"><code>at</code></p>
+<figure class="note" data-note="300 km at 6 L/100km&#10;300 km at 6 L/100km × $1.80/L&#10;42 GB at 35 MB/s&#10;8 km in 44 min">
+<dl>
+<div><dt>300 km at 6 L/100km</dt><dd>18 L</dd></div>
+<div><dt>300 km at 6 L/100km × $1.80/L</dt><dd>$32.40</dd></div>
+<div><dt>42 GB at 35 MB/s</dt><dd>20m</dd></div>
+<div><dt>8 km in 44 min</dt><dd>5:30 /km</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Put an amount <code>at</code> a rate. Countess works out which of them to divide.</p>
+</article>
+<article id="silly-units" data-short="Silly units" data-also="in bananas fun funny joke elephants bananas giraffe random dice coin">
+<h3><a href="#silly-units">Is there a sillier unit?</a></h3>
+<p class="tags"><code>in bananas</code></p>
+<figure class="note" data-note="9 ft in bananas&#10;2 tons in elephants&#10;roll 3d8&#10;flip a coin">
+<dl>
+<div><dt>9 ft in bananas</dt><dd>15.2 bananas</dd></div>
+<div><dt>2 tons in elephants</dt><dd>0.3 elephants</dd></div>
+<div><dt>roll 3d8</dt><dd>18</dd></div>
+<div><dt>flip a coin</dt><dd>tails</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">There are more, such as giraffes and llamas.</p>
+</article>
+</section>
+<section class="chapter" id="graphs-and-algebra">
+<h2>Graphs and algebra</h2>
+<p class="about">For the nights when nobody dances.</p>
+<article id="draw-a-graph" data-short="Draw a graph" data-also="plot f(x) = plot chart curve function draw sine parabola x y">
+<h3><a href="#draw-a-graph">How do I draw a graph?</a></h3>
+<p class="tags"><code>plot</code><code>f(x) =</code></p>
+<figure class="note" data-note="plot x^2 - 4x from -2 to 6&#10;wave(x) = sin(x) + sin(2x)&#10;r(x) = (x + 1)/(x - 3)">
+<dl>
+<div><dt>plot x^2 - 4x from -2 to 6</dt><dd class=dim>graph</dd></div>
+<div><dt>wave(x) = sin(x) + sin(2x)</dt><dd class=dim>graph</dd></div>
+<div><dt>r(x) = (x + 1)/(x - 3)</dt><dd class=dim>graph</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Click <b>Show graph</b> at the bottom. Drag the graph to move it, and point at the curve to read it. A dashed line is an asymptote, which the curve closes in on.</p>
+<img class="shot" src="../examples/graph.png" alt="The graph of r(x) = (x + 1)/(x - 3) in Countess" width="1120" height="1120" loading="lazy">
+</article>
+<article id="find-x" data-short="Find x" data-also="x = solve equation unknown quadratic algebra roots homework">
+<h3><a href="#find-x">Can it find x?</a></h3>
+<p class="tags"><code>x =</code></p>
+<figure class="note" data-note="2x + 3 = 11&#10;x² - 5x + 6 = 0&#10;x² = 16&#10;solve x = cos(x)">
+<dl>
+<div><dt>2x + 3 = 11</dt><dd>x = 4</dd></div>
+<div><dt>x² - 5x + 6 = 0</dt><dd>x = 2 or 3</dd></div>
+<div><dt>x² = 16</dt><dd>x = ±4</dd></div>
+<div><dt>solve x = cos(x)</dt><dd>x ≈ 0.739085</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Write the equation. With two answers, you get both. <code>≈</code> means the answer was searched for, and not worked out exactly.</p>
+</article>
+<article id="every-step" data-short="Every step" data-also="steps show work working explain steps learn method homework teacher">
+<h3><a href="#every-step">Can I see how?</a></h3>
+<p class="tags"><code>steps</code></p>
+<figure class="note" data-note="x² - 5x + 6 = 0">
+<dl>
+<div><dt>x² - 5x + 6 = 0</dt><dd>x = 2 or 3</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Click the step at the bottom of the window. All of them open, with the reasons, above a graph of both sides.</p>
+<img class="shot" src="../examples/equation.png" alt="The steps and the graph of x^2 - 5x + 6 = 0 in Countess" width="1120" height="1120" loading="lazy">
+</article>
+<article id="equations-with-words-and-units" data-short="Equations with words and units" data-also="price × 1.08 = word problem real units physics name unknown speed time">
+<h3><a href="#equations-with-words-and-units">Does x have to be x?</a></h3>
+<p class="tags"><code>price × 1.08 =</code></p>
+<figure class="note" data-note="price × 1.08 = $54&#10;60 km/h × t = 150 km&#10;solve 3t = 12 for t">
+<dl>
+<div><dt>price × 1.08 = $54</dt><dd>price = $50.00</dd></div>
+<div><dt>60 km/h × t = 150 km</dt><dd>t = 2h 30m</dd></div>
+<div><dt>solve 3t = 12 for t</dt><dd>t = 4</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Almost any word will do, and the answer has its unit. In the last line <code>t</code> could be tons, so <code>solve … for t</code> says what you mean.</p>
+</article>
+<article id="ask-a-function" data-short="Ask a function" data-also="f(x) = 5 function value inverse root zero break even where reaches">
+<h3><a href="#ask-a-function">When does my function reach a number?</a></h3>
+<p class="tags"><code>f(x) = 5</code></p>
+<figure class="note" data-note="profit(n) = n × $30 - $1,028&#10;profit(40)&#10;profit(n) = 0&#10;profit(n) = $500">
+<dl>
+<div><dt>profit(n) = n × $30 - $1,028</dt><dd></dd></div>
+<div><dt>profit(40)</dt><dd>$172.00</dd></div>
+<div><dt>profit(n) = 0</dt><dd>n = 34.266667</dd></div>
+<div><dt>profit(n) = $500</dt><dd>n = 50.933333</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Put a number in to get the answer, or an answer in to get the number. The ball pays for itself at 35 guests.</p>
+</article>
+<article id="functions" data-short="Functions" data-also="sin log sqrt trigonometry cosine tangent logarithm root factorial hyperbolic combinations scientific">
+<h3><a href="#functions">What about sine, logs and the rest?</a></h3>
+<p class="tags"><code>sin</code><code>log</code><code>sqrt</code></p>
+<figure class="note" data-note="sqrt(144)&#10;sin(30°)&#10;log 1000&#10;5 choose 2&#10;6!">
+<dl>
+<div><dt>sqrt(144)</dt><dd>12</dd></div>
+<div><dt>sin(30°)</dt><dd>0.5</dd></div>
+<div><dt>log 1000</dt><dd>3</dd></div>
+<div><dt>5 choose 2</dt><dd>10</dd></div>
+<div><dt>6!</dt><dd>720</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Press ⌘K, or Ctrl K, for all of them by group, each with an example.</p>
+</article>
+<article id="hex-and-binary" data-short="Hex and binary" data-also="in hex hexadecimal binary bits bytes developer base convert shift and or xor">
+<h3><a href="#hex-and-binary">And for programmers?</a></h3>
+<p class="tags"><code>in hex</code></p>
+<figure class="note" data-note="255 in hex&#10;0xC0 &amp; 72&#10;200 in bin&#10;1 &lt;&lt; 10">
+<dl>
+<div><dt>255 in hex</dt><dd>0xFF</dd></div>
+<div><dt>0xC0 &amp; 72</dt><dd>64</dd></div>
+<div><dt>200 in bin</dt><dd>0b11001000</dd></div>
+<div><dt>1 &lt;&lt; 10</dt><dd>1,024</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+</article>
+</section>
+<section class="chapter" id="keys-and-the-quick-bar">
+<h2>Keys and the quick bar</h2>
+<p class="about">For when the guests are waiting.</p>
+<article id="quick-bar" data-short="Quick bar" data-also="⌃= quick bar popup shortcut global hotkey spotlight launcher menu bar tray">
+<h3><a href="#quick-bar">Can I use it without leaving my app?</a></h3>
+<p class="tags"><code>⌃=</code></p>
+<figure class="note" data-note="18% tip on $86&#10;* 2">
+<dl>
+<div><dt>18% tip on $86</dt><dd>$101.48</dd></div>
+<div><dt>* 2</dt><dd>$202.96</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">On a Mac press ⌃=, and on Windows and Linux Ctrl Alt =. One line opens over whatever you're doing. Return copies the answer and closes it. Next time, <code>* 2</code> goes on from there.</p>
+<p class="mind">On Linux with Wayland, the desktop has to open it: give <code>countess --bar</code> a shortcut in its settings.</p>
+</article>
+<article id="search-your-notes" data-short="Search your notes" data-also="⌘F find search old note list open switch lost">
+<h3><a href="#search-your-notes">How do I find an old note?</a></h3>
+<p class="tags"><code>⌘F</code></p>
+<figure class="note" data-note="# Ball, October 31&#10;Wine: $360">
+<dl>
+<div><dt># Ball, October 31</dt><dd></dd></div>
+<div><dt>Wine: $360</dt><dd>$360.00</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Press ⌘F, or Ctrl F, and type a word from it. It looks through every note. A note's first line is its name in the list.</p>
+</article>
+<article id="all-the-keys" data-short="All the keys" data-also="shortcuts shortcut shortcuts keyboard hotkeys keys theme dark light settings text size duplicate move delete undo">
+<h3><a href="#all-the-keys">Are there keys for everything?</a></h3>
+<p class="tags"><code>shortcuts</code></p>
+<table class="keys">
+<thead><tr><th></th><th>Mac</th><th>Windows, Linux</th></tr></thead>
+<tbody>
+<tr><td>Quick bar, from any app</td><td>⌃=</td><td>Ctrl Alt =</td></tr>
+<tr><td>Copy a result</td><td>Click a result</td><td>Click a result</td></tr>
+<tr><td>Use a result in the current line</td><td>Double-click it</td><td>Double-click it</td></tr>
+<tr><td>Add a subtotal</td><td>⌘T</td><td>Ctrl T</td></tr>
+<tr><td>Copy lines with their results</td><td>⌘C</td><td>Ctrl C</td></tr>
+<tr><td>Copy only this line's result</td><td>⇧⌘C</td><td>Ctrl Shift C</td></tr>
+<tr><td>Copy the whole note with results</td><td>⌥⌘C</td><td>Ctrl Alt C</td></tr>
+<tr><td>Show the formula or graph</td><td>⌘E</td><td>Ctrl E</td></tr>
+<tr><td>Show the functions</td><td>⌘K</td><td>Ctrl K</td></tr>
+<tr><td>Complete the word</td><td>Tab</td><td>Tab</td></tr>
+<tr><td>Undo, redo</td><td>⌘Z  ⇧⌘Z</td><td>Ctrl Z  Ctrl Y</td></tr>
+<tr><td>Duplicate the line</td><td>⌘D</td><td>Ctrl D</td></tr>
+<tr><td>Move the line</td><td>⌥↑  ⌥↓</td><td>Alt ↑  Alt ↓</td></tr>
+<tr><td>Delete the line</td><td>⇧⌘K</td><td>Ctrl Shift K</td></tr>
+<tr><td>Comment out</td><td>⌘/</td><td>Ctrl /</td></tr>
+<tr><td>Search every note</td><td>⌘F</td><td>Ctrl F</td></tr>
+<tr><td>Change a number</td><td>⌥ drag a number</td><td>Alt drag a number</td></tr>
+<tr><td>New note</td><td>⌘N</td><td>Ctrl N</td></tr>
+<tr><td>Open a note</td><td>⌘1 to ⌘9</td><td>Ctrl 1 to Ctrl 9</td></tr>
+<tr><td>Previous, next note</td><td>⌘[  ⌘]</td><td>Ctrl [  Ctrl ]</td></tr>
+<tr><td>Delete the note</td><td>⇧⌘⌫</td><td>Ctrl Shift Backspace</td></tr>
+<tr><td>Save all notes as plain text</td><td>⇧⌘E</td><td>Ctrl Shift E</td></tr>
+<tr><td>Settings</td><td>⌘,</td><td>Ctrl ,</td></tr>
+<tr><td>Show or hide the list</td><td>⌘\</td><td>Ctrl \</td></tr>
+<tr><td>Make the answers wider</td><td>Drag the answers' edge</td><td>Drag the answers' edge</td></tr>
+<tr><td>Text size</td><td>⌘+  ⌘-  ⌘0</td><td>Ctrl +  Ctrl -  Ctrl 0</td></tr>
+<tr><td>Next theme</td><td>⇧⌘T</td><td>Ctrl Shift T</td></tr>
+<tr><td>Stay on top</td><td>⇧⌘P</td><td>Ctrl Shift P</td></tr>
+<tr><td>Examples and shortcuts</td><td>⌘?</td><td>Ctrl ?</td></tr>
+<tr><td>Quit. Closing the window doesn't</td><td>⌘Q</td><td>Ctrl Q</td></tr>
+</tbody>
+</table>
+</article>
+</section>
+
+    <div class="all">
+      <h2 id="every-example">Every example</h2>
+      <p class="about">One line each, by topic. Click a line to copy it.</p>
+<section class="topic" data-also="add subtract multiply divide power factorial remainder round nearest" id="sums-and-rounding">
+<h2>Sums and rounding</h2>
+<div>
+<dl>
+<div><dt>7 × 13 + 4</dt><dd>95</dd></div>
+<div><dt>3(8 + 5)</dt><dd>39</dd></div>
+<div><dt>2^64</dt><dd>18,446,744,073,709,551,616</dd></div>
+<div><dt>29 mod 6</dt><dd>5</dd></div>
+<div><dt>6!</dt><dd>720</dd></div>
+<div><dt>0.1 + 0.2</dt><dd>0.3</dd></div>
+<div><dt>1.5M / 40k</dt><dd>37.5</dd></div>
+<div><dt>two hundred plus 60</dt><dd>260</dd></div>
+<div><dt>94 to nearest 25</dt><dd>100</dd></div>
+<div><dt>7.8 rounded down</dt><dd>7</dd></div>
+<div><dt>0.32 to nearest 8th</dt><dd>3/8</dd></div>
+</dl>
+</div>
+</section>
+<section class="topic" data-also="percent discount increase decrease growth markup tax vat off" id="percentages">
+<h2>Percentages</h2>
+<div>
+<dl>
+<div><dt>$64 + 18%</dt><dd>$75.52</dd></div>
+<div><dt>20% of 45</dt><dd>9</dd></div>
+<div><dt>3/4% of $400,000</dt><dd>$3,000.00</dd></div>
+<div><dt>15% off 80</dt><dd>68</dd></div>
+<div><dt>10% discount on $100</dt><dd>$90.00</dd></div>
+<div><dt>13 is what % of 52</dt><dd>25%</dd></div>
+<div><dt>40 to 58 as %</dt><dd>45%</dd></div>
+<div><dt>80 is what % more than 60</dt><dd>33.333333%</dd></div>
+<div><dt>132 is 20% on what</dt><dd>110</dd></div>
+<div><dt>growth from 48 to 60</dt><dd>25%</dd></div>
+</dl>
+</div>
+</section>
+<section class="topic" data-also="tip split restaurant share dozen ticket fee tax discount each per person" id="bills-and-prices">
+<h2>Bills and prices</h2>
+<div>
+<dl>
+<div><dt>$45 per person for 6 people</dt><dd>$270.00</dd></div>
+<div><dt>6 tickets at $18 each plus 10% fee</dt><dd>$118.80</dd></div>
+<div><dt>$90 + 20% tip split 3 ways</dt><dd>$36.00</dd></div>
+<div><dt>split $76.50 between 4</dt><dd>$19.13</dd></div>
+<div><dt>a dozen eggs at $0.30 each</dt><dd>$3.60</dd></div>
+<div><dt>1/2 dozen eggs at $0.50 each</dt><dd>$3.00</dd></div>
+<div><dt>$1/2 million - 15%</dt><dd>$425,000.00</dd></div>
+<div><dt>Lunch: $20</dt><dd>$20.00</dd></div>
+<div><dt>$80 minus a 25% discount plus 9% tax</dt><dd>$65.40</dd></div>
+</dl>
+</div>
+</section>
+<section class="topic" data-also="half third quarter fraction mean ratio proportion bigger smaller max min" id="parts-and-averages">
+<h2>Parts and averages</h2>
+<div>
+<dl>
+<div><dt>half of $38</dt><dd>$19.00</dd></div>
+<div><dt>three quarters of 64</dt><dd>48</dd></div>
+<div><dt>2/3 of 600</dt><dd>400</dd></div>
+<div><dt>average of 13, 31 and 66</dt><dd>36.666667</dd></div>
+<div><dt>larger of 17 and 71</dt><dd>71</dd></div>
+<div><dt>difference between 4 and 10</dt><dd>6</dd></div>
+<div><dt>4 is to 26 as 10 is to what</dt><dd>65</dd></div>
+</dl>
+</div>
+</section>
+<section class="topic" data-also="salary wage hourly speed download electricity fuel mpg per hour subscription" id="rates">
+<h2>Rates</h2>
+<div>
+<dl>
+<div><dt>$3.80 a day for a month</dt><dd>$115.58</dd></div>
+<div><dt>$910 at $65/hour</dt><dd>14 h</dd></div>
+<div><dt>$75k a year in $/month</dt><dd>$6,250.00/month</dd></div>
+<div><dt>$0.21/kWh * 95 kWh</dt><dd>$19.95</dd></div>
+<div><dt>42 GB at 35 MB/s</dt><dd>20m</dd></div>
+<div><dt>84 km / 1.5 h</dt><dd>56 km/h</dd></div>
+<div><dt>420 miles at 28 mpg</dt><dd>15 gal</dd></div>
+</dl>
+</div>
+</section>
+<section class="topic" data-also="mortgage loan interest compound invest investment savings repayment retirement double apr" id="savings-and-loans">
+<h2>Savings and loans</h2>
+<div>
+<dl>
+<div><dt>$2,400 for 5 years at 4.5%</dt><dd>$2,990.84</dd></div>
+<div><dt>interest on $2,400 for 5 years at 4.5% compounded monthly</dt><dd>$604.31</dd></div>
+<div><dt>monthly repayment on $18,500 over 4 years at 5.2%</dt><dd>$427.72</dd></div>
+<div><dt>total interest on a loan of $18,500 over 4 years at 5.2%</dt><dd>$2,030.56</dd></div>
+<div><dt>$200 a month at 5% for 10 years</dt><dd>$31,056.46</dd></div>
+<div><dt>time to double at 4.5%</dt><dd>15.747302 years</dd></div>
+<div><dt>$1,000 growing 7% a year for 10 years</dt><dd>$1,967.15</dd></div>
+<div><dt>annual growth from $1,000 to $2,000 over 5 years</dt><dd>14.869835%</dd></div>
+</dl>
+</div>
+</section>
+<section class="topic" data-also="convert conversion length weight height area volume temperature pressure feet inches pounds kilos celsius fahrenheit" id="units">
+<h2>Units</h2>
+<div>
+<dl>
+<div><dt>5'10" in cm</dt><dd>177.8 cm</dd></div>
+<div><dt>178 cm in feet and inches</dt><dd>5 ft 10.07874 in</dd></div>
+<div><dt>24" x 36"</dt><dd>864 in²</dd></div>
+<div><dt>80 m² in sq ft</dt><dd>861.112833 ft²</dd></div>
+<div><dt>150 lb in kg</dt><dd>68.038856 kg</dd></div>
+<div><dt>72 f in c</dt><dd>22.222222°C</dd></div>
+<div><dt>60 mph in km/h</dt><dd>96.56064 km/h</dd></div>
+<div><dt>40 mpg in L/100km</dt><dd>5.880365 L/100km</dd></div>
+<div><dt>3 UK gallons in L</dt><dd>13.63827 L</dd></div>
+<div><dt>8 oz in ml</dt><dd>236.588237 mL</dd></div>
+<div><dt>2.4 bar in psi</dt><dd>34.809057 psi</dd></div>
+<div><dt>135 min as hms</dt><dd>2h 15m 0s</dd></div>
+<div><dt>speed of light in km/s</dt><dd>299,792.458 km/s</dd></div>
+</dl>
+<p class="dim">Also volume, energy, power, force, data, angles and electricity.</p>
+</div>
+</section>
+<section class="topic" data-also="money exchange rate euro dollar pound yen franc bitcoin crypto convert conversion" id="currencies">
+<h2>Currencies</h2>
+<div>
+<dl>
+<div><dt>£48 in USD</dt><dd>$60.83</dd></div>
+<div><dt>$30 + €20</dt><dd>$51.08</dd></div>
+<div><dt>120 CHF in yen</dt><dd>¥22,358</dd></div>
+<div><dt>0.03 BTC in EUR</dt><dd>€1,397.85</dd></div>
+<div><dt>CA$50 + $10</dt><dd>$60.00 CAD</dd></div>
+</dl>
+<p class="dim">By code, sign or name.</p>
+</div>
+</section>
+<section class="topic" data-also="calendar day week month year deadline countdown workday holiday itinerary travel age" id="dates-and-trips">
+<h2>Dates and trips</h2>
+<div>
+<dl>
+<div><dt>today + 12 workdays</dt><dd>Tue, Jan 19 2027</dd></div>
+<div><dt>90 days after March 3</dt><dd>Tue, Jun 1 2027</dd></div>
+<div><dt>days until Halloween</dt><dd>303 days</dd></div>
+<div><dt>$8 a day since March 3</dt><dd>$2,432.00</dd></div>
+<div><dt>6 January to 31 October</dt><dd>298 days</dd></div>
+<div><dt>workdays in February</dt><dd>20 workdays</dd></div>
+<div><dt>what day is July 4</dt><dd>Sun, Jul 4 2027</dd></div>
+<div><dt>5 weeks ago</dt><dd>Fri, Nov 27 2026</dd></div>
+</dl>
+<dl class="block">
+<div><dt>Leave October 20</dt><dd>Wed, Oct 20 2027</dd></div>
+<div><dt>Vienna 3 nights</dt><dd>3 nights · Oct 20 – 23</dd></div>
+<div><dt>Bran 5 days</dt><dd>5 days · Oct 23 – 28</dd></div>
+<div><dt>Home by October 31</dt><dd>Sun, Oct 31 2027 · 3 days to spare</dd></div>
+</dl>
+<p class="dim">A trip starts with leave or start. Each stop gets its dates, and the end says how many days are left.</p>
+</div>
+</section>
+<section class="topic" data-also="clock timezone time zone hours timesheet flight airport distance city world" id="times-and-places">
+<h2>Times and places</h2>
+<div>
+<dl>
+<div><dt>21:15 to 23:50</dt><dd>2h 35m</dd></div>
+<div><dt>9 to 5pm at $20 an hour</dt><dd>$160.00</dd></div>
+<div><dt>6:20 pm - 2h 35m</dt><dd>3:45 pm</dd></div>
+<div><dt>time in Tokyo</dt><dd>1:23 am, Sat, Jan 2</dd></div>
+<div><dt>9:45 pm EST in Bucharest</dt><dd>4:45 am, Sat, Jan 2</dd></div>
+<div><dt>9 am LHR in SYD</dt><dd>8:00 pm</dd></div>
+<div><dt>OSL to HND</dt><dd>8,408 km</dd></div>
+<div><dt>distance between MAD and PEN</dt><dd>10,792 km</dd></div>
+</dl>
+<p class="dim">Cities, time zones and airport codes.</p>
+</div>
+</section>
+<section class="topic" data-also="recipe baking ingredient cup spoon oven flour sugar butter" id="cooking">
+<h2>Cooking</h2>
+<div>
+<dl>
+<div><dt>2 cups flour in g</dt><dd>240 g</dd></div>
+<div><dt>350 g sugar in cups</dt><dd>1.767677 cups</dd></div>
+<div><dt>2 1/2 sticks butter in g</dt><dd>283.75 g</dd></div>
+<div><dt>500 ml water in g</dt><dd>500 g</dd></div>
+<div><dt>gas mark 4 in C</dt><dd>180°C</dd></div>
+</dl>
+</div>
+</section>
+<section class="topic" data-also="pace race marathon jogging split speed" id="running">
+<h2>Running</h2>
+<div>
+<dl>
+<div><dt>8 km in 44 min</dt><dd>5:30 /km</dd></div>
+<div><dt>half marathon at 5:15/km</dt><dd>1h 50m 46s</dd></div>
+<div><dt>marathon in 4:10:00 as pace</dt><dd>9:32 /mi</dd></div>
+<div><dt>150 km at 100 km/h</dt><dd>1h 30m</dd></div>
+<div><dt>1 marathon in miles</dt><dd>26.218757 mi</dd></div>
+<div><dt>5:15/km in min/mile</dt><dd>8:27 /mi</dd></div>
+</dl>
+</div>
+</section>
+<section class="topic" data-also="root log sine cosine trigonometry angle degrees pi triangle" id="maths-functions">
+<h2>Maths functions</h2>
+<div>
+<dl>
+<div><dt>sqrt 2</dt><dd>1.414214</dd></div>
+<div><dt>root 3 (8)</dt><dd>2</dd></div>
+<div><dt>sin(30°)</dt><dd>0.5</dd></div>
+<div><dt>arcsin(0.5) in degrees</dt><dd>30°</dd></div>
+<div><dt>log 1000</dt><dd>3</dd></div>
+<div><dt>hypot(3; 4)</dt><dd>5</dd></div>
+<div><dt>gcd of 12 and 18</dt><dd>6</dd></div>
+<div><dt>pi * 6^2</dt><dd>113.097336</dd></div>
+</dl>
+<p class="dim">𝑓𝑥 in the footer or ⌘K has the functions by group. Point at one for an example.</p>
+<p class="dim">Also lcm, ncr, npr and the hyperbolic ones, such as sinh.</p>
+</div>
+</section>
+<section class="topic" data-also="plot chart curve function asymptote" id="graphs">
+<h2>Graphs</h2>
+<div>
+<dl>
+<div><dt>plot x^2 - 4x from -2 to 6</dt><dd class=dim>graph</dd></div>
+<div><dt>plot sin(x) from 0 to 10</dt><dd class=dim>graph</dd></div>
+<div><dt>wave(x) = sin(x) + sin(2x)</dt><dd class=dim>graph</dd></div>
+<div><dt>x = y^2</dt><dd class=dim>graph</dd></div>
+<div><dt>r(x) = (x + 1)/(x - 3)</dt><dd class=dim>graph</dd></div>
+<div><dt>$250 * 1.04^12</dt><dd>$400.26</dd></div>
+</dl>
+<img class="shot" src="../examples/graph.png" alt="The graph of r(x) = (x + 1)/(x - 3) in Countess" width="1120" height="1120" loading="lazy">
+<p class="dim">For a function, click Show graph in the footer. A dashed line is an asymptote, and an open circle a point without a value. Under a sum, choose one of its numbers to see how the answer changes with it.</p>
+</div>
+</section>
+<section class="topic" data-also="solve algebra unknown quadratic x" id="equations">
+<h2>Equations</h2>
+<div>
+<dl>
+<div><dt>x^2 - 5x + 6 = 0</dt><dd>x = 2 or 3</dd></div>
+<div><dt>2x + 3 = 11</dt><dd>x = 4</dd></div>
+<div><dt>price * 1.08 = $54</dt><dd>price = $50.00</dd></div>
+<div><dt>60 km/h * t = 150 km</dt><dd>t = 2h 30m</dd></div>
+<div><dt>solve x = cos(x)</dt><dd>x ≈ 0.739085</dd></div>
+</dl>
+<img class="shot" src="../examples/equation.png" alt="The steps and the graph of x^2 - 5x + 6 = 0 in Countess" width="1120" height="1120" loading="lazy">
+<p class="dim">The footer shows a step of the way, and a click on it all of them, with a graph.</p>
+<p class="dim">To find a letter that's also a unit, name it: solve 3t = 12 for t.</p>
+</div>
+</section>
+<section class="topic" data-also="hexadecimal binary bytes bits unix timestamp shift developer" id="programming">
+<h2>Programming</h2>
+<div>
+<dl>
+<div><dt>255 in hex</dt><dd>0xFF</dd></div>
+<div><dt>0xC0 &amp; 72</dt><dd>64</dd></div>
+<div><dt>0b1011 + 1</dt><dd>12</dd></div>
+<div><dt>1 &lt;&lt; 10</dt><dd>1,024</dd></div>
+<div><dt>1 GB in MB</dt><dd>1,000 MB</dd></div>
+<div><dt>1 GiB in MiB</dt><dd>1,024 MiB</dd></div>
+<div><dt>today in unix</dt><dd>1798779600</dd></div>
+</dl>
+</div>
+</section>
+<section class="topic" data-also="dice random coin silly compare" id="chance-and-fun">
+<h2>Chance and fun</h2>
+<div>
+<dl>
+<div><dt>roll 3d8</dt><dd>18</dd></div>
+<div><dt>flip a coin</dt><dd>heads</dd></div>
+<div><dt>random number between 13 and 31</dt><dd>14</dd></div>
+<div><dt>9 ft in bananas</dt><dd>15.2 bananas</dd></div>
+<div><dt>4 years in dog years</dt><dd>28 dog years</dd></div>
+<div><dt>2 tons in elephants</dt><dd>0.3 elephants</dd></div>
+<div><dt>$450 in coffees</dt><dd>90 coffees</dd></div>
+</dl>
+<p class="dim">Also giraffes, llamas, smoots, bathtubs, movies and more.</p>
+</div>
+</section>
+<section class="topic" data-also="variable variables function if condition" id="names">
+<h2>Names</h2>
+<div>
+<dl class="block">
+<div><dt>candles = $38</dt><dd>$38.00</dd></div>
+<div><dt>candles * 6</dt><dd>$228.00</dd></div>
+</dl>
+<dl class="block">
+<div><dt>budget = $400</dt><dd>$400.00</dd></div>
+<div><dt>budget += 75</dt><dd>$475.00</dd></div>
+<div><dt>budget -= 15%</dt><dd>$403.75</dd></div>
+<div><dt>budget</dt><dd>$403.75</dd></div>
+</dl>
+<dl class="block">
+<div><dt>invoice(h) = h * $65 * 1.12</dt><dd></dd></div>
+<div><dt>invoice(14)</dt><dd>$1,019.20</dd></div>
+</dl>
+<dl class="block">
+<div><dt>guests = 90</dt><dd>90</dd></div>
+<div><dt>if guests &gt; 80 then hall = $900 else hall = $450</dt><dd>$900.00</dd></div>
+<div><dt>hall * 2</dt><dd>$1,800.00</dd></div>
+</dl>
+<p class="dim">Names from Shared names work in every note.</p>
+</div>
+</section>
+<section class="topic" data-also="sum subtotal prev previous tag" id="totals-and-tags">
+<h2>Totals and tags</h2>
+<div>
+<dl class="block">
+<div><dt>Band: $300</dt><dd>$300.00</dd></div>
+<div><dt>Flowers: $120</dt><dd>$120.00</dd></div>
+<div><dt>+ 18% service</dt><dd>$141.60</dd></div>
+<div><dt>total</dt><dd>$441.60</dd></div>
+</dl>
+<dl class="block">
+<div><dt>12</dt><dd>12</dd></div>
+<div><dt>prev * 2</dt><dd>24</dd></div>
+<div><dt>- 5</dt><dd>19</dd></div>
+</dl>
+<dl class="block">
+<div><dt>$46 punch #ball</dt><dd>$46.00</dd></div>
+<div><dt>$18 taxi</dt><dd>$18.00</dd></div>
+<div><dt>$30 masks #ball</dt><dd>$30.00</dd></div>
+<div><dt>total of #ball</dt><dd>$76.00</dd></div>
+</dl>
+<p class="dim">Also subtotal, grand total, avg, median and count. A total stops at a blank line. Double-click a result to use it in another line.</p>
+</div>
+</section>
+<section class="topic" data-also="format decimal places fraction scientific digits precision" id="how-a-result-shows">
+<h2>How a result shows</h2>
+<div>
+<dl>
+<div><dt>0.75 as fraction</dt><dd>3/4</dd></div>
+<div><dt>1234567 in sci</dt><dd>1.234567e6</dd></div>
+<div><dt>2/3 to 2 dp</dt><dd>0.67</dd></div>
+<div><dt>2/7 in dec</dt><dd>0.2857142857142857142857142857142857142857</dd></div>
+<div><dt>200 in bin</dt><dd>0b11001000</dd></div>
+<div><dt>45 min in hours</dt><dd>0.75 h</dd></div>
+</dl>
+</div>
+</section>
+<section class="topic" data-also="comment heading label quote divider" id="writing-notes">
+<h2>Writing notes</h2>
+<div>
+<dl>
+<div><dt>Lunch: 7 + 6</dt><dd>13</dd></div>
+<div><dt>$18 "for masks"</dt><dd>$18.00</dd></div>
+<div><dt>$40 drinks // on Friday</dt><dd>$40.00</dd></div>
+</dl>
+<p class="dim">Start a line with # for a heading or // for a comment. A line of --- divides a note.</p>
+</div>
+</section>
+
+    </div>
+  </div>
+</main>
+<footer><nav><a href="../">Countess</a><a href="https://github.com/kunalghate/Countess">GitHub</a><a href="https://github.com/kunalghate/Countess/issues">Issues</a></nav></footer>
+<script type="module">
+const $ = (q, from = document) => [...from.querySelectorAll(q)]
+const find = document.getElementById('find'), hits = document.getElementById('hits'), menu = document.getElementById('menu'), open = document.getElementById('open')
+
+// Search. Every question and every example is in the page already.
+const plain = t => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+const words = t => plain(t).match(/[\p{L}\p{N}#$€£¥%]+/gu) ?? []
+const places = [
+  ...$('article').map(el => ({ el, name: el.dataset.short, under: el.querySelector('h3').textContent, main: words(el.dataset.short + ' ' + el.querySelector('h3').textContent + ' ' + $('.tags code', el).map(c => c.textContent).join(' ')), also: words(el.dataset.also), text: words(el.textContent), jump: $('.tags code', el).map(c => plain(c.textContent)), rank: 6 })),
+  ...$('.topic').map(el => ({ el, name: el.querySelector('h2').textContent, under: 'Every example', main: words(el.querySelector('h2').textContent), also: words(el.dataset.also), text: [], rank: 1 })),
+  ...$('.topic dl div').map(el => ({ el, name: el.querySelector('dt').textContent, got: el.querySelector('dd').textContent, under: el.closest('.topic').querySelector('h2').textContent, main: words(el.querySelector('dt').textContent), also: [], text: [], rank: 0 })),
+]
+const SMALL = new Set('a an and are can do does for from how i in is it me my of on show the to what when which why with you'.split(' '))
+// One letter more, less, other or swapped.
+function near(a, b) {
+  if (a.length < 4 || Math.abs(a.length - b.length) > 1) return false
+  let i = 0
+  while (i < a.length && a[i] === b[i]) i++
+  const x = a.slice(i), y = b.slice(i)
+  return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2))
+}
+const fits = {
+  close: (w, t) => w === t ? 2 : w.startsWith(t) ? 1 : 0,
+  loose: (w, t) => near(w, t) || (t.length > 4 && near(w.slice(0, t.length), t)) ? 1 : 0,
+}
+function score(p, asked, fit, some) {
+  let sum = p.rank, missed = 0
+  for (const t of asked) {
+    const best = list => list.reduce((m, w) => Math.max(m, fit(w, t)), 0)
+    const got = Math.max(best(p.main) * (p.got ? 7 : 10), best(p.also) * 8, best(p.text) * 2)
+    if (!got && (!some || ++missed > asked.length / 2)) return 0
+    sum += got
+  }
+  // `what if` is a name for something, and not two words.
+  return sum - missed * 12 + (p.jump?.includes(asked.whole) ? 40 : 0) + (!p.got && plain(p.name).startsWith(asked.whole) ? 12 : 0)
+}
+function search(q) {
+  const all = words(q), some = all.filter(w => !SMALL.has(w)), asked = some.length ? some : all
+  if (!asked.length) return []
+  asked.whole = plain(q).trim().replace(/\s+/g, ' ')
+  const best = (fit, some) => places.map(p => [score(p, asked, fit, some), p]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0]).slice(0, 12).map(([, p]) => p)
+  const all_of = best(fits.close, false)
+  if (all_of.length > 2 || asked.length === 1 && all_of.length) return all_of
+  // A question with a word that isn't here still has others.
+  const more = asked.length > 1 ? best(fits.close, true).filter(p => !all_of.includes(p)).slice(0, 6) : []
+  return all_of.length || more.length ? [...all_of, ...more] : best(fits.loose, false)
+}
+let at = 0, found = []
+const marked = (text, asked) => {
+  const out = document.createElement('span')
+  for (const part of text.split(/([\p{L}\p{N}]+)/u)) {
+    if (part && asked.some(t => plain(part).startsWith(t))) { const m = document.createElement('mark'); m.textContent = part; out.append(m) } else out.append(part)
+  }
+  return out
+}
+function choose(i) {
+  at = i
+  $('a', hits).forEach((a, k) => { a.setAttribute('aria-selected', k === at); if (k === at) { a.scrollIntoView({ block: 'nearest', behavior: 'instant' }); find.setAttribute('aria-activedescendant', a.id) } })
+}
+function close() { hits.hidden = true; find.setAttribute('aria-expanded', 'false'); find.removeAttribute('aria-activedescendant') }
+function update() {
+  const q = find.value.trim()
+  if (!q) { close(); return }
+  const asked = words(q)
+  found = search(q)
+  hits.replaceChildren(...found.map((p, i) => {
+    const a = document.createElement('a'), under = document.createElement('small'), row = document.createElement('div')
+    a.id = `hit${i}`
+    a.href = '#' + (p.el.id || p.el.closest('.topic').id)
+    a.setAttribute('role', 'option')
+    a.tabIndex = -1
+    row.className = 'row'
+    row.append(marked(p.name, asked))
+    if (p.got) { const got = document.createElement('span'); got.className = 'got'; got.textContent = p.got; row.append(got) }
+    under.textContent = p.under
+    a.append(row, under)
+    a.onclick = ev => { ev.preventDefault(); go(p) }
+    a.onpointermove = () => { if (at !== i) choose(i) }
+    return a
+  }))
+  if (!found.length) { const p = document.createElement('p'); p.textContent = `Nothing for “${q}”. Try another word for it.`; hits.append(p) }
+  hits.hidden = false
+  find.setAttribute('aria-expanded', 'true')
+  hits.scrollTop = 0
+  if (found.length) choose(0)
+}
+function go(p) {
+  close()
+  find.value = ''
+  find.blur()
+  history.pushState(null, '', '#' + (p.el.id || p.el.closest('.topic').id))
+  p.el.scrollIntoView({ block: p.el.id ? 'start' : 'center' })
+  flash(p.el.id ? p.el.querySelector('h3, h2') : p.el)
+}
+function flash(el) { el.classList.remove('here'); void el.offsetWidth; el.classList.add('here') }
+find.addEventListener('input', update)
+find.addEventListener('focus', update)
+find.addEventListener('keydown', ev => {
+  if (ev.isComposing) return
+  if (ev.key === 'Escape') { if (find.value) { find.value = ''; close() } else find.blur() }
+  else if (hits.hidden || !found.length) return
+  else if (ev.key === 'ArrowDown') choose((at + 1) % found.length)
+  else if (ev.key === 'ArrowUp') choose((at + found.length - 1) % found.length)
+  else if (ev.key === 'Enter') go(found[at])
+  else return
+  ev.preventDefault()
+})
+addEventListener('pointerdown', ev => {
+  if (!ev.target.closest('.find')) close()
+  if (!ev.target.closest('aside')) shut()
+})
+// The live notes keep their own keys.
+addEventListener('keydown', ev => {
+  if (ev.target.closest?.('input, textarea')) return
+  if ((ev.key === '/' && !ev.metaKey && !ev.ctrlKey) || (ev.key.toLowerCase() === 'k' && (ev.metaKey || ev.ctrlKey))) { ev.preventDefault(); find.focus(); find.select() }
+})
+
+// The contents: a list next to the page, or behind a button on a phone.
+const shut = () => { menu.classList.remove('open'); open.setAttribute('aria-expanded', 'false') }
+open.onclick = () => { close(); open.setAttribute('aria-expanded', menu.classList.toggle('open')) }
+menu.addEventListener('click', ev => { if (ev.target.closest('a')) shut() })
+const spots = $('article, .topic'), links = new Map($('a', menu).map(a => [a.hash.slice(1), a]))
+let now = null
+function follow() {
+  const edge = 120, end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  let el = null
+  for (const s of spots) { if (s.getBoundingClientRect().top <= edge) el = s; else break }
+  if (end) el = spots[spots.length - 1]
+  const a = links.get(el?.id)
+  if (a === now) return
+  now?.removeAttribute('aria-current')
+  now = a
+  if (!a) return
+  a.setAttribute('aria-current', 'true')
+  const box = menu.getBoundingClientRect(), r = a.getBoundingClientRect()
+  if (r.top < box.top + 40 || r.bottom > box.bottom - 40) menu.scrollTop += r.top - box.top - box.height / 3
+}
+let due = 0
+addEventListener('scroll', () => { due ||= requestAnimationFrame(() => { due = 0; follow() }) }, { passive: true })
+addEventListener('resize', follow)
+follow()
+
+// Click an example to copy it.
+for (const el of $('.topic dl div')) {
+  el.style.cursor = 'copy'
+  el.addEventListener('click', async () => {
+    if (String(getSelection())) return
+    const dd = el.querySelector('dd'), was = dd.textContent
+    try { await navigator.clipboard.writeText(el.querySelector('dt').textContent) } catch { return }
+    if (was === 'Copied') return
+    dd.textContent = 'Copied'
+    setTimeout(() => { dd.textContent = was }, 900)
+  })
+}
+
+// Try it: the note becomes the real app, with this note in it. There's one, which goes where it's asked for.
+const box = document.createElement('div')
+box.className = 'live'
+let app = null, place = null
+function leave() {
+  if (!place) return
+  box.remove()
+  place.querySelector('dl').hidden = false
+  place.querySelector('.try').textContent = 'Try it'
+  place = null
+}
+for (const button of $('button.try')) button.onclick = async () => {
+  const note = button.parentElement
+  if (place === note) { leave(); return }
+  leave()
+  place = note
+  const text = note.dataset.note, lines = text.split('\n').length
+  box.style.height = `${Math.max(480, lines * 30 + 130)}px`
+  note.querySelector('dl').hidden = true
+  button.textContent = 'Done'
+  note.insertBefore(box, button)
+  try {
+    if (!app) {
+      box.innerHTML = '<p>Loading…</p>'
+      app = import('../app/countess.js').then(m => m.start(box, { draft: text, onLook: m.wear }))
+      await app
+    } else (await app).show(text)
+    if (place === note) (await app).keys.focus({ preventScroll: true })
+  } catch (err) {
+    console.error(err)
+    app = null
+    box.innerHTML = '<p>The live notes need a current Chrome, Edge, Firefox or Safari.</p>'
+  }
+}
+</script>
+</body>
+</html>

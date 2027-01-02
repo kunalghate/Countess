@@ -183,7 +183,7 @@ footer { max-width: 1120px }
 <li><a href="#units-and-recipes">Units and recipes</a>
 <ol><li><a href="#convert">Convert</a></li><li><a href="#feet-and-inches">Feet and inches</a></li><li><a href="#area">Area</a></li><li><a href="#bottles-and-glasses">Bottles and glasses</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#oven-temperatures">Oven temperatures</a></li><li><a href="#speed-and-fuel">Speed and fuel</a></li><li><a href="#silly-units">Silly units</a></li></ol></li>
 <li><a href="#graphs-and-algebra">Graphs and algebra</a>
-<ol><li><a href="#draw-a-graph">Draw a graph</a></li><li><a href="#find-x">Find x</a></li><li><a href="#every-step">Every step</a></li><li><a href="#equations-with-words-and-units">Equations with words and units</a></li><li><a href="#ask-a-function">Ask a function</a></li><li><a href="#functions">Functions</a></li><li><a href="#common-factors-and-primes">Common factors and primes</a></li><li><a href="#hex-and-binary">Hex and binary</a></li></ol></li>
+<ol><li><a href="#draw-a-graph">Draw a graph</a></li><li><a href="#find-x">Find x</a></li><li><a href="#every-step">Every step</a></li><li><a href="#simplify-and-factor">Simplify and factor</a></li><li><a href="#equations-with-words-and-units">Equations with words and units</a></li><li><a href="#ask-a-function">Ask a function</a></li><li><a href="#functions">Functions</a></li><li><a href="#common-factors-and-primes">Common factors and primes</a></li><li><a href="#hex-and-binary">Hex and binary</a></li></ol></li>
 <li><a href="#keys-and-the-quick-bar">Keys and the quick bar</a>
 <ol><li><a href="#quick-bar">Quick bar</a></li><li><a href="#search-your-notes">Search your notes</a></li><li><a href="#all-the-keys">All the keys</a></li></ol></li>
 </ol>
@@ -204,6 +204,7 @@ footer { max-width: 1120px }
 <li><a href="#maths-functions">Maths functions</a></li>
 <li><a href="#graphs">Graphs</a></li>
 <li><a href="#equations">Equations</a></li>
+<li><a href="#algebra">Algebra</a></li>
 <li><a href="#programming">Programming</a></li>
 <li><a href="#chance-and-fun">Chance and fun</a></li>
 <li><a href="#names">Names</a></li>
@@ -861,7 +862,7 @@ footer { max-width: 1120px }
 <p class="tags"><code>time in</code></p>
 <figure class="note" data-note="time in Vienna&#10;9 pm Vienna in New York&#10;9 am LHR in SYD">
 <dl>
-<div><dt>time in Vienna</dt><dd>2:55 am, Sat, Jan 2</dd></div>
+<div><dt>time in Vienna</dt><dd>3:49 am, Sat, Jan 2</dd></div>
 <div><dt>9 pm Vienna in New York</dt><dd>3:00 pm, Sat, Jan 2</dd></div>
 <div><dt>9 am LHR in SYD</dt><dd>8:00 pm, Sat, Jan 2</dd></div>
 </dl>
@@ -999,8 +1000,8 @@ footer { max-width: 1120px }
 <dl>
 <div><dt>9 ft in bananas</dt><dd>15.2 bananas</dd></div>
 <div><dt>2 tons in elephants</dt><dd>0.3 elephants</dd></div>
-<div><dt>roll 3d8</dt><dd>13</dd></div>
-<div><dt>flip a coin</dt><dd>heads</dd></div>
+<div><dt>roll 3d8</dt><dd>17</dd></div>
+<div><dt>flip a coin</dt><dd>tails</dd></div>
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
@@ -1049,6 +1050,21 @@ footer { max-width: 1120px }
 <p class="text">Click the step at the bottom of the window to see all of them with their reasons, above a graph of both sides.</p>
 <img class="shot" src="../examples/equation.png" alt="The steps and the graph of x^2 - 5x + 6 = 0 in Countess" width="1120" height="1120" loading="lazy">
 </article>
+<article id="simplify-and-factor" data-also="expand factor algebra simplify expand multiply out brackets like terms powers exponents polynomial factorise factorize quadratic homework">
+<h3><a href="#simplify-and-factor">Simplify and factor</a></h3>
+<p class="tags"><code>expand</code><code>factor</code></p>
+<figure class="note" data-note="(2x^3)^2 × x^4&#10;2x + 3x&#10;(x + 1)(x - 2)&#10;factor x^2 - 5x + 6">
+<dl>
+<div><dt>(2x^3)^2 × x^4</dt><dd>4x¹⁰</dd></div>
+<div><dt>2x + 3x</dt><dd>5x</dd></div>
+<div><dt>(x + 1)(x - 2)</dt><dd>x² − x − 2</dd></div>
+<div><dt>factor x^2 - 5x + 6</dt><dd>(x − 2)(x − 3)</dd></div>
+</dl>
+<button type="button" class="try">Try it</button>
+</figure>
+<p class="text">Without an equals sign, Countess brings the powers of <code>x</code> together and multiplies out the brackets. Write <code>factor</code> in front to go the other way. Click the step at the bottom to see all of them.</p>
+<p class="mind">It works with one letter at a time. If the letter has a value in your note, you get a number.</p>
+</article>
 <article id="equations-with-words-and-units" data-also="price × 1.08 = word problem real units physics name unknown speed time">
 <h3><a href="#equations-with-words-and-units">Equations with words and units</a></h3>
 <p class="tags"><code>price × 1.08 =</code></p>
@@ -1091,16 +1107,19 @@ footer { max-width: 1120px }
 </figure>
 <p class="text">Press ⌘K, or Ctrl K, to see all of them by group, with an example of each.</p>
 </article>
-<article id="common-factors-and-primes" data-also="gcf lcm prime gcd hcf greatest highest common factor divisor least lowest common multiple factorization fractions homework together again">
+<article id="common-factors-and-primes" data-also="gcf lcm prime even odd divisible multiple divisors gcd hcf greatest highest common factor divisor least lowest common multiple factorization fractions homework together again">
 <h3><a href="#common-factors-and-primes">Common factors and primes</a></h3>
 <p class="tags"><code>gcf</code><code>lcm</code><code>prime</code></p>
-<figure class="note" data-note="gcf of 12 and 18&#10;lcm of 4, 6 and 10&#10;lcm of 12 and 18 minutes&#10;prime factors of 60&#10;is 91 prime">
+<figure class="note" data-note="gcf of 12 and 18&#10;lcm of 4, 6 and 10&#10;lcm of 12 and 18 minutes&#10;prime factors of 60&#10;is 91 prime&#10;factors of 36&#10;is 91 divisible by 7&#10;is 60 even">
 <dl>
 <div><dt>gcf of 12 and 18</dt><dd>6</dd></div>
 <div><dt>lcm of 4, 6 and 10</dt><dd>60</dd></div>
 <div><dt>lcm of 12 and 18 minutes</dt><dd>36 min</dd></div>
 <div><dt>prime factors of 60</dt><dd>2² × 3 × 5</dd></div>
 <div><dt>is 91 prime</dt><dd>no</dd></div>
+<div><dt>factors of 36</dt><dd>1, 2, 3, 4, 6, 9, 12, 18, 36</dd></div>
+<div><dt>is 91 divisible by 7</dt><dd>yes</dd></div>
+<div><dt>is 60 even</dt><dd>yes</dd></div>
 </dl>
 <button type="button" class="try">Try it</button>
 </figure>
@@ -1313,7 +1332,7 @@ footer { max-width: 1120px }
 <div><dt>£48 in USD</dt><dd>$60.86</dd></div>
 <div><dt>$30 + €20</dt><dd>$51.09</dd></div>
 <div><dt>120 CHF in yen</dt><dd>¥22,372</dd></div>
-<div><dt>0.03 BTC in EUR</dt><dd>€1,340.08</dd></div>
+<div><dt>0.03 BTC in EUR</dt><dd>€1,344.71</dd></div>
 <div><dt>CA$50 + $10</dt><dd>$60.00 CAD</dd></div>
 </dl>
 <p class="dim">By code, sign or name.</p>
@@ -1348,7 +1367,7 @@ footer { max-width: 1120px }
 <div><dt>21:15 to 23:50</dt><dd>2h 35m</dd></div>
 <div><dt>9 to 5pm at $20 an hour</dt><dd>$160.00</dd></div>
 <div><dt>6:20 pm - 2h 35m</dt><dd>3:45 pm</dd></div>
-<div><dt>time in Tokyo</dt><dd>10:55 am, Sat, Jan 2</dd></div>
+<div><dt>time in Tokyo</dt><dd>11:49 am, Sat, Jan 2</dd></div>
 <div><dt>9:45 pm EST in Bucharest</dt><dd>4:45 am, Sat, Jan 2</dd></div>
 <div><dt>9 am LHR in SYD</dt><dd>8:00 pm, Sat, Jan 2</dd></div>
 <div><dt>OSL to HND</dt><dd>8,408 km</dd></div>
@@ -1382,7 +1401,7 @@ footer { max-width: 1120px }
 </dl>
 </div>
 </section>
-<section class="topic" data-also="root log sine cosine trigonometry angle degrees pi triangle gcf lcm factor multiple prime" id="maths-functions">
+<section class="topic" data-also="root log sine cosine trigonometry angle degrees pi triangle gcf lcm factor multiple prime even odd divisible" id="maths-functions">
 <h2>Maths functions</h2>
 <div>
 <dl>
@@ -1396,6 +1415,8 @@ footer { max-width: 1120px }
 <div><dt>lcm of 4, 6 and 10</dt><dd>60</dd></div>
 <div><dt>prime factors of 60</dt><dd>2² × 3 × 5</dd></div>
 <div><dt>is 91 prime</dt><dd>no</dd></div>
+<div><dt>factors of 36</dt><dd>1, 2, 3, 4, 6, 9, 12, 18, 36</dd></div>
+<div><dt>is 91 divisible by 7</dt><dd>yes</dd></div>
 <div><dt>pi * 6^2</dt><dd>113.097336</dd></div>
 </dl>
 <p class="dim">𝑓𝑥 in the footer or ⌘K has the functions by group. Point at one for an example.</p>
@@ -1432,6 +1453,18 @@ footer { max-width: 1120px }
 <p class="dim">To find a letter that's also a unit, name it: solve 3t = 12 for t.</p>
 </div>
 </section>
+<section class="topic" data-also="simplify expand factor brackets powers polynomial" id="algebra">
+<h2>Algebra</h2>
+<div>
+<dl>
+<div><dt>(2n^3)^2 * n^4</dt><dd>4n¹⁰</dd></div>
+<div><dt>2n + 3n</dt><dd>5n</dd></div>
+<div><dt>(n + 1)(n - 2)</dt><dd>n² − n − 2</dd></div>
+<div><dt>factor n^2 - 5n + 6</dt><dd>(n − 2)(n − 3)</dd></div>
+</dl>
+<p class="dim">The footer shows a step of the way here too. If the letter has a value, you get a number.</p>
+</div>
+</section>
 <section class="topic" data-also="hexadecimal binary bytes bits unix timestamp shift developer" id="programming">
 <h2>Programming</h2>
 <div>
@@ -1450,9 +1483,9 @@ footer { max-width: 1120px }
 <h2>Chance and fun</h2>
 <div>
 <dl>
-<div><dt>roll 3d8</dt><dd>18</dd></div>
-<div><dt>flip a coin</dt><dd>tails</dd></div>
-<div><dt>random number between 13 and 31</dt><dd>19</dd></div>
+<div><dt>roll 3d8</dt><dd>14</dd></div>
+<div><dt>flip a coin</dt><dd>heads</dd></div>
+<div><dt>random number between 13 and 31</dt><dd>16</dd></div>
 <div><dt>9 ft in bananas</dt><dd>15.2 bananas</dd></div>
 <div><dt>4 years in dog years</dt><dd>28 dog years</dd></div>
 <div><dt>2 tons in elephants</dt><dd>0.3 elephants</dd></div>

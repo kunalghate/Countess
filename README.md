@@ -12,19 +12,19 @@ Notepad calculator for Mac, Windows and Linux. Inspired by [Numi](https://numi.a
 
 On a Mac:
 
-1. Download `Countess-0.2.44.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
+1. Download `Countess-0.2.45.dmg` from the [releases page](https://github.com/kunalghate/Countess/releases) and open it.
 2. Drag **Countess** to **Applications**.
 
 On Windows:
 
-1. Download `Countess-Setup-0.2.44.exe` from [its release](https://github.com/kunalghate/Countess/releases/tag/v0.2.44) and open it. It isn't signed yet, so Windows warns about it.
+1. Download `Countess-Setup-0.2.45.exe` from [its release](https://github.com/kunalghate/Countess/releases/tag/v0.2.45) and open it. It isn't signed yet, so Windows warns about it.
 2. Choose **Install**. It needs no administrator password. Windows' list of installed apps can remove it again.
 
 The Windows version is new. It was checked on Windows Server 2025, not on Windows 10 yet. Its shortcuts have Ctrl for ⌘ and Alt for ⌥.
 
 On Linux, with an Intel or AMD processor:
 
-1. Download `Countess-0.2.44-linux-x86_64.tar.gz` from [its release](https://github.com/kunalghate/Countess/releases/tag/v0.2.44) and unpack it where you want to keep it, for example with `mkdir -p ~/.local/opt && tar -xzf Countess-0.2.44-linux-x86_64.tar.gz -C ~/.local/opt`.
+1. Download `Countess-0.2.45-linux-x86_64.tar.gz` from [its release](https://github.com/kunalghate/Countess/releases/tag/v0.2.45) and unpack it where you want to keep it, for example with `mkdir -p ~/.local/opt && tar -xzf Countess-0.2.45-linux-x86_64.tar.gz -C ~/.local/opt`.
 2. Open `Countess` in the new folder. From then on it's in the menu of apps, and `countess` is a command.
 
 It runs on Ubuntu 22.04, Debian 12, Fedora, Arch and anything newer, on X11 and Wayland, and needs a graphics driver with Vulkan. The Linux version is new. It was checked on those four systems, with GNOME, Hyprland, Sway and Xfce, but on virtual machines only. `./Countess --uninstall` takes it out of the menu again.

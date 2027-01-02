@@ -1,6 +1,6 @@
-version 0.2.46
+version 0.2.47
 linux x86_64
-size 4792572
-sha256 f0e2980a5fe983fe09f2f00cbad7101601f69bfc1ae3caa3175beeb6b9f5c723
-url https://github.com/kunalghate/Countess/releases/download/v0.2.46/Countess-0.2.46-linux-x86_64.tar.gz
-signature MEYCIQDnH34vuFEBK2aBd0K4Z9F/vU/GkUwbjoTallkpLMV8dwIhAOnxtzXXpkVL4hsqQobWFRy9UJTow1D6tFGHxafp3pp7
+size 4810327
+sha256 256c77e8b8e672e764a208d9f0091097ad97d9d451039a7e79bdd63e66ac376c
+url https://github.com/kunalghate/Countess/releases/download/v0.2.47/Countess-0.2.47-linux-x86_64.tar.gz
+signature MEQCID/FLOAlkCuwIteef7k3pjYVo9wqfC4EoEDERN9sA9jjAiAcVCJCOzbZzJ2qhI4u8jhnqlzVQ2yJ2V3XhyvA4627AA==
